@@ -1,0 +1,42 @@
+{
+  "module": "Module_03_Fraud_Detection",
+  "lines": [
+    {
+      "business_line": "Fraud screening",
+      "capacity_cr": 0.0,
+      "expected_return_pct": 0.0,
+      "expected_loss_pct": 0.0,
+      "capital_charge_pct": 0.0,
+      "stress_loss_pct": 0.0,
+      "raroc_pct": null,
+      "ml_edge": "none",
+      "evidence": "Rule: flag transactions of ₹24,700 or more (cut tuned on validation). Test, Jun-Aug 2026 (4,500 transactions, 99 frauds): 4.4 alerts a day, recall 54%, precision 13%; saves ₹14.3 lakh a year against flagging nothing (95% 8.8 to 20.5). The best model (8-knot splines, calibrated) costs ₹1.16 lakh a year more than the rule; it beats the rule in 2 of 10 flip-test scenarios.",
+      "key_risks": [
+        {
+          "risk": "Fraudsters learn the ₹24,700 cut and keep below it: the rule then catches nothing and its false alarms still cost ₹6.9 lakh a year",
+          "control": "Review a random 1% of transactions below the cut each month; switch to the calibrated model if the fraud rate below the cut rises above 1%"
+        },
+        {
+          "risk": "The costs are assumed (₹10,000 per missed fraud, ₹500 per alarm); if a missed fraud costs its amount, the cut moves",
+          "control": "Re-tune the cut each quarter on realised losses and review costs; the flip test shows the rule still wins"
+        },
+        {
+          "risk": "Fraud labels arrive with the chargeback, and this data has no real time of day or stable customer and device identity, so behaviour features could not be tested",
+          "control": "Record real time stamps and stable customer and device IDs; re-run step 2 when they exist"
+        }
+      ],
+      "annual_saving_lakh": 14.33,
+      "annual_saving_low_lakh": 8.84,
+      "annual_saving_high_lakh": 20.53,
+      "annual_cost_flag_nothing_lakh": 39.69,
+      "annual_cost_flag_everything_lakh": 88.23,
+      "annual_cost_policy_lakh": 25.36,
+      "alerts_per_day": 4.37,
+      "recall": 0.535,
+      "precision": 0.133,
+      "rule_cut_rupees": 24700.0,
+      "adaptive_fraud_stress_lakh": 21.25
+    }
+  ],
+  "notes": "Fraud screening uses no capital: capacity and capital charge are 0, so RAROC is undefined; the saving is a cost avoided, in ₹ lakh a year, at the file's volume (about 49 transactions a day). adaptive_fraud_stress_lakh is the extra cost a year if every fraud moves below the cut."
+}
