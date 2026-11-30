@@ -1,0 +1,13 @@
+scenario,input,decisions_changed,fund,review,reject,fund_capital_cr,base_fund_kept
+Base,base,0,30,7,143,44.8046,30
+P(success): risk rating,success model,8,28,11,141,39.9652,28
+P(success): ML model,success model,3,29,8,143,42.7944,29
+Loss on failure 25%,failure cost,7,30,14,136,44.8046,30
+Loss on failure 100%,failure cost,12,23,3,154,34.9542,23
+Horizon 3 years,horizon,37,0,2,178,0.0,0
+Horizon 7 years,horizon,44,31,49,100,47.0745,30
+Horizon 10 years,horizon,83,31,88,61,47.0745,30
+Rate: Interest_Rate only,discount rate,23,35,21,124,51.6053,30
+Rate: + 2/4/6,discount rate,5,31,10,139,45.7462,30
+Rate: flat 12%,discount rate,9,27,10,143,42.3371,26
+Monte Carlo: triangular,risk reading,0,30,7,143,44.8046,30
