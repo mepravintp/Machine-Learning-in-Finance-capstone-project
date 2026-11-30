@@ -25,7 +25,7 @@ def shap_explanation(predict_fn, background, X, max_background=200, seed=SEED):
     """
     import shap
     bg = background.sample(min(max_background, len(background)), random_state=seed)
-    return shap.Explainer(predict_fn, bg, seed=seed)(X)
+    return shap.Explainer(predict_fn, bg, seed=seed)(X, silent=True)
 
 
 def top_drivers(explanation, n=5):
