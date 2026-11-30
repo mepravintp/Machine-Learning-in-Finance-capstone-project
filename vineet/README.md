@@ -51,7 +51,7 @@ Notebooks run from their own folder, which is what `../src` assumes.
 | 01 | 01_strategic_initiatives | 1 Strategic initiatives | Done: Fund 30 (₹44.8 cr), Review 7, Reject 143; handoff written |
 | 02 | 02_credit_risk | 2 Credit risk | Done: Approve 1,600 (₹118.0 cr), Review 2,403, Reject 997; ml_edge none on the hold-out; handoff written |
 | 03 | 03_fraud | 3 Fraud detection | Done: flag ₹24,700 and above, 4.4 alerts a day, saves ₹14.3 lakh a year; no model beats the rule (ml_edge none); handoff written |
-| 04 | 04_churn_clv | 4 Churn and CLV | Skeleton |
+| 04 | 04_churn_clv | 4 Churn and CLV | Done: call the 1,000 highest-CLV customers; no churn model beats the 1.78% base rate (ml_edge none); CLV is an exact formula; break-even save rate 20.4%; handoff written |
 | 05 | 05_equity_returns | 5 Equity returns | Skeleton |
 | 06 | 06_portfolio | 6 Portfolio optimisation | Skeleton |
 | 07 | 07_hft | 7 High-frequency order book | Skeleton |

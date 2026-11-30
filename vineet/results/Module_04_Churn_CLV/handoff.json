@@ -1,0 +1,44 @@
+{
+  "module": "Module_04_Churn_CLV",
+  "lines": [
+    {
+      "business_line": "Retention campaign (RM calls)",
+      "capacity_cr": 0.0,
+      "expected_return_pct": 0.0,
+      "expected_loss_pct": 0.0,
+      "capital_charge_pct": 0.0,
+      "stress_loss_pct": 0.0,
+      "raroc_pct": null,
+      "ml_edge": "none",
+      "evidence": "Call the 1,000 highest-CLV customers (₹93,019 and above; ₹13.79 cr of CLV). No churn model beats the 1.78% base rate: best out-of-fold AUC 0.537 (XGBoost), permutation p 0.22, 0.43 against the best of five; so value alone ranks the list. Back-test: the list held 14 churners and ₹18.7 lakh of churned CLV, above 99.4% of random lists (mean ₹11.2 lakh). At a 20% save rate and ₹500 a call: net −₹0.1 lakh at face value, +₹17.8 lakh under the lifetime reading; break-even save rate 20.4% and 4.4%.",
+      "key_risks": [
+        {
+          "risk": "The save rate is unknown and decides the money (break-even 20% at face value); a churn-based pilot needs 19,465 customers per arm to measure 20%",
+          "control": "Hold out a random 100 of the list each wave; compare 90-day balance outflow and product closures, which are far more frequent than churn, and pool waves until the save rate is known"
+        },
+        {
+          "risk": "No churn signal: the file is one snapshot of levels, so a score cannot tell who will leave",
+          "control": "Record dated events (balance trend, product closures, complaint dates, logins) and rerun step 2 each quarter; use a score only if it beats the base rate on log loss with a permutation p below 5%"
+        },
+        {
+          "risk": "Estimated_CLV is a formula of one year's margin; read as a lifetime value it is worth 4.64× more, so every rupee figure carries that range",
+          "control": "Agree the definition with finance; the list is the same under both readings"
+        }
+      ],
+      "list_size": 1000,
+      "campaign_cost_lakh": 5.0,
+      "list_clv_cr": 13.79,
+      "expected_churned_clv_in_list_lakh": 24.54,
+      "expected_saved_lakh": 4.91,
+      "expected_net_lakh": -0.09,
+      "lifetime_expected_net_lakh": 17.79,
+      "break_even_save_rate": 0.2038,
+      "lifetime_break_even_save_rate": 0.0439,
+      "calls_clearing_cost_face_value": 331,
+      "book_clv_cr": 32.8,
+      "clv_at_risk_lakh_year": 58.39,
+      "stress_net_save_10pct_lakh": -2.55
+    }
+  ],
+  "notes": "The retention campaign uses operating spend, not capital: capacity and capital charge are 0, so RAROC is undefined. Rupee figures are for one campaign of 1,000 calls at face-value CLV unless marked lifetime (Estimated_CLV × 4.64: 10 years, 15% hurdle, 1.78% churn a year). clv_at_risk_lakh_year is the book's CLV × the base churn rate."
+}
