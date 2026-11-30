@@ -1,0 +1,4 @@
+,revenue_sd,fundable_below_20,fundable_20_40,fundable_above_40,npv_positive_above_20
+triangular,0.061210528189844134,37.0,0.0,0.0,16.0
+uniform,0.0865760768771774,34.0,3.0,0.0,24.0
+normal,0.1500103182791523,32.0,5.0,0.0,26.0
