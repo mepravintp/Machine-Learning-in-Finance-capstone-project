@@ -1,0 +1,4 @@
+,gain,ci_low,ci_high,kept
+Anomaly score as an input (log-loss gain),0.0008812722681766808,0.00024918370640945604,0.0015501590993211999,True
+"Anomaly score as an input (saving per 1,000 at 4.8%, ₹)",444.44444444444446,-5447.222222222222,3777.777777777778,False
+"Rank blend, w = 0.0 (PR-AUC gain)",0.0,0.0,0.0,False
