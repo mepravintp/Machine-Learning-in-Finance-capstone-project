@@ -29,14 +29,15 @@ def shap_explanation(predict_fn, background, X, max_background=200, seed=SEED):
 
 
 def top_drivers(explanation, n=5):
-    """Mean |SHAP| per feature, with the direction: + when higher values of the feature raise the score."""
+    """Mean |SHAP| per feature, with the direction: + when higher values of the feature raise the score,
+    0 when the feature has no effect (e.g. dropped by a lasso)."""
     values, data = explanation.values, np.asarray(explanation.data, dtype=float)
-    direction = [np.corrcoef(data[:, j], values[:, j])[0, 1] if data[:, j].std() > 0 else 0.0
-                 for j in range(values.shape[1])]
+    direction = [np.corrcoef(data[:, j], values[:, j])[0, 1] if data[:, j].std() > 0 and values[:, j].std() > 0
+                 else 0.0 for j in range(values.shape[1])]
     table = pd.DataFrame({
         "feature": explanation.feature_names,
         "mean_abs_shap": np.abs(values).mean(axis=0),
-        "direction": np.where(np.asarray(direction) >= 0, "+", "-"),
+        "direction": np.select([np.asarray(direction) > 0, np.asarray(direction) < 0], ["+", "-"], "0"),
     })
     return table.sort_values("mean_abs_shap", ascending=False).head(n).reset_index(drop=True)
 
