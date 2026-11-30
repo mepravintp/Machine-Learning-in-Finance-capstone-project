@@ -1,0 +1,7 @@
+,auc,direction,ranking_power
+Amount_to_Avg,0.800181069076191,higher = more fraud,0.800181069076191
+Amount,0.7987770242690873,higher = more fraud,0.7987770242690873
+Historical_Avg_Transaction,0.4096242872737044,lower = more fraud,0.5903757127262956
+Account_Age_Months,0.5224216464910195,higher = more fraud,0.5224216464910195
+Transaction_Frequency,0.47762799917957216,lower = more fraud,0.5223720008204278
+Hour,0.5130696560360368,higher = more fraud,0.5130696560360368
