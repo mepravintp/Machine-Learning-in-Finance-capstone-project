@@ -16,6 +16,7 @@ ASSUMPTIONS = {
     "TOTAL_CAPITAL_CR": 1000,                                 # ₹ crore to allocate (brief)
     "LGD": 0.40,                                              # brief; collateral-based LGD is the sensitivity
     "FUNDING_COST": 0.065,                                    # annual funding cost behind lending margins
+    "HURDLE_RATE": 0.15,                                      # pre-tax return required on capital; 10% and 20% tested
     "FRAUD_MISS_COST": 10_000,                                # ₹ per missed fraud (brief)
     "FRAUD_ALERT_COST": 500,                                  # ₹ per false alarm (brief)
     "RETENTION_CONTACTS": 1000,                               # customers the RM team can contact (brief)
