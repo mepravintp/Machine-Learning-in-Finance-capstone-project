@@ -28,8 +28,12 @@ python -m pytest                 # from vineet/
 jupyter lab notebooks/           # run 00 → 10 in order
 ```
 
-Data is read from `../novafin_capstone/data/` and never copied or edited. To read it from somewhere else
-(e.g. Colab), set `NOVAFIN_DATA` to the folder holding the CSVs.
+Data is read from `../novafin_capstone/data/` and never copied or edited. To read it from somewhere else,
+set `NOVAFIN_DATA` to the folder holding the CSVs.
+
+**Colab:** open any notebook and run it. Its first cell clones this repo into `/content` for the toolkit and
+data, then runs from `vineet/notebooks/`. Results and figures are written inside that clone; download them
+before the runtime resets.
 
 ## Conventions
 
