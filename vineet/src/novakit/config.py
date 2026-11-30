@@ -20,6 +20,9 @@ ASSUMPTIONS = {
     "FRAUD_MISS_COST": 10_000,                                # ₹ per missed fraud (brief)
     "FRAUD_ALERT_COST": 500,                                  # ₹ per false alarm (brief)
     "RETENTION_CONTACTS": 1000,                               # customers the RM team can contact (brief)
+    "CLV_HORIZON_YEARS": 10,                                  # Module 4 lifetime reading of Estimated_CLV (sensitivity)
+    "RETENTION_SAVE_RATE": 0.20,                              # share of would-be leavers a call keeps; 10% and 30% tested
+    "RETENTION_CONTACT_COST": 500,                            # ₹ per RM call; ₹250 and ₹1,500 (with an offer) tested
     "RISK_PREMIUM_PTS": {"Low": 3, "Medium": 5, "High": 8},   # Module 1 discount rate = Interest_Rate + premium
     "TERMINAL_GROWTH": 0.03,                                  # Module 1; 0% and 5% are the sensitivities
     "TRADING_COST_BPS": 10,                                   # per unit of turnover; rerun at 50 (TA9)
