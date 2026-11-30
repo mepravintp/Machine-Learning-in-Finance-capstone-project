@@ -1,0 +1,58 @@
+{
+  "module": "Module_06_Portfolio_Optimisation",
+  "lines": [
+    {
+      "business_line": "Equity investments (15 large caps, equal weight)",
+      "capacity_cr": 345.6,
+      "expected_return_pct": 13.7,
+      "expected_loss_pct": 0.0,
+      "capital_charge_pct": 100.0,
+      "stress_loss_pct": 37.44,
+      "raroc_pct": 13.7,
+      "ml_edge": "none",
+      "evidence": "Equal weight, rebalanced monthly. Backtest Feb 2023-Aug 2026, net of 10 bp: 14.9% a year at 7.8% volatility, Sharpe 1.07, worst drawdown -4.2%. No challenger (minimum variance, Markowitz, ML top 5, ML Markowitz) has a higher Sharpe ratio, gross or net: differences -0.02 to -0.42, Holm p 1.00; none in 18 flip-test settings. Expected return 13.7% from the whole file (standard error 3.3%). The file's stocks are uncorrelated; at a market-like correlation of 0.4 volatility is 19% and the one-year 99% loss 37%, about the Nifty 50's 2020 fall; 2008's was about 52%.",
+      "key_risks": [
+        {
+          "risk": "A market-wide fall: the file has no common factor, so its 4% drawdown understates the risk",
+          "control": "Size the sleeve on the 37% stress loss, not the backtest; watch the one-month 99% VaR at ρ = 0.4 (12%) against realised correlation"
+        },
+        {
+          "risk": "Switching to an optimiser that chases estimated means into concentration and turnover",
+          "control": "Hold 1/N; adopt a challenger only with a Holm-significant net Sharpe gain on real data, as in the rule used here"
+        },
+        {
+          "risk": "Liquidity of the least-traded stock limits the size",
+          "control": "Keep each position within a 5-day exit at 10% of daily traded value (₹23 cr a stock)"
+        }
+      ],
+      "weights": {
+        "AXISBANK": 0.066667,
+        "BHARTIARTL": 0.066667,
+        "HDFCBANK": 0.066667,
+        "HINDUNILVR": 0.066667,
+        "ICICIBANK": 0.066667,
+        "INFY": 0.066667,
+        "ITC": 0.066667,
+        "KOTAKBANK": 0.066667,
+        "LT": 0.066667,
+        "MARUTI": 0.066667,
+        "RELIANCE": 0.066667,
+        "SBIN": 0.066667,
+        "SUNPHARMA": 0.066667,
+        "TCS": 0.066667,
+        "TITAN": 0.066667
+      },
+      "backtest_net_return_pct": 14.85,
+      "backtest_net_volatility_pct": 7.79,
+      "backtest_net_sharpe": 1.072,
+      "backtest_max_drawdown_pct": -4.24,
+      "traded_per_month_pct": 6.54,
+      "expected_return_se_pct": 3.28,
+      "volatility_at_stress_correlation_pct": 19.36,
+      "stress_loss_with_expected_return_pct": 28.87,
+      "market_fall_2020_pct": 38.0,
+      "market_fall_2008_pct": 52.0
+    }
+  ],
+  "notes": "expected_return_pct is equal weight's mean daily return over the whole file × 261, less 0.1% costs. stress_loss_pct is the one-year loss at 99% confidence with each stock's own volatility and a common correlation of 0.4 (the file's is +0.00), and no expected return. capacity_cr is the size at which every position can be sold within 5 days at 10% of its median daily traded value; it is a ceiling, before the 35% limit on any one line."
+}
