@@ -1,0 +1,42 @@
+{
+  "ml_edge": "none",
+  "verdict": "No forecast ranks the stocks: mean monthly rank IC -0.011 to +0.035 over 43 months, Holm p 1.00 for all; detectable IC 0.080. No top-5 portfolio beats equal weight net of 10 bp in 42 flip scenarios.",
+  "recommended_weights": {
+    "AXISBANK": 0.066667,
+    "BHARTIARTL": 0.066667,
+    "HDFCBANK": 0.066667,
+    "HINDUNILVR": 0.066667,
+    "ICICIBANK": 0.066667,
+    "INFY": 0.066667,
+    "ITC": 0.066667,
+    "KOTAKBANK": 0.066667,
+    "LT": 0.066667,
+    "MARUTI": 0.066667,
+    "RELIANCE": 0.066667,
+    "SBIN": 0.066667,
+    "SUNPHARMA": 0.066667,
+    "TCS": 0.066667,
+    "TITAN": 0.066667
+  },
+  "equal_weight_net": {
+    "return_pa": 0.1484,
+    "volatility_pa": 0.0676,
+    "sharpe": 1.233,
+    "max_drawdown": -0.0244,
+    "traded_per_month": 0.0654,
+    "period": "2023-02 to 2026-08"
+  },
+  "best_forecast_ic": {
+    "forecast": "Reversal (minus 20d)",
+    "mean_ic": 0.0355
+  },
+  "files": {
+    "predictions": "results/Module_05_Equity_Returns/oos_predictions.csv",
+    "portfolio_returns": "results/Module_05_Equity_Returns/portfolio_monthly_net.csv"
+  },
+  "assumptions": {
+    "cost_bps": 10,
+    "risk_free": 0.065,
+    "stocks_held": 5
+  }
+}
