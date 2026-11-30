@@ -1,0 +1,50 @@
+{
+  "module": "Module_07_HFT",
+  "lines": [
+    {
+      "business_line": "Execution aid (order timing on NovaFin's own trades)",
+      "capacity_cr": 0.0,
+      "expected_return_pct": 0.0,
+      "expected_loss_pct": 0.0,
+      "capital_charge_pct": 0.0,
+      "stress_loss_pct": 0.0,
+      "raroc_pct": null,
+      "ml_edge": "validated",
+      "evidence": "Logistic, all features on 26 order-book features, chosen on validation log loss (11.6% below class priors on test; XGBoost ties, a neural network is worse). Waiting 100 ms when it leans in the order's favour saves 1.31 bp per order (1.28-1.35) on the test days, +0.031 bp more than OBI alone (+0.014 to +0.048): ₹1.3 lakh per ₹100 cr of orders. As a stand-alone desk the signal nets +0.59 bp a trade after the spread and 3.5 bp fees (break-even fee 4.1 bp), about ₹8 lakh a year at ₹10 lakh a trade, and loses -1.43 bp a trade one row late: not funded.",
+      "key_risks": [
+        {
+          "risk": "Latency: the signal is worth something only at the moment the book is seen",
+          "control": "Run next to the order router; switch the aid off if the realised saving per order is below zero over a rolling week"
+        },
+        {
+          "risk": "Decay as other desks trade the same imbalance",
+          "control": "Re-fit monthly on the latest 14 days; track calibration and the saving against the OBI-only rule, and fall back to OBI if the model stops beating it"
+        },
+        {
+          "risk": "The spread widening during the wait, or large child orders walking the book",
+          "control": "Keep child orders within level-1 depth; wait at most 100 ms, and never on orders with a deadline"
+        }
+      ],
+      "saving_bp_per_order": 1.315,
+      "saving_low_bp": 1.28,
+      "saving_high_bp": 1.353,
+      "saving_vs_obi_only_bp": 0.0306,
+      "saving_lakh_per_100cr": 1.31,
+      "saving_lakh_equity_sleeve_first_year": 8.18,
+      "orders_waiting": 0.5,
+      "waits_that_pay": 0.691,
+      "loss_per_wrong_wait_bp": 3.22,
+      "saving_one_row_late_bp": 0.549,
+      "trading_net_bp_per_trade": 0.591,
+      "trading_net_low_bp": 0.131,
+      "trading_break_even_fee_bp": 4.09,
+      "trading_trades_per_day": 329.0,
+      "trading_best_size_lakh": 10,
+      "trading_lakh_per_year": 7.97,
+      "trading_net_one_row_late_bp": -1.431,
+      "trading_ml_edge": "weak",
+      "trading_recommended_capital_cr": 0
+    }
+  ],
+  "notes": "The execution aid uses no capital: capacity and capital charge are 0, so RAROC is undefined; its value is a cost saving per order, in bp and in ₹ lakh per ₹100 cr of NovaFin's own orders. The stand-alone trading desk is not recommended (capital 0 against the 3% cap): +0.59 bp a trade net of the spread and 3.5 bp fees on 3 test days, capacity limited by the thin side of the book, and negative one row late. Fees are an assumption (STT 2.5 bp on the sell leg plus about 1 bp of other charges); the break-even fee is reported so Module 9 can test another."
+}
