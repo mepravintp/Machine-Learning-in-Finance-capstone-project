@@ -31,6 +31,9 @@ ASSUMPTIONS = {
     "CAPITAL_CHARGE": {"corporate": 1.00, "retail": 0.75, "equity": 1.00, "liquidity": 0.00},
     "MAX_LINE_SHARE": 0.35,                                   # no line above 35% of the ₹1,000 cr
     "MAX_HFT_SHARE": 0.03,
+    "HFT_FEES_BPS": 3.5,                                      # per round trip, NSE intraday equity: STT 2.5 (sell leg),
+                                                              # stamp 0.3 (buy), exchange about 0.3 a leg, GST and SEBI fees;
+                                                              # brokerage and the spread excluded
 }
 
 # Units: initiatives are in ₹ lakh, loans and customers in rupees, the liquidity file in ₹ crore (weakest assumption).
