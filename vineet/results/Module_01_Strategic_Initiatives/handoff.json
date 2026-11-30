@@ -1,0 +1,79 @@
+{
+  "module": "Module_01_Strategic_Initiatives",
+  "lines": [
+    {
+      "business_line": "Strategic initiatives",
+      "capacity_cr": 44.8,
+      "expected_return_pct": 27.76,
+      "expected_loss_pct": 7.17,
+      "capital_charge_pct": 100.0,
+      "stress_loss_pct": 33.64,
+      "raroc_pct": 20.59,
+      "ml_edge": "weak",
+      "evidence": "30 of 180 initiatives funded: eNPV > 0 with half the investment lost on failure, P(NPV < 0) < 20% over 10,000 draws, NPV positive by year 4. Success model beats the base rate only at p = 0.055; the horizon changes 37-83 decisions, the success model 3-8.",
+      "key_risks": [
+        {
+          "risk": "Value after year 3 is assumed (the data has three years); a 3-year view funds nothing",
+          "control": "Fund in stages; re-test each initiative on year-3 actual cash flows before releasing the rest"
+        },
+        {
+          "risk": "Success cannot be predicted (6 funded initiatives, incl. the two largest, are recorded failures)",
+          "control": "Tranches after the first only on meeting year-1 revenue; investment committee signs off each release"
+        },
+        {
+          "risk": "Revenue forecast error drives the risk (11% of the 12% mean P(NPV < 0) on its own)",
+          "control": "Independent revenue validation before release; Review list held until it is done"
+        }
+      ],
+      "stress_loss_one_year_pct": 11.5,
+      "core_capacity_cr": 32.12,
+      "review_option_cr": 10.19,
+      "expected_irr_net_pct": 20.59,
+      "stressed_irr_net_pct": 7.25,
+      "enpv_cr": 11.54,
+      "fund_initiatives": [
+        1003,
+        1006,
+        1016,
+        1021,
+        1022,
+        1024,
+        1026,
+        1031,
+        1032,
+        1033,
+        1034,
+        1038,
+        1041,
+        1062,
+        1074,
+        1075,
+        1083,
+        1091,
+        1095,
+        1103,
+        1107,
+        1115,
+        1125,
+        1131,
+        1135,
+        1149,
+        1153,
+        1154,
+        1177,
+        1179
+      ],
+      "review_initiatives": [
+        1047,
+        1071,
+        1072,
+        1080,
+        1087,
+        1159,
+        1162
+      ],
+      "assumptions": "₹ lakh per the brief; 5-year life, year-3 cash flow held flat; rate = Interest_Rate + 3/5/8 by risk; P(success) 77% for all; 50% of the investment lost on failure"
+    }
+  ],
+  "notes": "Capacity is a ceiling: Module 9 may fund less. The robust core is funded in all ten alternative scenarios of the flip test. stress_loss_pct is the value lost over the projects' life; stress_loss_one_year_pct is the same stress in one year, comparable with the other lines."
+}

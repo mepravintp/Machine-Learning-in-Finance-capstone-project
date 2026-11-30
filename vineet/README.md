@@ -48,7 +48,7 @@ Notebooks run from their own folder, which is what `../src` assumes.
 | # | Notebook | Module | Status |
 |---|---|---|---|
 | 00 | 00_setup_and_data_audit | Data audit | Done: matches the blueprint's audit table, two refinements noted |
-| 01 | 01_strategic_initiatives | 1 Strategic initiatives | Skeleton |
+| 01 | 01_strategic_initiatives | 1 Strategic initiatives | Done: Fund 30 (₹44.8 cr), Review 7, Reject 143; handoff written |
 | 02 | 02_credit_risk | 2 Credit risk | Skeleton |
 | 03 | 03_fraud | 3 Fraud detection | Skeleton |
 | 04 | 04_churn_clv | 4 Churn and CLV | Skeleton |
