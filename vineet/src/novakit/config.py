@@ -26,6 +26,7 @@ ASSUMPTIONS = {
     "RISK_PREMIUM_PTS": {"Low": 3, "Medium": 5, "High": 8},   # Module 1 discount rate = Interest_Rate + premium
     "TERMINAL_GROWTH": 0.03,                                  # Module 1; 0% and 5% are the sensitivities
     "TRADING_COST_BPS": 10,                                   # per unit of turnover; rerun at 50 (TA9)
+    "RISK_FREE_RATE": 0.065,                                  # annual, for Sharpe ratios (about the 91-day T-bill)
     "VAR_CONFIDENCE": 0.99,
     "CAPITAL_CHARGE": {"corporate": 1.00, "retail": 0.75, "equity": 1.00, "liquidity": 0.00},
     "MAX_LINE_SHARE": 0.35,                                   # no line above 35% of the ₹1,000 cr
