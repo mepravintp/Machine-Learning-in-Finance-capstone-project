@@ -1,0 +1,16 @@
+,value
+contacts,1000.0
+clv_of_list_cr,13.785488060999999
+lowest_clv_in_list,93018.62
+expected_churners_in_list,17.8
+expected_churned_clv_lakh,24.53816874858
+expected_saved_lakh,4.907633749716
+cost_lakh,5.0
+expected_net_lakh,-0.09236625028399983
+break_even_save_rate,0.20376418677491348
+break_even_clv,140449.43820224717
+contacts_clearing_cost,331.0
+net_if_only_those_lakh,0.5710232205400001
+lifetime_expected_saved_lakh,22.792963910222245
+lifetime_expected_net_lakh,17.792963910222245
+lifetime_break_even_save_rate,0.043873188407564566

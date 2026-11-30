@@ -1,0 +1,1001 @@
+Rank,Customer_ID,Estimated_CLV,Group,Largest_value_source,Complaints,P_churn,Expected_value_saved,Clears_call_cost
+1,300294,439366.88,Protect,Deposits (3% of balance),5,0.0178,1564.15,True
+2,303835,399209.67,Protect,Deposits (3% of balance),3,0.0178,1421.19,True
+3,302461,381254.73,Protect,Investments (1.8%),1,0.0178,1357.27,True
+4,301695,377115.94,Protect,Investments (1.8%),2,0.0178,1342.53,True
+5,300870,371429.04,Protect,Income (4%),1,0.0178,1322.29,True
+6,300137,343226.85,Protect,Income (4%),0,0.0178,1221.89,True
+7,302893,337695.14,Protect,Investments (1.8%),2,0.0178,1202.19,True
+8,302198,322815.19,Protect,Income (4%),2,0.0178,1149.22,True
+9,304834,318071.86,Protect,Income (4%),0,0.0178,1132.34,True
+10,300415,315234.42,Protect,Investments (1.8%),1,0.0178,1122.23,True
+11,304525,307597.68,Protect,Investments (1.8%),0,0.0178,1095.05,True
+12,301798,306559.37,Protect,Income (4%),1,0.0178,1091.35,True
+13,300136,303601.11,Protect,Income (4%),0,0.0178,1080.82,True
+14,300391,299935.57,Protect,Investments (1.8%),1,0.0178,1067.77,True
+15,300310,298396.13,Protect,Investments (1.8%),1,0.0178,1062.29,True
+16,303324,297721.6,Protect,Investments (1.8%),2,0.0178,1059.89,True
+17,304309,292283.58,Protect,Investments (1.8%),2,0.0178,1040.53,True
+18,303511,286329.72,Protect,Income (4%),1,0.0178,1019.33,True
+19,304707,283799.74,Priority retention,Investments (1.8%),1,0.0178,1010.33,True
+20,302897,283666.76,Priority retention,Income (4%),0,0.0178,1009.85,True
+21,302235,280856.68,Priority retention,Investments (1.8%),2,0.0178,999.85,True
+22,301454,280425.8,Protect,Deposits (3% of balance),0,0.0178,998.32,True
+23,302580,278418.21,Protect,Investments (1.8%),1,0.0178,991.17,True
+24,301945,276030.83,Protect,Investments (1.8%),0,0.0178,982.67,True
+25,304771,273357.0,Protect,Income (4%),3,0.0178,973.15,True
+26,303681,272580.53,Priority retention,Income (4%),2,0.0178,970.39,True
+27,303567,270708.15,Protect,Deposits (3% of balance),5,0.0178,963.72,True
+28,303717,263868.13,Priority retention,Deposits (3% of balance),1,0.0178,939.37,True
+29,304230,263557.29,Protect,Investments (1.8%),3,0.0178,938.26,True
+30,301312,260381.18,Protect,Income (4%),1,0.0178,926.96,True
+31,300095,260009.33,Protect,Deposits (3% of balance),1,0.0178,925.63,True
+32,304206,259997.49,Priority retention,Deposits (3% of balance),2,0.0178,925.59,True
+33,303901,259934.11,Protect,Income (4%),2,0.0178,925.37,True
+34,303171,257287.85,Protect,Income (4%),1,0.0178,915.94,True
+35,301936,255475.97,Protect,Income (4%),0,0.0178,909.49,True
+36,302841,254193.85,Protect,Investments (1.8%),3,0.0178,904.93,True
+37,302115,253998.78,Protect,Income (4%),3,0.0178,904.24,True
+38,304187,253944.88,Protect,Income (4%),3,0.0178,904.04,True
+39,300873,252788.06,Priority retention,Deposits (3% of balance),2,0.0178,899.93,True
+40,304003,252700.85,Protect,Investments (1.8%),2,0.0178,899.62,True
+41,301938,251713.27,Protect,Income (4%),1,0.0178,896.1,True
+42,304259,248889.78,Protect,Deposits (3% of balance),2,0.0178,886.05,True
+43,301869,243190.55,Protect,Income (4%),1,0.0178,865.76,True
+44,303082,240803.06,Protect,Investments (1.8%),0,0.0178,857.26,True
+45,304880,240346.39,Priority retention,Income (4%),3,0.0178,855.63,True
+46,303400,239414.73,Protect,Investments (1.8%),0,0.0178,852.32,True
+47,300271,239369.73,Protect,Investments (1.8%),0,0.0178,852.16,True
+48,302319,239055.43,Protect,Investments (1.8%),1,0.0178,851.04,True
+49,304545,238665.84,Protect,Investments (1.8%),2,0.0178,849.65,True
+50,300532,236822.18,Protect,Investments (1.8%),0,0.0178,843.09,True
+51,302266,236119.82,Protect,Investments (1.8%),1,0.0178,840.59,True
+52,300175,234605.98,Protect,Income (4%),2,0.0178,835.2,True
+53,301677,234592.41,Protect,Investments (1.8%),1,0.0178,835.15,True
+54,300720,233989.97,Protect,Income (4%),2,0.0178,833.0,True
+55,303215,233759.29,Priority retention,Income (4%),2,0.0178,832.18,True
+56,302220,229351.72,Protect,Income (4%),1,0.0178,816.49,True
+57,301737,228942.87,Protect,Income (4%),1,0.0178,815.04,True
+58,301068,228742.06,Priority retention,Income (4%),2,0.0178,814.32,True
+59,302852,228475.24,Protect,Investments (1.8%),1,0.0178,813.37,True
+60,300708,227443.73,Protect,Investments (1.8%),3,0.0178,809.7,True
+61,300588,226215.44,Protect,Investments (1.8%),0,0.0178,805.33,True
+62,302237,225867.7,Priority retention,Income (4%),2,0.0178,804.09,True
+63,301119,225696.43,Priority retention,Income (4%),3,0.0178,803.48,True
+64,302245,223815.83,Protect,Income (4%),1,0.0178,796.78,True
+65,303291,221497.82,Protect,Investments (1.8%),1,0.0178,788.53,True
+66,302040,220450.87,Protect,Investments (1.8%),1,0.0178,784.81,True
+67,301496,220230.48,Protect,Income (4%),0,0.0178,784.02,True
+68,303740,219419.7,Protect,Investments (1.8%),0,0.0178,781.13,True
+69,300981,219406.18,Protect,Investments (1.8%),0,0.0178,781.09,True
+70,300792,218280.8,Protect,Income (4%),3,0.0178,777.08,True
+71,302321,218004.16,Protect,Investments (1.8%),0,0.0178,776.09,True
+72,303525,217145.2,Protect,Deposits (3% of balance),2,0.0178,773.04,True
+73,301800,217109.06,Protect,Income (4%),2,0.0178,772.91,True
+74,303405,216967.98,Protect,Investments (1.8%),1,0.0178,772.41,True
+75,300049,216130.27,Protect,Income (4%),1,0.0178,769.42,True
+76,301266,215605.2,Protect,Deposits (3% of balance),2,0.0178,767.55,True
+77,301851,214668.13,Protect,Income (4%),1,0.0178,764.22,True
+78,301056,213917.86,Protect,Income (4%),2,0.0178,761.55,True
+79,300106,213742.77,Protect,Investments (1.8%),1,0.0178,760.92,True
+80,301121,212467.11,Priority retention,Income (4%),0,0.0178,756.38,True
+81,304006,211989.54,Protect,Income (4%),1,0.0178,754.68,True
+82,302030,209282.18,Protect,Investments (1.8%),0,0.0178,745.04,True
+83,302412,208861.21,Protect,Income (4%),1,0.0178,743.55,True
+84,303490,208776.33,Priority retention,Income (4%),2,0.0178,743.24,True
+85,300885,208277.56,Protect,Income (4%),2,0.0178,741.47,True
+86,302553,206939.04,Priority retention,Income (4%),1,0.0178,736.7,True
+87,300688,206849.58,Priority retention,Deposits (3% of balance),1,0.0178,736.38,True
+88,301868,206778.09,Protect,Income (4%),1,0.0178,736.13,True
+89,304669,206689.94,Protect,Investments (1.8%),2,0.0178,735.82,True
+90,303259,205967.26,Protect,Investments (1.8%),1,0.0178,733.24,True
+91,304609,205377.04,Protect,Income (4%),1,0.0178,731.14,True
+92,303446,204441.15,Protect,Income (4%),1,0.0178,727.81,True
+93,301548,204402.0,Priority retention,Deposits (3% of balance),1,0.0178,727.67,True
+94,300923,204029.84,Protect,Investments (1.8%),2,0.0178,726.35,True
+95,304408,203304.73,Protect,Income (4%),0,0.0178,723.76,True
+96,302799,201702.77,Protect,Deposits (3% of balance),2,0.0178,718.06,True
+97,301503,200671.41,Protect,Investments (1.8%),1,0.0178,714.39,True
+98,303497,199886.48,Protect,Income (4%),2,0.0178,711.6,True
+99,300197,198713.13,Priority retention,Investments (1.8%),0,0.0178,707.42,True
+100,301050,198245.29,Protect,Income (4%),0,0.0178,705.75,True
+101,304597,198123.2,Protect,Investments (1.8%),2,0.0178,705.32,True
+102,304331,197698.99,Protect,Investments (1.8%),1,0.0178,703.81,True
+103,302638,197292.16,Protect,Income (4%),1,0.0178,702.36,True
+104,304291,197196.02,Priority retention,Deposits (3% of balance),1,0.0178,702.02,True
+105,302626,196636.17,Protect,Income (4%),1,0.0178,700.02,True
+106,300933,196246.25,Protect,Investments (1.8%),0,0.0178,698.64,True
+107,304793,195326.83,Protect,Investments (1.8%),3,0.0178,695.36,True
+108,303618,195200.45,Protect,Investments (1.8%),2,0.0178,694.91,True
+109,300446,194338.64,Protect,Deposits (3% of balance),2,0.0178,691.85,True
+110,303211,193124.74,Protect,Investments (1.8%),3,0.0178,687.52,True
+111,301620,192806.71,Protect,Income (4%),5,0.0178,686.39,True
+112,301163,191611.31,Protect,Income (4%),1,0.0178,682.14,True
+113,302916,191572.84,Protect,Income (4%),1,0.0178,682.0,True
+114,304725,191493.31,Priority retention,Income (4%),0,0.0178,681.72,True
+115,304395,191479.7,Protect,Income (4%),1,0.0178,681.67,True
+116,304074,190627.42,Protect,Income (4%),0,0.0178,678.63,True
+117,300061,189436.15,Protect,Investments (1.8%),3,0.0178,674.39,True
+118,300235,188982.35,Protect,Income (4%),1,0.0178,672.78,True
+119,300610,188714.62,Protect,Investments (1.8%),2,0.0178,671.82,True
+120,300122,188653.81,Protect,Income (4%),1,0.0178,671.61,True
+121,302717,188205.6,Priority retention,Deposits (3% of balance),0,0.0178,670.01,True
+122,300243,188203.8,Protect,Income (4%),2,0.0178,670.01,True
+123,301401,187630.74,Protect,Investments (1.8%),4,0.0178,667.97,True
+124,303327,187618.77,Protect,Income (4%),1,0.0178,667.92,True
+125,300480,186663.29,Priority retention,Income (4%),3,0.0178,664.52,True
+126,304700,185893.93,Protect,Income (4%),0,0.0178,661.78,True
+127,304663,185313.32,Protect,Deposits (3% of balance),2,0.0178,659.72,True
+128,304131,185098.94,Protect,Investments (1.8%),1,0.0178,658.95,True
+129,303558,184838.14,Protect,Income (4%),1,0.0178,658.02,True
+130,301809,184566.28,Protect,Deposits (3% of balance),0,0.0178,657.06,True
+131,302252,184503.93,Priority retention,Income (4%),3,0.0178,656.83,True
+132,301271,183608.33,Protect,Income (4%),1,0.0178,653.65,True
+133,303514,183136.99,Protect,Income (4%),1,0.0178,651.97,True
+134,303647,182904.08,Protect,Investments (1.8%),1,0.0178,651.14,True
+135,303294,182066.74,Protect,Income (4%),1,0.0178,648.16,True
+136,301745,181405.01,Protect,Investments (1.8%),2,0.0178,645.8,True
+137,300695,181381.12,Protect,Income (4%),2,0.0178,645.72,True
+138,301922,181072.44,Protect,Income (4%),1,0.0178,644.62,True
+139,301949,180668.54,Priority retention,Deposits (3% of balance),1,0.0178,643.18,True
+140,300639,180581.38,Protect,Income (4%),2,0.0178,642.87,True
+141,303885,180483.84,Protect,Income (4%),2,0.0178,642.52,True
+142,301430,180224.01,Protect,Deposits (3% of balance),1,0.0178,641.6,True
+143,302400,179311.3,Priority retention,Income (4%),3,0.0178,638.35,True
+144,302238,179119.11,Protect,Income (4%),3,0.0178,637.66,True
+145,304067,178614.62,Protect,Investments (1.8%),2,0.0178,635.87,True
+146,300008,178474.5,Protect,Income (4%),1,0.0178,635.37,True
+147,301327,177852.16,Protect,Investments (1.8%),0,0.0178,633.15,True
+148,302693,177838.46,Protect,Income (4%),0,0.0178,633.1,True
+149,301005,176961.63,Priority retention,Deposits (3% of balance),3,0.0178,629.98,True
+150,300003,176662.09,Protect,Income (4%),2,0.0178,628.92,True
+151,303588,176121.18,Priority retention,Income (4%),1,0.0178,626.99,True
+152,301038,175940.98,Protect,Income (4%),1,0.0178,626.35,True
+153,303953,175426.52,Protect,Income (4%),3,0.0178,624.52,True
+154,301617,175405.81,Protect,Deposits (3% of balance),2,0.0178,624.44,True
+155,304184,174992.46,Protect,Income (4%),0,0.0178,622.97,True
+156,301400,174977.82,Protect,Investments (1.8%),3,0.0178,622.92,True
+157,302784,174189.0,Priority retention,Deposits (3% of balance),2,0.0178,620.11,True
+158,301385,173606.05,Protect,Income (4%),2,0.0178,618.04,True
+159,303599,172606.8,Protect,Income (4%),0,0.0178,614.48,True
+160,304269,172551.09,Protect,Deposits (3% of balance),3,0.0178,614.28,True
+161,304229,172365.53,Protect,Income (4%),2,0.0178,613.62,True
+162,302997,172238.9,Protect,Income (4%),0,0.0178,613.17,True
+163,302511,172237.57,Protect,Investments (1.8%),3,0.0178,613.17,True
+164,303949,172138.57,Protect,Income (4%),2,0.0178,612.81,True
+165,302138,171071.15,Protect,Deposits (3% of balance),4,0.0178,609.01,True
+166,304758,170936.07,Priority retention,Income (4%),1,0.0178,608.53,True
+167,301878,170770.14,Priority retention,Income (4%),1,0.0178,607.94,True
+168,304039,170325.65,Protect,Deposits (3% of balance),2,0.0178,606.36,True
+169,301407,169744.41,Protect,Investments (1.8%),1,0.0178,604.29,True
+170,303986,169634.09,Priority retention,Deposits (3% of balance),0,0.0178,603.9,True
+171,303834,168800.02,Protect,Income (4%),4,0.0178,600.93,True
+172,304564,168794.07,Protect,Income (4%),2,0.0178,600.91,True
+173,303684,168695.57,Protect,Income (4%),0,0.0178,600.56,True
+174,300702,168306.95,Protect,Income (4%),1,0.0178,599.17,True
+175,304223,168196.84,Protect,Income (4%),0,0.0178,598.78,True
+176,304476,167828.23,Protect,Income (4%),0,0.0178,597.47,True
+177,300239,166959.5,Protect,Investments (1.8%),1,0.0178,594.38,True
+178,300498,166468.87,Protect,Income (4%),1,0.0178,592.63,True
+179,300604,165993.74,Protect,Investments (1.8%),2,0.0178,590.94,True
+180,304464,165949.86,Protect,Income (4%),2,0.0178,590.78,True
+181,302538,165823.85,Protect,Income (4%),0,0.0178,590.33,True
+182,304904,165817.63,Priority retention,Income (4%),0,0.0178,590.31,True
+183,301149,165710.94,Protect,Deposits (3% of balance),4,0.0178,589.93,True
+184,303604,165582.53,Protect,Income (4%),2,0.0178,589.47,True
+185,300349,165506.57,Protect,Income (4%),0,0.0178,589.2,True
+186,303023,165396.19,Protect,Income (4%),1,0.0178,588.81,True
+187,304687,164911.19,Protect,Income (4%),2,0.0178,587.08,True
+188,304933,164647.57,Protect,Income (4%),3,0.0178,586.15,True
+189,300259,164301.12,Priority retention,Income (4%),0,0.0178,584.91,True
+190,303045,164173.38,Priority retention,Income (4%),3,0.0178,584.46,True
+191,300974,163720.92,Priority retention,Deposits (3% of balance),0,0.0178,582.85,True
+192,304366,163688.1,Protect,Deposits (3% of balance),1,0.0178,582.73,True
+193,300031,163266.48,Protect,Investments (1.8%),1,0.0178,581.23,True
+194,300817,163229.1,Protect,Income (4%),0,0.0178,581.1,True
+195,300380,163020.35,Protect,Income (4%),1,0.0178,580.35,True
+196,302091,162966.61,Protect,Income (4%),0,0.0178,580.16,True
+197,303158,162695.93,Protect,Deposits (3% of balance),4,0.0178,579.2,True
+198,302835,162498.05,Protect,Investments (1.8%),1,0.0178,578.49,True
+199,302687,162459.75,Protect,Investments (1.8%),3,0.0178,578.36,True
+200,300799,162325.36,Protect,Income (4%),2,0.0178,577.88,True
+201,303121,161817.43,Protect,Deposits (3% of balance),0,0.0178,576.07,True
+202,302844,161802.2,Protect,Income (4%),0,0.0178,576.02,True
+203,302058,161512.89,Protect,Deposits (3% of balance),1,0.0178,574.99,True
+204,303181,161312.02,Protect,Income (4%),2,0.0178,574.27,True
+205,301240,160617.15,Protect,Income (4%),1,0.0178,571.8,True
+206,301775,160337.17,Protect,Income (4%),2,0.0178,570.8,True
+207,300091,160289.5,Protect,Income (4%),1,0.0178,570.63,True
+208,300541,160286.09,Priority retention,Deposits (3% of balance),1,0.0178,570.62,True
+209,301464,160113.82,Protect,Income (4%),2,0.0178,570.01,True
+210,304868,160003.7,Protect,Investments (1.8%),2,0.0178,569.61,True
+211,302513,159937.46,Protect,Investments (1.8%),0,0.0178,569.38,True
+212,300131,159791.58,Protect,Deposits (3% of balance),1,0.0178,568.86,True
+213,304127,159657.65,Protect,Income (4%),3,0.0178,568.38,True
+214,304766,159523.02,Protect,Investments (1.8%),3,0.0178,567.9,True
+215,300906,159350.45,Protect,Income (4%),0,0.0178,567.29,True
+216,300572,159266.83,Priority retention,Income (4%),1,0.0178,566.99,True
+217,301144,158916.32,Protect,Income (4%),1,0.0178,565.74,True
+218,302448,158871.68,Priority retention,Income (4%),3,0.0178,565.58,True
+219,304826,158652.38,Priority retention,Deposits (3% of balance),3,0.0178,564.8,True
+220,302842,158418.56,Protect,Investments (1.8%),2,0.0178,563.97,True
+221,303175,158382.98,Priority retention,Income (4%),2,0.0178,563.84,True
+222,304956,158279.61,Priority retention,Income (4%),0,0.0178,563.48,True
+223,301622,158141.08,Protect,Income (4%),0,0.0178,562.98,True
+224,303056,157941.05,Protect,Investments (1.8%),0,0.0178,562.27,True
+225,301397,157543.88,Protect,Deposits (3% of balance),3,0.0178,560.86,True
+226,301728,157463.24,Priority retention,Deposits (3% of balance),1,0.0178,560.57,True
+227,302226,157412.61,Protect,Investments (1.8%),0,0.0178,560.39,True
+228,301811,157347.99,Protect,Investments (1.8%),0,0.0178,560.16,True
+229,302375,157256.46,Protect,Deposits (3% of balance),0,0.0178,559.83,True
+230,304891,157127.41,Protect,Income (4%),1,0.0178,559.37,True
+231,300064,156928.75,Protect,Income (4%),0,0.0178,558.67,True
+232,300798,156738.99,Protect,Income (4%),1,0.0178,557.99,True
+233,300629,156110.21,Protect,Income (4%),0,0.0178,555.75,True
+234,300005,155669.08,Protect,Income (4%),2,0.0178,554.18,True
+235,304797,155469.72,Priority retention,Income (4%),1,0.0178,553.47,True
+236,304651,154914.09,Priority retention,Income (4%),2,0.0178,551.49,True
+237,304565,154866.66,Protect,Investments (1.8%),1,0.0178,551.33,True
+238,300886,154743.62,Priority retention,Income (4%),0,0.0178,550.89,True
+239,302043,154593.34,Protect,Income (4%),0,0.0178,550.35,True
+240,300795,154402.65,Protect,Investments (1.8%),0,0.0178,549.67,True
+241,301490,154106.17,Priority retention,Income (4%),1,0.0178,548.62,True
+242,301648,154001.58,Protect,Income (4%),3,0.0178,548.25,True
+243,300836,153877.92,Priority retention,Income (4%),1,0.0178,547.81,True
+244,301405,153503.17,Protect,Income (4%),1,0.0178,546.47,True
+245,300466,153331.24,Priority retention,Investments (1.8%),2,0.0178,545.86,True
+246,301930,153083.26,Protect,Income (4%),3,0.0178,544.98,True
+247,302791,153081.51,Protect,Investments (1.8%),0,0.0178,544.97,True
+248,304544,153077.62,Protect,Income (4%),2,0.0178,544.96,True
+249,304810,152926.57,Protect,Income (4%),2,0.0178,544.42,True
+250,303304,152779.74,Priority retention,Income (4%),0,0.0178,543.9,True
+251,302586,152520.06,Priority retention,Income (4%),1,0.0178,542.97,True
+252,303178,152469.2,Protect,Investments (1.8%),1,0.0178,542.79,True
+253,300601,152352.51,Protect,Income (4%),5,0.0178,542.37,True
+254,300050,151867.48,Protect,Deposits (3% of balance),1,0.0178,540.65,True
+255,303505,151863.08,Protect,Income (4%),0,0.0178,540.63,True
+256,303656,151657.43,Priority retention,Income (4%),1,0.0178,539.9,True
+257,304895,151619.63,Priority retention,Deposits (3% of balance),0,0.0178,539.77,True
+258,303591,151170.82,Priority retention,Income (4%),0,0.0178,538.17,True
+259,300379,151034.66,Protect,Deposits (3% of balance),2,0.0178,537.68,True
+260,301552,150877.87,Protect,Income (4%),1,0.0178,537.13,True
+261,304676,150796.08,Protect,Investments (1.8%),0,0.0178,536.83,True
+262,300104,150638.19,Protect,Investments (1.8%),3,0.0178,536.27,True
+263,304625,150442.75,Protect,Income (4%),0,0.0178,535.58,True
+264,302788,150208.81,Protect,Income (4%),2,0.0178,534.74,True
+265,302862,150069.12,Protect,Income (4%),1,0.0178,534.25,True
+266,304486,149874.29,Protect,Deposits (3% of balance),1,0.0178,533.55,True
+267,301508,149481.43,Protect,Income (4%),2,0.0178,532.15,True
+268,300614,149136.78,Protect,Income (4%),1,0.0178,530.93,True
+269,303265,149136.61,Priority retention,Income (4%),0,0.0178,530.93,True
+270,301638,149130.92,Protect,Income (4%),0,0.0178,530.91,True
+271,301098,148949.47,Protect,Income (4%),2,0.0178,530.26,True
+272,304413,148707.39,Protect,Income (4%),1,0.0178,529.4,True
+273,303113,148663.6,Protect,Investments (1.8%),2,0.0178,529.24,True
+274,303712,148595.05,Priority retention,Deposits (3% of balance),2,0.0178,529.0,True
+275,301176,148516.52,Protect,Income (4%),1,0.0178,528.72,True
+276,302109,148430.06,Priority retention,Income (4%),2,0.0178,528.41,True
+277,301660,148280.92,Priority retention,Income (4%),3,0.0178,527.88,True
+278,301290,148272.47,Priority retention,Deposits (3% of balance),2,0.0178,527.85,True
+279,301815,148224.08,Priority retention,Deposits (3% of balance),2,0.0178,527.68,True
+280,304686,147981.92,Protect,Deposits (3% of balance),0,0.0178,526.82,True
+281,302177,147829.98,Protect,Investments (1.8%),3,0.0178,526.27,True
+282,302831,147746.53,Priority retention,Income (4%),2,0.0178,525.98,True
+283,304752,147239.82,Protect,Investments (1.8%),1,0.0178,524.17,True
+284,302024,147234.2,Protect,Investments (1.8%),1,0.0178,524.15,True
+285,303385,147001.79,Priority retention,Income (4%),0,0.0178,523.33,True
+286,302682,146951.0,Protect,Income (4%),4,0.0178,523.15,True
+287,302008,146794.56,Protect,Investments (1.8%),1,0.0178,522.59,True
+288,301932,146784.61,Protect,Income (4%),2,0.0178,522.55,True
+289,301686,146604.72,Priority retention,Income (4%),0,0.0178,521.91,True
+290,303227,146553.29,Protect,Investments (1.8%),1,0.0178,521.73,True
+291,302029,146547.88,Protect,Income (4%),1,0.0178,521.71,True
+292,304121,146364.32,Protect,Income (4%),3,0.0178,521.06,True
+293,301389,146255.68,Protect,Income (4%),2,0.0178,520.67,True
+294,300841,145860.76,Protect,Income (4%),1,0.0178,519.26,True
+295,303394,145848.31,Protect,Income (4%),1,0.0178,519.22,True
+296,300196,145650.76,Protect,Investments (1.8%),1,0.0178,518.52,True
+297,301505,145494.72,Protect,Income (4%),2,0.0178,517.96,True
+298,301349,145354.15,Protect,Income (4%),1,0.0178,517.46,True
+299,304281,145267.95,Protect,Income (4%),2,0.0178,517.15,True
+300,304660,144965.53,Protect,Income (4%),1,0.0178,516.08,True
+301,303089,144961.76,Protect,Income (4%),2,0.0178,516.06,True
+302,303728,144885.26,Priority retention,Deposits (3% of balance),3,0.0178,515.79,True
+303,300411,144701.82,Protect,Income (4%),0,0.0178,515.14,True
+304,303219,144584.47,Protect,Income (4%),1,0.0178,514.72,True
+305,302280,144421.61,Protect,Investments (1.8%),1,0.0178,514.14,True
+306,301897,144389.02,Protect,Deposits (3% of balance),0,0.0178,514.02,True
+307,302403,144277.29,Priority retention,Deposits (3% of balance),1,0.0178,513.63,True
+308,300697,143867.38,Protect,Income (4%),1,0.0178,512.17,True
+309,304918,143730.51,Priority retention,Income (4%),2,0.0178,511.68,True
+310,302164,143579.73,Protect,Income (4%),2,0.0178,511.14,True
+311,302818,143299.95,Protect,Income (4%),4,0.0178,510.15,True
+312,302205,143007.59,Priority retention,Deposits (3% of balance),2,0.0178,509.11,True
+313,301592,142956.5,Protect,Income (4%),1,0.0178,508.93,True
+314,300189,142861.11,Priority retention,Investments (1.8%),4,0.0178,508.59,True
+315,302049,142797.94,Protect,Income (4%),2,0.0178,508.36,True
+316,304325,142792.25,Priority retention,Income (4%),1,0.0178,508.34,True
+317,302112,142747.46,Protect,Income (4%),1,0.0178,508.18,True
+318,300176,142609.9,Protect,Income (4%),3,0.0178,507.69,True
+319,301934,142601.88,Protect,Income (4%),1,0.0178,507.66,True
+320,303353,142374.25,Protect,Income (4%),1,0.0178,506.85,True
+321,302819,142276.82,Priority retention,Income (4%),2,0.0178,506.51,True
+322,300912,142113.63,Protect,Income (4%),0,0.0178,505.92,True
+323,304077,141896.88,Protect,Income (4%),0,0.0178,505.15,True
+324,301097,140947.36,Priority retention,Income (4%),0,0.0178,501.77,True
+325,303847,140874.34,Protect,Income (4%),4,0.0178,501.51,True
+326,303640,140770.54,Priority retention,Income (4%),0,0.0178,501.14,True
+327,304711,140726.86,Protect,Income (4%),2,0.0178,500.99,True
+328,304025,140647.63,Priority retention,Income (4%),2,0.0178,500.71,True
+329,302217,140612.74,Protect,Income (4%),0,0.0178,500.58,True
+330,301847,140598.55,Protect,Investments (1.8%),2,0.0178,500.53,True
+331,300985,140505.88,Protect,Income (4%),3,0.0178,500.2,True
+332,303236,140307.46,Protect,Income (4%),1,0.0178,499.49,False
+333,300895,140132.24,Priority retention,Income (4%),4,0.0178,498.87,False
+334,302079,140106.09,Protect,Income (4%),0,0.0178,498.78,False
+335,304671,140094.62,Protect,Income (4%),2,0.0178,498.74,False
+336,304336,139928.79,Priority retention,Deposits (3% of balance),1,0.0178,498.15,False
+337,300957,139917.73,Priority retention,Income (4%),2,0.0178,498.11,False
+338,303016,139800.2,Protect,Investments (1.8%),3,0.0178,497.69,False
+339,301511,139752.11,Protect,Investments (1.8%),2,0.0178,497.52,False
+340,303179,139726.14,Priority retention,Deposits (3% of balance),0,0.0178,497.43,False
+341,300924,139671.08,Protect,Investments (1.8%),1,0.0178,497.23,False
+342,302657,139625.47,Protect,Income (4%),1,0.0178,497.07,False
+343,303335,139427.85,Priority retention,Income (4%),0,0.0178,496.36,False
+344,304160,139423.71,Priority retention,Income (4%),0,0.0178,496.35,False
+345,302414,139377.5,Priority retention,Income (4%),2,0.0178,496.18,False
+346,302829,139375.02,Priority retention,Income (4%),0,0.0178,496.18,False
+347,304403,139366.91,Protect,Income (4%),1,0.0178,496.15,False
+348,304954,139283.3,Priority retention,Income (4%),0,0.0178,495.85,False
+349,300177,139178.25,Protect,Income (4%),4,0.0178,495.47,False
+350,304652,138552.86,Protect,Income (4%),0,0.0178,493.25,False
+351,302541,138252.81,Protect,Income (4%),1,0.0178,492.18,False
+352,303657,138172.31,Protect,Income (4%),0,0.0178,491.89,False
+353,304473,138100.02,Protect,Income (4%),0,0.0178,491.64,False
+354,303983,138002.15,Protect,Income (4%),0,0.0178,491.29,False
+355,304984,137950.6,Priority retention,Deposits (3% of balance),1,0.0178,491.1,False
+356,304274,137884.86,Protect,Income (4%),0,0.0178,490.87,False
+357,302993,137614.59,Priority retention,Income (4%),1,0.0178,489.91,False
+358,300283,137601.16,Priority retention,Income (4%),2,0.0178,489.86,False
+359,301537,137451.04,Protect,Income (4%),1,0.0178,489.33,False
+360,300518,137443.97,Priority retention,Income (4%),1,0.0178,489.3,False
+361,303422,137440.65,Protect,Income (4%),0,0.0178,489.29,False
+362,304407,137323.75,Protect,Investments (1.8%),1,0.0178,488.87,False
+363,300024,137316.42,Protect,Income (4%),1,0.0178,488.85,False
+364,302350,136892.27,Protect,Income (4%),3,0.0178,487.34,False
+365,302271,136825.12,Protect,Deposits (3% of balance),0,0.0178,487.1,False
+366,302254,136129.11,Protect,Income (4%),1,0.0178,484.62,False
+367,304485,136123.04,Protect,Income (4%),2,0.0178,484.6,False
+368,303603,135688.54,Priority retention,Deposits (3% of balance),0,0.0178,483.05,False
+369,303077,135508.33,Protect,Income (4%),2,0.0178,482.41,False
+370,303290,135327.38,Protect,Income (4%),4,0.0178,481.77,False
+371,301194,135311.34,Priority retention,Income (4%),0,0.0178,481.71,False
+372,303298,135297.6,Protect,Income (4%),1,0.0178,481.66,False
+373,300226,135120.08,Protect,Income (4%),2,0.0178,481.03,False
+374,304872,135118.99,Priority retention,Deposits (3% of balance),0,0.0178,481.02,False
+375,301597,135066.52,Protect,Deposits (3% of balance),0,0.0178,480.84,False
+376,300748,134941.79,Priority retention,Deposits (3% of balance),4,0.0178,480.39,False
+377,302880,134889.24,Protect,Income (4%),1,0.0178,480.21,False
+378,300598,134377.01,Protect,Income (4%),1,0.0178,478.38,False
+379,304919,134222.18,Protect,Income (4%),3,0.0178,477.83,False
+380,300665,134182.98,Protect,Income (4%),0,0.0178,477.69,False
+381,302379,134051.82,Protect,Income (4%),1,0.0178,477.22,False
+382,303037,133998.74,Protect,Investments (1.8%),2,0.0178,477.04,False
+383,302782,133851.65,Protect,Income (4%),1,0.0178,476.51,False
+384,301866,133781.76,Protect,Income (4%),1,0.0178,476.26,False
+385,301963,133431.91,Protect,Income (4%),2,0.0178,475.02,False
+386,302071,133423.07,Protect,Income (4%),0,0.0178,474.99,False
+387,303214,133168.24,Priority retention,Deposits (3% of balance),2,0.0178,474.08,False
+388,303225,133003.8,Protect,Deposits (3% of balance),2,0.0178,473.49,False
+389,304446,132800.94,Priority retention,Deposits (3% of balance),2,0.0178,472.77,False
+390,301516,132592.35,Protect,Income (4%),2,0.0178,472.03,False
+391,304816,132591.95,Protect,Income (4%),1,0.0178,472.03,False
+392,303693,132582.87,Protect,Income (4%),0,0.0178,472.0,False
+393,301481,132324.24,Protect,Income (4%),0,0.0178,471.07,False
+394,302548,132320.52,Priority retention,Deposits (3% of balance),1,0.0178,471.06,False
+395,300565,132315.47,Protect,Income (4%),1,0.0178,471.04,False
+396,303145,132291.1,Protect,Income (4%),2,0.0178,470.96,False
+397,300407,132244.1,Protect,Income (4%),1,0.0178,470.79,False
+398,300459,132099.25,Protect,Income (4%),2,0.0178,470.27,False
+399,302870,132003.47,Protect,Investments (1.8%),2,0.0178,469.93,False
+400,301026,131959.18,Protect,Income (4%),0,0.0178,469.77,False
+401,304968,131859.18,Protect,Investments (1.8%),1,0.0178,469.42,False
+402,303674,131853.78,Protect,Income (4%),0,0.0178,469.4,False
+403,304629,131665.38,Protect,Income (4%),1,0.0178,468.73,False
+404,304724,131395.9,Protect,Income (4%),1,0.0178,467.77,False
+405,302828,131372.57,Protect,Income (4%),1,0.0178,467.69,False
+406,300542,131266.57,Priority retention,Income (4%),2,0.0178,467.31,False
+407,300491,131246.6,Protect,Income (4%),3,0.0178,467.24,False
+408,302427,131153.4,Priority retention,Income (4%),0,0.0178,466.91,False
+409,301326,131051.87,Protect,Income (4%),3,0.0178,466.54,False
+410,302483,130978.18,Protect,Income (4%),3,0.0178,466.28,False
+411,301704,130955.27,Protect,Income (4%),1,0.0178,466.2,False
+412,302532,130924.44,Protect,Income (4%),0,0.0178,466.09,False
+413,302211,130808.77,Priority retention,Deposits (3% of balance),0,0.0178,465.68,False
+414,300234,130783.92,Protect,Investments (1.8%),2,0.0178,465.59,False
+415,303735,130531.15,Priority retention,Income (4%),2,0.0178,464.69,False
+416,303791,130337.15,Protect,Income (4%),2,0.0178,464.0,False
+417,303966,130281.0,Protect,Income (4%),0,0.0178,463.8,False
+418,303819,130214.64,Protect,Investments (1.8%),2,0.0178,463.56,False
+419,300400,130127.48,Protect,Income (4%),1,0.0178,463.25,False
+420,303939,129965.4,Priority retention,Deposits (3% of balance),0,0.0178,462.68,False
+421,301124,129949.19,Priority retention,Deposits (3% of balance),1,0.0178,462.62,False
+422,300205,129758.45,Protect,Income (4%),1,0.0178,461.94,False
+423,304808,129739.6,Protect,Income (4%),1,0.0178,461.87,False
+424,304420,129715.32,Protect,Income (4%),0,0.0178,461.79,False
+425,300398,129705.36,Priority retention,Income (4%),0,0.0178,461.75,False
+426,303091,129630.58,Priority retention,Income (4%),2,0.0178,461.48,False
+427,303414,129307.04,Protect,Income (4%),0,0.0178,460.33,False
+428,303149,129250.5,Protect,Investments (1.8%),2,0.0178,460.13,False
+429,302159,129076.15,Protect,Income (4%),0,0.0178,459.51,False
+430,301654,129069.6,Protect,Deposits (3% of balance),1,0.0178,459.49,False
+431,301275,129035.11,Protect,Investments (1.8%),2,0.0178,459.36,False
+432,302718,128869.42,Protect,Deposits (3% of balance),1,0.0178,458.78,False
+433,303118,128795.67,Priority retention,Deposits (3% of balance),3,0.0178,458.51,False
+434,302149,128683.14,Protect,Income (4%),0,0.0178,458.11,False
+435,302969,128605.81,Protect,Income (4%),0,0.0178,457.84,False
+436,303277,128544.03,Protect,Deposits (3% of balance),2,0.0178,457.62,False
+437,300360,128543.79,Priority retention,Deposits (3% of balance),2,0.0178,457.62,False
+438,302929,128500.2,Protect,Deposits (3% of balance),0,0.0178,457.46,False
+439,302950,128481.27,Priority retention,Income (4%),1,0.0178,457.39,False
+440,304211,128449.98,Protect,Income (4%),2,0.0178,457.28,False
+441,300421,128267.25,Priority retention,Income (4%),2,0.0178,456.63,False
+442,304085,128224.21,Priority retention,Income (4%),0,0.0178,456.48,False
+443,301687,128201.81,Protect,Income (4%),2,0.0178,456.4,False
+444,302405,128112.79,Priority retention,Deposits (3% of balance),2,0.0178,456.08,False
+445,303783,128010.36,Priority retention,Deposits (3% of balance),1,0.0178,455.72,False
+446,300839,127952.4,Protect,Deposits (3% of balance),1,0.0178,455.51,False
+447,302605,127867.78,Protect,Income (4%),0,0.0178,455.21,False
+448,300266,127747.33,Protect,Income (4%),2,0.0178,454.78,False
+449,304715,127677.42,Protect,Investments (1.8%),3,0.0178,454.53,False
+450,301711,127557.64,Protect,Income (4%),2,0.0178,454.11,False
+451,300062,127463.76,Protect,Income (4%),3,0.0178,453.77,False
+452,300932,127438.96,Protect,Investments (1.8%),0,0.0178,453.68,False
+453,303781,127436.35,Priority retention,Deposits (3% of balance),0,0.0178,453.67,False
+454,304207,127414.81,Protect,Investments (1.8%),0,0.0178,453.6,False
+455,302194,126798.32,Protect,Income (4%),1,0.0178,451.4,False
+456,301120,126708.86,Protect,Investments (1.8%),2,0.0178,451.08,False
+457,303742,126690.36,Protect,Income (4%),2,0.0178,451.02,False
+458,300989,126617.79,Priority retention,Income (4%),1,0.0178,450.76,False
+459,302230,126426.37,Priority retention,Deposits (3% of balance),1,0.0178,450.08,False
+460,302998,126424.92,Protect,Income (4%),1,0.0178,450.07,False
+461,303388,126129.25,Protect,Income (4%),1,0.0178,449.02,False
+462,301472,126119.0,Priority retention,Income (4%),0,0.0178,448.98,False
+463,303308,126086.15,Protect,Income (4%),0,0.0178,448.87,False
+464,303204,126049.6,Priority retention,Income (4%),4,0.0178,448.74,False
+465,302734,125965.17,Protect,Income (4%),3,0.0178,448.44,False
+466,303856,125956.4,Protect,Income (4%),3,0.0178,448.4,False
+467,301571,125844.34,Priority retention,Income (4%),2,0.0178,448.01,False
+468,300937,125749.78,Protect,Income (4%),0,0.0178,447.67,False
+469,302234,125732.04,Priority retention,Income (4%),0,0.0178,447.61,False
+470,300909,125568.12,Protect,Income (4%),3,0.0178,447.02,False
+471,302054,125565.92,Protect,Income (4%),1,0.0178,447.01,False
+472,301948,125399.9,Protect,Income (4%),1,0.0178,446.42,False
+473,301288,125343.53,Protect,Investments (1.8%),0,0.0178,446.22,False
+474,303688,125342.49,Protect,Income (4%),1,0.0178,446.22,False
+475,304355,125337.89,Protect,Income (4%),3,0.0178,446.2,False
+476,302597,125325.69,Protect,Income (4%),2,0.0178,446.16,False
+477,300127,125269.01,Protect,Income (4%),1,0.0178,445.96,False
+478,302617,125148.84,Protect,Investments (1.8%),2,0.0178,445.53,False
+479,304049,125043.15,Protect,Income (4%),3,0.0178,445.15,False
+480,300035,125013.11,Protect,Income (4%),1,0.0178,445.05,False
+481,300371,124667.82,Protect,Income (4%),0,0.0178,443.82,False
+482,301488,124139.51,Priority retention,Income (4%),1,0.0178,441.94,False
+483,303765,124087.39,Priority retention,Income (4%),0,0.0178,441.75,False
+484,304296,124043.68,Protect,Income (4%),2,0.0178,441.6,False
+485,300370,123962.79,Protect,Deposits (3% of balance),0,0.0178,441.31,False
+486,301600,123926.9,Protect,Income (4%),0,0.0178,441.18,False
+487,302992,123858.78,Protect,Income (4%),1,0.0178,440.94,False
+488,303352,123805.02,Protect,Deposits (3% of balance),1,0.0178,440.75,False
+489,300848,123646.41,Protect,Income (4%),0,0.0178,440.18,False
+490,302404,123600.84,Protect,Income (4%),2,0.0178,440.02,False
+491,302357,123513.82,Protect,Income (4%),0,0.0178,439.71,False
+492,300348,123372.06,Protect,Income (4%),2,0.0178,439.2,False
+493,303085,123177.59,Protect,Income (4%),1,0.0178,438.51,False
+494,301338,123174.83,Protect,Income (4%),1,0.0178,438.5,False
+495,303758,123128.09,Protect,Income (4%),1,0.0178,438.34,False
+496,300829,123099.3,Protect,Income (4%),1,0.0178,438.23,False
+497,304680,123004.37,Protect,Income (4%),3,0.0178,437.9,False
+498,300876,122955.65,Priority retention,Income (4%),1,0.0178,437.72,False
+499,301461,122866.75,Protect,Income (4%),3,0.0178,437.41,False
+500,301967,122407.23,Protect,Income (4%),2,0.0178,435.77,False
+501,304873,122370.7,Protect,Income (4%),0,0.0178,435.64,False
+502,301923,122278.66,Protect,Income (4%),1,0.0178,435.31,False
+503,302381,122158.09,Priority retention,Income (4%),0,0.0178,434.88,False
+504,300530,122033.32,Protect,Investments (1.8%),1,0.0178,434.44,False
+505,300678,121813.69,Priority retention,Income (4%),2,0.0178,433.66,False
+506,304351,121779.57,Protect,Income (4%),2,0.0178,433.54,False
+507,300453,121705.04,Protect,Income (4%),0,0.0178,433.27,False
+508,300515,121645.32,Protect,Income (4%),1,0.0178,433.06,False
+509,302779,121612.82,Protect,Investments (1.8%),3,0.0178,432.94,False
+510,300140,121565.6,Protect,Income (4%),2,0.0178,432.77,False
+511,304743,121554.71,Priority retention,Income (4%),1,0.0178,432.73,False
+512,302629,121525.12,Protect,Deposits (3% of balance),2,0.0178,432.63,False
+513,304998,121397.34,Priority retention,Deposits (3% of balance),0,0.0178,432.17,False
+514,301954,121395.57,Protect,Income (4%),1,0.0178,432.17,False
+515,301782,121374.11,Priority retention,Income (4%),1,0.0178,432.09,False
+516,302342,121325.8,Priority retention,Deposits (3% of balance),2,0.0178,431.92,False
+517,303453,121295.68,Protect,Income (4%),1,0.0178,431.81,False
+518,300916,121294.5,Priority retention,Deposits (3% of balance),0,0.0178,431.81,False
+519,304062,121241.58,Protect,Income (4%),1,0.0178,431.62,False
+520,301383,121146.51,Protect,Income (4%),3,0.0178,431.28,False
+521,300706,121012.65,Protect,Investments (1.8%),0,0.0178,430.81,False
+522,301964,120985.73,Protect,Income (4%),1,0.0178,430.71,False
+523,300935,120921.52,Protect,Investments (1.8%),0,0.0178,430.48,False
+524,304853,120788.84,Protect,Income (4%),1,0.0178,430.01,False
+525,303605,120634.75,Priority retention,Income (4%),0,0.0178,429.46,False
+526,301867,120613.78,Protect,Income (4%),3,0.0178,429.39,False
+527,300758,120534.89,Protect,Investments (1.8%),0,0.0178,429.1,False
+528,301153,120461.7,Protect,Income (4%),0,0.0178,428.84,False
+529,301491,120455.81,Priority retention,Income (4%),2,0.0178,428.82,False
+530,302171,120248.03,Priority retention,Income (4%),0,0.0178,428.08,False
+531,300219,120127.33,Protect,Income (4%),5,0.0178,427.65,False
+532,304096,120048.88,Protect,Income (4%),1,0.0178,427.37,False
+533,300755,120022.41,Protect,Income (4%),1,0.0178,427.28,False
+534,302314,120011.29,Protect,Income (4%),0,0.0178,427.24,False
+535,302102,119889.56,Protect,Income (4%),2,0.0178,426.81,False
+536,301712,119879.12,Priority retention,Income (4%),1,0.0178,426.77,False
+537,303471,119777.68,Priority retention,Deposits (3% of balance),3,0.0178,426.41,False
+538,302892,119749.07,Protect,Investments (1.8%),2,0.0178,426.31,False
+539,304262,119700.79,Protect,Income (4%),1,0.0178,426.13,False
+540,301785,119524.84,Priority retention,Income (4%),0,0.0178,425.51,False
+541,303671,119494.63,Priority retention,Income (4%),1,0.0178,425.4,False
+542,301999,119466.63,Priority retention,Income (4%),1,0.0178,425.3,False
+543,302187,119448.68,Protect,Income (4%),0,0.0178,425.24,False
+544,301476,119418.24,Protect,Income (4%),3,0.0178,425.13,False
+545,303093,119350.3,Protect,Income (4%),2,0.0178,424.89,False
+546,303042,119250.3,Priority retention,Income (4%),0,0.0178,424.53,False
+547,301074,119239.78,Protect,Income (4%),2,0.0178,424.49,False
+548,302895,119063.77,Protect,Income (4%),3,0.0178,423.87,False
+549,304089,118894.49,Priority retention,Income (4%),1,0.0178,423.26,False
+550,304600,118789.13,Protect,Income (4%),1,0.0178,422.89,False
+551,304429,118714.06,Protect,Income (4%),2,0.0178,422.62,False
+552,300093,118677.44,Protect,Investments (1.8%),2,0.0178,422.49,False
+553,300574,118621.55,Protect,Income (4%),2,0.0178,422.29,False
+554,301351,118602.01,Protect,Income (4%),1,0.0178,422.22,False
+555,301254,118492.89,Protect,Income (4%),2,0.0178,421.83,False
+556,304393,118392.7,Protect,Income (4%),2,0.0178,421.48,False
+557,304517,118309.07,Protect,Investments (1.8%),3,0.0178,421.18,False
+558,300592,118261.53,Protect,Income (4%),1,0.0178,421.01,False
+559,303950,118002.12,Protect,Investments (1.8%),1,0.0178,420.09,False
+560,301031,117905.04,Priority retention,Deposits (3% of balance),5,0.0178,419.74,False
+561,300969,117757.84,Protect,Investments (1.8%),0,0.0178,419.22,False
+562,303300,117752.47,Priority retention,Income (4%),0,0.0178,419.2,False
+563,304799,117730.82,Protect,Income (4%),1,0.0178,419.12,False
+564,301159,117574.53,Protect,Income (4%),0,0.0178,418.57,False
+565,303592,117291.75,Protect,Income (4%),1,0.0178,417.56,False
+566,300522,117238.54,Priority retention,Income (4%),1,0.0178,417.37,False
+567,300534,116928.46,Priority retention,Deposits (3% of balance),1,0.0178,416.27,False
+568,302965,116863.43,Protect,Income (4%),2,0.0178,416.03,False
+569,302330,116838.84,Priority retention,Income (4%),1,0.0178,415.95,False
+570,303028,116766.45,Protect,Income (4%),1,0.0178,415.69,False
+571,304673,116746.66,Priority retention,Deposits (3% of balance),0,0.0178,415.62,False
+572,304859,116727.61,Protect,Investments (1.8%),1,0.0178,415.55,False
+573,300905,116687.17,Protect,Deposits (3% of balance),2,0.0178,415.41,False
+574,302878,116684.02,Protect,Income (4%),0,0.0178,415.4,False
+575,301742,116627.44,Protect,Investments (1.8%),3,0.0178,415.19,False
+576,300078,116625.11,Protect,Income (4%),1,0.0178,415.19,False
+577,302934,116593.19,Priority retention,Income (4%),1,0.0178,415.07,False
+578,300080,116516.87,Protect,Income (4%),0,0.0178,414.8,False
+579,303985,116514.95,Protect,Income (4%),4,0.0178,414.79,False
+580,302101,116478.98,Protect,Income (4%),2,0.0178,414.67,False
+581,302123,116471.65,Protect,Investments (1.8%),0,0.0178,414.64,False
+582,302801,116452.75,Priority retention,Income (4%),2,0.0178,414.57,False
+583,303576,116395.08,Priority retention,Income (4%),0,0.0178,414.37,False
+584,303283,116379.57,Priority retention,Deposits (3% of balance),3,0.0178,414.31,False
+585,300650,116153.85,Protect,Income (4%),3,0.0178,413.51,False
+586,304013,116109.64,Protect,Investments (1.8%),3,0.0178,413.35,False
+587,303557,116022.86,Protect,Investments (1.8%),1,0.0178,413.04,False
+588,300124,115954.31,Priority retention,Income (4%),1,0.0178,412.8,False
+589,304256,115905.36,Protect,Income (4%),4,0.0178,412.62,False
+590,302428,115904.19,Protect,Income (4%),3,0.0178,412.62,False
+591,302958,115795.26,Protect,Income (4%),2,0.0178,412.23,False
+592,300441,115748.2,Protect,Income (4%),0,0.0178,412.06,False
+593,303336,115714.67,Protect,Income (4%),1,0.0178,411.94,False
+594,303849,115707.56,Protect,Income (4%),3,0.0178,411.92,False
+595,302258,115659.3,Protect,Income (4%),0,0.0178,411.75,False
+596,304448,115349.35,Priority retention,Income (4%),1,0.0178,410.64,False
+597,304023,115334.81,Priority retention,Deposits (3% of balance),1,0.0178,410.59,False
+598,303402,115269.82,Priority retention,Deposits (3% of balance),0,0.0178,410.36,False
+599,301871,115230.62,Protect,Investments (1.8%),3,0.0178,410.22,False
+600,300166,115222.68,Protect,Income (4%),1,0.0178,410.19,False
+601,301306,115110.82,Priority retention,Income (4%),1,0.0178,409.79,False
+602,304854,115090.86,Priority retention,Income (4%),0,0.0178,409.72,False
+603,303554,114960.24,Protect,Income (4%),0,0.0178,409.26,False
+604,302820,114841.27,Priority retention,Income (4%),0,0.0178,408.83,False
+605,304268,114816.58,Protect,Income (4%),4,0.0178,408.75,False
+606,301236,114721.06,Protect,Investments (1.8%),1,0.0178,408.41,False
+607,303144,114698.7,Protect,Income (4%),5,0.0178,408.33,False
+608,302231,114631.37,Protect,Investments (1.8%),0,0.0178,408.09,False
+609,302724,114422.42,Protect,Investments (1.8%),0,0.0178,407.34,False
+610,304800,114361.22,Priority retention,Deposits (3% of balance),1,0.0178,407.13,False
+611,304228,114291.23,Protect,Income (4%),0,0.0178,406.88,False
+612,304656,114237.88,Priority retention,Income (4%),2,0.0178,406.69,False
+613,304685,114165.16,Priority retention,Income (4%),0,0.0178,406.43,False
+614,302318,114131.37,Priority retention,Investments (1.8%),2,0.0178,406.31,False
+615,303936,114077.28,Protect,Investments (1.8%),2,0.0178,406.12,False
+616,300647,114071.1,Priority retention,Investments (1.8%),3,0.0178,406.09,False
+617,302839,114061.65,Protect,Income (4%),3,0.0178,406.06,False
+618,302359,114021.3,Protect,Income (4%),2,0.0178,405.92,False
+619,301721,113938.78,Protect,Income (4%),1,0.0178,405.62,False
+620,303572,113807.01,Protect,Investments (1.8%),1,0.0178,405.15,False
+621,303399,113800.57,Priority retention,Investments (1.8%),0,0.0178,405.13,False
+622,304555,113758.38,Priority retention,Income (4%),1,0.0178,404.98,False
+623,304524,113745.65,Protect,Deposits (3% of balance),1,0.0178,404.93,False
+624,302614,113726.91,Priority retention,Deposits (3% of balance),2,0.0178,404.87,False
+625,300493,113678.26,Protect,Income (4%),2,0.0178,404.69,False
+626,302572,113627.7,Protect,Investments (1.8%),0,0.0178,404.51,False
+627,302591,113608.98,Protect,Income (4%),1,0.0178,404.45,False
+628,301968,113591.83,Protect,Income (4%),0,0.0178,404.39,False
+629,301200,113578.69,Priority retention,Income (4%),3,0.0178,404.34,False
+630,301907,113441.39,Priority retention,Deposits (3% of balance),2,0.0178,403.85,False
+631,302015,113423.86,Protect,Investments (1.8%),1,0.0178,403.79,False
+632,304398,113358.41,Protect,Income (4%),3,0.0178,403.56,False
+633,300979,113282.42,Protect,Income (4%),1,0.0178,403.29,False
+634,302925,113242.64,Priority retention,Income (4%),2,0.0178,403.14,False
+635,301939,113085.18,Protect,Income (4%),3,0.0178,402.58,False
+636,302805,113032.67,Protect,Income (4%),1,0.0178,402.4,False
+637,302851,113019.89,Priority retention,Deposits (3% of balance),0,0.0178,402.35,False
+638,302554,113002.78,Protect,Investments (1.8%),1,0.0178,402.29,False
+639,301625,112985.44,Protect,Income (4%),0,0.0178,402.23,False
+640,304188,112949.11,Protect,Income (4%),1,0.0178,402.1,False
+641,300732,112905.29,Priority retention,Income (4%),0,0.0178,401.94,False
+642,304717,112897.43,Protect,Income (4%),1,0.0178,401.91,False
+643,301029,112844.26,Priority retention,Income (4%),1,0.0178,401.73,False
+644,301925,112784.79,Priority retention,Deposits (3% of balance),1,0.0178,401.51,False
+645,303995,112625.68,Priority retention,Income (4%),0,0.0178,400.95,False
+646,303721,112607.37,Priority retention,Income (4%),0,0.0178,400.88,False
+647,300586,112524.65,Protect,Income (4%),0,0.0178,400.59,False
+648,304122,112507.29,Protect,Income (4%),3,0.0178,400.53,False
+649,301140,112425.31,Protect,Income (4%),1,0.0178,400.23,False
+650,301470,112308.46,Protect,Investments (1.8%),4,0.0178,399.82,False
+651,300399,112237.59,Protect,Income (4%),3,0.0178,399.57,False
+652,304465,112143.79,Priority retention,Income (4%),0,0.0178,399.23,False
+653,300904,112083.39,Protect,Income (4%),1,0.0178,399.02,False
+654,300081,112064.19,Priority retention,Investments (1.8%),1,0.0178,398.95,False
+655,301574,112024.25,Protect,Income (4%),1,0.0178,398.81,False
+656,303267,111957.95,Protect,Investments (1.8%),2,0.0178,398.57,False
+657,304332,111725.34,Protect,Income (4%),1,0.0178,397.74,False
+658,303154,111672.78,Protect,Income (4%),1,0.0178,397.56,False
+659,300680,111655.95,Priority retention,Income (4%),3,0.0178,397.5,False
+660,300692,111652.26,Priority retention,Deposits (3% of balance),4,0.0178,397.48,False
+661,302845,111648.8,Protect,Income (4%),2,0.0178,397.47,False
+662,301820,111563.89,Protect,Investments (1.8%),2,0.0178,397.17,False
+663,300569,111554.49,Protect,Income (4%),0,0.0178,397.13,False
+664,302973,111554.47,Protect,Income (4%),2,0.0178,397.13,False
+665,301560,111467.63,Priority retention,Deposits (3% of balance),4,0.0178,396.82,False
+666,303799,111425.56,Priority retention,Investments (1.8%),2,0.0178,396.67,False
+667,300759,111366.86,Priority retention,Income (4%),1,0.0178,396.47,False
+668,304750,111188.97,Priority retention,Income (4%),2,0.0178,395.83,False
+669,300121,111081.88,Protect,Income (4%),1,0.0178,395.45,False
+670,303973,110956.72,Protect,Income (4%),2,0.0178,395.01,False
+671,303076,110812.46,Priority retention,Income (4%),1,0.0178,394.49,False
+672,303146,110719.12,Protect,Investments (1.8%),1,0.0178,394.16,False
+673,303998,110632.78,Protect,Income (4%),0,0.0178,393.85,False
+674,303546,110590.86,Protect,Investments (1.8%),2,0.0178,393.7,False
+675,301320,110484.67,Protect,Income (4%),0,0.0178,393.33,False
+676,301034,110478.07,Protect,Income (4%),4,0.0178,393.3,False
+677,302804,110475.23,Protect,Income (4%),3,0.0178,393.29,False
+678,301693,110433.49,Protect,Income (4%),3,0.0178,393.14,False
+679,301804,110382.07,Protect,Income (4%),1,0.0178,392.96,False
+680,301284,110323.83,Protect,Income (4%),0,0.0178,392.75,False
+681,301702,110319.43,Protect,Investments (1.8%),0,0.0178,392.74,False
+682,301064,110268.99,Priority retention,Deposits (3% of balance),0,0.0178,392.56,False
+683,302075,110240.81,Protect,Income (4%),3,0.0178,392.46,False
+684,300039,110234.61,Priority retention,Deposits (3% of balance),2,0.0178,392.44,False
+685,300146,110092.36,Protect,Income (4%),3,0.0178,391.93,False
+686,303948,110010.06,Protect,Income (4%),1,0.0178,391.64,False
+687,303571,109869.58,Priority retention,Income (4%),2,0.0178,391.14,False
+688,304655,109699.79,Protect,Income (4%),1,0.0178,390.53,False
+689,303585,109486.36,Protect,Income (4%),0,0.0178,389.77,False
+690,303561,109472.99,Protect,Income (4%),0,0.0178,389.72,False
+691,302526,109351.63,Priority retention,Income (4%),1,0.0178,389.29,False
+692,304611,109262.2,Priority retention,Deposits (3% of balance),4,0.0178,388.97,False
+693,303504,109174.46,Protect,Income (4%),3,0.0178,388.66,False
+694,300473,109163.49,Protect,Income (4%),1,0.0178,388.62,False
+695,302866,109081.99,Protect,Income (4%),0,0.0178,388.33,False
+696,304460,109068.38,Priority retention,Income (4%),1,0.0178,388.28,False
+697,300786,109060.08,Protect,Investments (1.8%),0,0.0178,388.25,False
+698,304965,108975.38,Protect,Income (4%),2,0.0178,387.95,False
+699,303628,108925.84,Priority retention,Income (4%),1,0.0178,387.78,False
+700,303417,108882.19,Protect,Income (4%),3,0.0178,387.62,False
+701,303840,108624.2,Protect,Income (4%),0,0.0178,386.7,False
+702,300508,108474.14,Protect,Income (4%),2,0.0178,386.17,False
+703,303129,108433.66,Priority retention,Income (4%),2,0.0178,386.02,False
+704,300544,108315.42,Protect,Income (4%),1,0.0178,385.6,False
+705,300073,108292.84,Protect,Income (4%),0,0.0178,385.52,False
+706,302793,108226.2,Protect,Income (4%),2,0.0178,385.29,False
+707,303286,108187.12,Protect,Income (4%),1,0.0178,385.15,False
+708,302633,108026.59,Protect,Income (4%),1,0.0178,384.57,False
+709,301814,107985.17,Priority retention,Investments (1.8%),1,0.0178,384.43,False
+710,302479,107983.0,Priority retention,Investments (1.8%),3,0.0178,384.42,False
+711,300595,107900.45,Protect,Deposits (3% of balance),0,0.0178,384.13,False
+712,301111,107832.55,Protect,Income (4%),0,0.0178,383.88,False
+713,303477,107822.61,Protect,Income (4%),2,0.0178,383.85,False
+714,304289,107718.82,Priority retention,Deposits (3% of balance),3,0.0178,383.48,False
+715,304983,107659.35,Protect,Income (4%),1,0.0178,383.27,False
+716,301181,107573.52,Priority retention,Income (4%),0,0.0178,382.96,False
+717,303630,107572.97,Protect,Deposits (3% of balance),0,0.0178,382.96,False
+718,301260,107534.02,Protect,Income (4%),2,0.0178,382.82,False
+719,302304,107529.02,Protect,Income (4%),0,0.0178,382.8,False
+720,300063,107483.11,Protect,Income (4%),1,0.0178,382.64,False
+721,303125,107468.5,Protect,Income (4%),1,0.0178,382.59,False
+722,304921,107459.79,Protect,Income (4%),0,0.0178,382.56,False
+723,302457,107455.16,Priority retention,Income (4%),0,0.0178,382.54,False
+724,301499,107425.21,Protect,Income (4%),2,0.0178,382.43,False
+725,303732,107396.98,Protect,Income (4%),1,0.0178,382.33,False
+726,300499,107386.17,Protect,Income (4%),2,0.0178,382.29,False
+727,303839,107333.16,Protect,Income (4%),0,0.0178,382.11,False
+728,300552,107316.15,Protect,Income (4%),1,0.0178,382.05,False
+729,303440,107308.13,Protect,Income (4%),0,0.0178,382.02,False
+730,300070,107300.8,Priority retention,Income (4%),1,0.0178,381.99,False
+731,303303,107220.08,Protect,Income (4%),1,0.0178,381.7,False
+732,300859,107139.02,Protect,Income (4%),2,0.0178,381.41,False
+733,303655,107064.51,Priority retention,Investments (1.8%),0,0.0178,381.15,False
+734,304839,106898.3,Protect,Income (4%),1,0.0178,380.56,False
+735,304364,106885.29,Protect,Income (4%),0,0.0178,380.51,False
+736,301425,106885.25,Protect,Income (4%),1,0.0178,380.51,False
+737,300408,106874.32,Protect,Income (4%),2,0.0178,380.47,False
+738,301960,106839.91,Protect,Income (4%),2,0.0178,380.35,False
+739,301414,106781.06,Protect,Income (4%),3,0.0178,380.14,False
+740,304650,106754.29,Protect,Income (4%),4,0.0178,380.05,False
+741,304677,106673.81,Protect,Income (4%),2,0.0178,379.76,False
+742,304209,106650.56,Protect,Income (4%),0,0.0178,379.68,False
+743,303876,106624.28,Protect,Investments (1.8%),1,0.0178,379.58,False
+744,303306,106458.44,Priority retention,Income (4%),0,0.0178,378.99,False
+745,300703,106435.15,Protect,Income (4%),1,0.0178,378.91,False
+746,303926,106426.77,Protect,Income (4%),1,0.0178,378.88,False
+747,302847,106398.18,Priority retention,Income (4%),0,0.0178,378.78,False
+748,300410,106348.71,Protect,Income (4%),0,0.0178,378.6,False
+749,302285,106304.46,Protect,Income (4%),1,0.0178,378.44,False
+750,302672,106270.11,Priority retention,Investments (1.8%),2,0.0178,378.32,False
+751,302184,106161.82,Priority retention,Income (4%),2,0.0178,377.94,False
+752,301710,106123.52,Protect,Income (4%),3,0.0178,377.8,False
+753,300497,106062.2,Priority retention,Income (4%),1,0.0178,377.58,False
+754,304032,106048.46,Protect,Income (4%),3,0.0178,377.53,False
+755,302264,106038.21,Protect,Income (4%),1,0.0178,377.5,False
+756,300202,105970.06,Protect,Income (4%),1,0.0178,377.25,False
+757,303172,105861.38,Protect,Income (4%),1,0.0178,376.87,False
+758,302062,105763.78,Priority retention,Income (4%),2,0.0178,376.52,False
+759,303573,105685.74,Protect,Investments (1.8%),3,0.0178,376.24,False
+760,301835,105525.32,Protect,Income (4%),1,0.0178,375.67,False
+761,304603,105370.15,Protect,Income (4%),0,0.0178,375.12,False
+762,301045,105354.19,Protect,Income (4%),3,0.0178,375.06,False
+763,304579,105217.09,Priority retention,Income (4%),3,0.0178,374.57,False
+764,302887,105163.8,Priority retention,Income (4%),2,0.0178,374.38,False
+765,304608,104984.05,Protect,Investments (1.8%),3,0.0178,373.74,False
+766,303331,104976.23,Protect,Income (4%),0,0.0178,373.72,False
+767,303035,104924.43,Priority retention,Income (4%),2,0.0178,373.53,False
+768,302063,104920.12,Protect,Income (4%),0,0.0178,373.52,False
+769,303775,104824.98,Protect,Income (4%),0,0.0178,373.18,False
+770,302267,104775.43,Priority retention,Income (4%),1,0.0178,373.0,False
+771,302867,104716.88,Protect,Income (4%),0,0.0178,372.79,False
+772,301292,104600.14,Priority retention,Income (4%),0,0.0178,372.38,False
+773,304784,104591.89,Priority retention,Income (4%),0,0.0178,372.35,False
+774,303855,104579.17,Protect,Income (4%),1,0.0178,372.3,False
+775,304765,104570.25,Protect,Income (4%),1,0.0178,372.27,False
+776,303722,104557.07,Priority retention,Income (4%),2,0.0178,372.22,False
+777,302589,104548.8,Protect,Income (4%),1,0.0178,372.19,False
+778,302570,104535.06,Protect,Income (4%),2,0.0178,372.14,False
+779,303997,104477.23,Protect,Income (4%),0,0.0178,371.94,False
+780,300449,104402.53,Protect,Income (4%),0,0.0178,371.67,False
+781,301221,104336.46,Protect,Income (4%),2,0.0178,371.44,False
+782,301827,104320.81,Protect,Income (4%),0,0.0178,371.38,False
+783,302981,104212.05,Priority retention,Income (4%),1,0.0178,370.99,False
+784,302599,104210.33,Priority retention,Income (4%),1,0.0178,370.99,False
+785,300778,104191.11,Priority retention,Income (4%),2,0.0178,370.92,False
+786,300272,104177.33,Priority retention,Income (4%),1,0.0178,370.87,False
+787,303424,104071.99,Priority retention,Income (4%),2,0.0178,370.5,False
+788,304272,103915.7,Priority retention,Income (4%),1,0.0178,369.94,False
+789,303626,103900.66,Protect,Income (4%),1,0.0178,369.89,False
+790,302093,103808.38,Priority retention,Income (4%),2,0.0178,369.56,False
+791,302339,103687.2,Protect,Income (4%),0,0.0178,369.13,False
+792,304293,103584.74,Protect,Income (4%),0,0.0178,368.76,False
+793,304079,103545.27,Protect,Deposits (3% of balance),1,0.0178,368.62,False
+794,304097,103495.1,Protect,Income (4%),1,0.0178,368.44,False
+795,304780,103267.7,Protect,Income (4%),2,0.0178,367.63,False
+796,300622,103077.15,Protect,Income (4%),0,0.0178,366.95,False
+797,304695,102998.52,Priority retention,Income (4%),1,0.0178,366.67,False
+798,300097,102966.02,Priority retention,Income (4%),1,0.0178,366.56,False
+799,302576,102932.52,Protect,Income (4%),0,0.0178,366.44,False
+800,303164,102928.13,Protect,Income (4%),0,0.0178,366.42,False
+801,300364,102901.59,Priority retention,Income (4%),2,0.0178,366.33,False
+802,304386,102859.5,Priority retention,Income (4%),2,0.0178,366.18,False
+803,303104,102704.51,Priority retention,Income (4%),2,0.0178,365.63,False
+804,301363,102682.32,Protect,Income (4%),1,0.0178,365.55,False
+805,300743,102613.55,Protect,Deposits (3% of balance),1,0.0178,365.3,False
+806,302185,102606.32,Priority retention,Income (4%),0,0.0178,365.28,False
+807,303541,102580.5,Protect,Income (4%),1,0.0178,365.19,False
+808,300675,102405.72,Protect,Income (4%),3,0.0178,364.56,False
+809,302200,102279.09,Protect,Income (4%),0,0.0178,364.11,False
+810,304409,102246.98,Protect,Income (4%),1,0.0178,364.0,False
+811,300304,102244.91,Protect,Income (4%),1,0.0178,363.99,False
+812,300278,102092.65,Protect,Income (4%),1,0.0178,363.45,False
+813,304030,102036.47,Protect,Income (4%),1,0.0178,363.25,False
+814,300816,102027.46,Protect,Deposits (3% of balance),1,0.0178,363.22,False
+815,303759,102012.17,Priority retention,Income (4%),1,0.0178,363.16,False
+816,300231,102011.51,Priority retention,Income (4%),0,0.0178,363.16,False
+817,301112,101987.11,Protect,Income (4%),5,0.0178,363.07,False
+818,303241,101921.13,Protect,Income (4%),2,0.0178,362.84,False
+819,304568,101899.77,Priority retention,Income (4%),3,0.0178,362.76,False
+820,304271,101840.47,Priority retention,Investments (1.8%),1,0.0178,362.55,False
+821,301683,101825.41,Protect,Income (4%),0,0.0178,362.5,False
+822,302222,101819.55,Protect,Income (4%),1,0.0178,362.48,False
+823,303463,101709.62,Priority retention,Income (4%),1,0.0178,362.09,False
+824,302188,101655.21,Protect,Income (4%),4,0.0178,361.89,False
+825,304435,101631.62,Priority retention,Income (4%),1,0.0178,361.81,False
+826,300789,101410.19,Priority retention,Income (4%),2,0.0178,361.02,False
+827,302565,101404.55,Protect,Income (4%),4,0.0178,361.0,False
+828,304593,101268.23,Priority retention,Income (4%),2,0.0178,360.51,False
+829,301147,101183.63,Protect,Investments (1.8%),5,0.0178,360.21,False
+830,303280,101167.28,Protect,Income (4%),2,0.0178,360.16,False
+831,303260,101096.89,Protect,Income (4%),4,0.0178,359.9,False
+832,301924,101054.55,Protect,Income (4%),3,0.0178,359.75,False
+833,304317,100970.29,Priority retention,Income (4%),0,0.0178,359.45,False
+834,304264,100945.2,Priority retention,Income (4%),2,0.0178,359.36,False
+835,304466,100689.05,Protect,Income (4%),0,0.0178,358.45,False
+836,304831,100686.92,Priority retention,Income (4%),0,0.0178,358.45,False
+837,303627,100538.89,Protect,Deposits (3% of balance),5,0.0178,357.92,False
+838,304537,100473.11,Protect,Income (4%),1,0.0178,357.68,False
+839,301473,100462.13,Protect,Income (4%),0,0.0178,357.65,False
+840,303316,100385.4,Protect,Income (4%),1,0.0178,357.37,False
+841,300930,100361.56,Protect,Income (4%),3,0.0178,357.29,False
+842,302367,100298.34,Protect,Income (4%),5,0.0178,357.06,False
+843,302643,100219.11,Priority retention,Income (4%),2,0.0178,356.78,False
+844,302760,100215.95,Protect,Income (4%),2,0.0178,356.77,False
+845,302663,100206.64,Protect,Income (4%),1,0.0178,356.74,False
+846,302516,100092.1,Protect,Income (4%),0,0.0178,356.33,False
+847,301904,99977.64,Priority retention,Income (4%),1,0.0178,355.92,False
+848,300780,99966.5,Protect,Income (4%),0,0.0178,355.88,False
+849,304709,99960.06,Protect,Income (4%),3,0.0178,355.86,False
+850,301655,99904.51,Protect,Income (4%),1,0.0178,355.66,False
+851,300684,99890.3,Protect,Income (4%),2,0.0178,355.61,False
+852,301070,99831.92,Protect,Investments (1.8%),1,0.0178,355.4,False
+853,303143,99827.88,Protect,Income (4%),1,0.0178,355.39,False
+854,301259,99674.07,Protect,Income (4%),1,0.0178,354.84,False
+855,304194,99657.53,Protect,Income (4%),0,0.0178,354.78,False
+856,301071,99625.96,Protect,Investments (1.8%),1,0.0178,354.67,False
+857,300119,99547.86,Priority retention,Income (4%),0,0.0178,354.39,False
+858,302869,99524.54,Priority retention,Income (4%),1,0.0178,354.31,False
+859,304788,99501.67,Protect,Income (4%),1,0.0178,354.23,False
+860,304945,99364.62,Priority retention,Income (4%),2,0.0178,353.74,False
+861,300949,99348.76,Protect,Income (4%),1,0.0178,353.68,False
+862,304267,99288.41,Priority retention,Income (4%),1,0.0178,353.47,False
+863,303012,99277.87,Protect,Income (4%),1,0.0178,353.43,False
+864,301440,99234.04,Protect,Income (4%),0,0.0178,353.27,False
+865,304527,99222.44,Priority retention,Income (4%),3,0.0178,353.23,False
+866,303649,99118.28,Protect,Income (4%),3,0.0178,352.86,False
+867,300014,99056.11,Protect,Income (4%),0,0.0178,352.64,False
+868,303228,98977.08,Protect,Income (4%),0,0.0178,352.36,False
+869,303334,98968.96,Protect,Income (4%),1,0.0178,352.33,False
+870,303169,98900.51,Protect,Income (4%),3,0.0178,352.09,False
+871,300083,98855.33,Protect,Income (4%),1,0.0178,351.92,False
+872,301233,98791.88,Priority retention,Income (4%),1,0.0178,351.7,False
+873,300627,98766.48,Priority retention,Income (4%),2,0.0178,351.61,False
+874,303658,98499.37,Protect,Income (4%),1,0.0178,350.66,False
+875,301991,98417.89,Protect,Investments (1.8%),1,0.0178,350.37,False
+876,303524,98363.79,Protect,Deposits (3% of balance),1,0.0178,350.18,False
+877,304812,98276.65,Protect,Income (4%),1,0.0178,349.86,False
+878,303862,98248.87,Protect,Income (4%),1,0.0178,349.77,False
+879,304427,98214.15,Priority retention,Income (4%),1,0.0178,349.64,False
+880,301588,98196.12,Protect,Deposits (3% of balance),1,0.0178,349.58,False
+881,303015,98169.07,Protect,Income (4%),2,0.0178,349.48,False
+882,302705,98159.83,Protect,Income (4%),0,0.0178,349.45,False
+883,304546,98058.74,Priority retention,Income (4%),1,0.0178,349.09,False
+884,301484,98009.62,Protect,Investments (1.8%),1,0.0178,348.91,False
+885,304328,97985.2,Protect,Income (4%),1,0.0178,348.83,False
+886,303820,97981.96,Priority retention,Income (4%),2,0.0178,348.82,False
+887,304981,97838.4,Protect,Income (4%),1,0.0178,348.3,False
+888,300888,97836.9,Priority retention,Investments (1.8%),1,0.0178,348.3,False
+889,302147,97797.97,Priority retention,Income (4%),3,0.0178,348.16,False
+890,303731,97723.9,Priority retention,Income (4%),0,0.0178,347.9,False
+891,301768,97630.3,Protect,Income (4%),0,0.0178,347.56,False
+892,302848,97571.27,Protect,Income (4%),0,0.0178,347.35,False
+893,302289,97500.24,Priority retention,Income (4%),2,0.0178,347.1,False
+894,302743,97447.26,Protect,Income (4%),0,0.0178,346.91,False
+895,301007,97368.7,Priority retention,Income (4%),2,0.0178,346.63,False
+896,301001,97356.15,Protect,Income (4%),1,0.0178,346.59,False
+897,304128,97338.07,Protect,Income (4%),0,0.0178,346.52,False
+898,303792,97335.51,Protect,Income (4%),1,0.0178,346.51,False
+899,304967,97318.55,Priority retention,Income (4%),0,0.0178,346.45,False
+900,300023,97297.37,Priority retention,Income (4%),1,0.0178,346.38,False
+901,303689,97279.21,Protect,Income (4%),2,0.0178,346.31,False
+902,304720,97257.83,Protect,Investments (1.8%),1,0.0178,346.24,False
+903,302108,97172.32,Protect,Income (4%),1,0.0178,345.93,False
+904,301841,97149.08,Protect,Investments (1.8%),0,0.0178,345.85,False
+905,302711,97137.62,Protect,Income (4%),1,0.0178,345.81,False
+906,300389,97044.63,Protect,Investments (1.8%),2,0.0178,345.48,False
+907,301926,97036.38,Protect,Income (4%),1,0.0178,345.45,False
+908,303727,96971.64,Protect,Investments (1.8%),2,0.0178,345.22,False
+909,303008,96963.56,Protect,Income (4%),0,0.0178,345.19,False
+910,300032,96955.75,Protect,Deposits (3% of balance),0,0.0178,345.16,False
+911,302932,96953.72,Priority retention,Income (4%),0,0.0178,345.16,False
+912,303185,96911.38,Protect,Income (4%),2,0.0178,345.0,False
+913,304910,96816.56,Priority retention,Income (4%),1,0.0178,344.67,False
+914,300273,96800.82,Protect,Deposits (3% of balance),1,0.0178,344.61,False
+915,302019,96779.38,Protect,Income (4%),1,0.0178,344.53,False
+916,301360,96760.05,Protect,Deposits (3% of balance),1,0.0178,344.47,False
+917,302627,96730.99,Protect,Income (4%),2,0.0178,344.36,False
+918,304315,96730.71,Protect,Income (4%),2,0.0178,344.36,False
+919,302809,96685.52,Priority retention,Income (4%),6,0.0178,344.2,False
+920,304661,96659.51,Protect,Income (4%),2,0.0178,344.11,False
+921,302441,96591.41,Protect,Income (4%),2,0.0178,343.87,False
+922,301636,96538.79,Priority retention,Income (4%),3,0.0178,343.68,False
+923,300232,96500.91,Priority retention,Income (4%),3,0.0178,343.54,False
+924,301452,96497.8,Priority retention,Income (4%),1,0.0178,343.53,False
+925,302306,96480.99,Protect,Deposits (3% of balance),2,0.0178,343.47,False
+926,300710,96415.33,Priority retention,Income (4%),1,0.0178,343.24,False
+927,304912,96407.1,Priority retention,Income (4%),1,0.0178,343.21,False
+928,302145,96300.79,Priority retention,Income (4%),0,0.0178,342.83,False
+929,300173,96292.54,Protect,Investments (1.8%),3,0.0178,342.8,False
+930,303569,96269.94,Protect,Income (4%),1,0.0178,342.72,False
+931,302686,96239.88,Priority retention,Income (4%),2,0.0178,342.61,False
+932,303123,96104.89,Protect,Income (4%),0,0.0178,342.13,False
+933,300404,96086.14,Priority retention,Deposits (3% of balance),0,0.0178,342.07,False
+934,300198,95966.19,Protect,Income (4%),1,0.0178,341.64,False
+935,301671,95912.23,Protect,Income (4%),1,0.0178,341.45,False
+936,304942,95705.72,Protect,Income (4%),1,0.0178,340.71,False
+937,300528,95683.56,Protect,Income (4%),1,0.0178,340.63,False
+938,302708,95681.26,Priority retention,Income (4%),2,0.0178,340.63,False
+939,303912,95675.5,Priority retention,Income (4%),1,0.0178,340.6,False
+940,300801,95657.18,Protect,Income (4%),2,0.0178,340.54,False
+941,304941,95483.11,Priority retention,Income (4%),2,0.0178,339.92,False
+942,300162,95460.31,Priority retention,Investments (1.8%),1,0.0178,339.84,False
+943,303282,95408.08,Protect,Income (4%),0,0.0178,339.65,False
+944,300662,95383.71,Priority retention,Income (4%),0,0.0178,339.57,False
+945,302154,95374.6,Protect,Income (4%),0,0.0178,339.53,False
+946,302496,95353.36,Protect,Investments (1.8%),1,0.0178,339.46,False
+947,302480,95331.1,Protect,Income (4%),3,0.0178,339.38,False
+948,302823,95285.87,Protect,Income (4%),0,0.0178,339.22,False
+949,301554,95172.75,Priority retention,Income (4%),2,0.0178,338.81,False
+950,300995,95153.32,Protect,Income (4%),1,0.0178,338.75,False
+951,300621,95102.52,Priority retention,Income (4%),0,0.0178,338.56,False
+952,301020,95045.71,Priority retention,Income (4%),1,0.0178,338.36,False
+953,300237,95044.71,Protect,Income (4%),0,0.0178,338.36,False
+954,302850,95018.39,Priority retention,Deposits (3% of balance),2,0.0178,338.27,False
+955,304339,94942.23,Protect,Income (4%),0,0.0178,337.99,False
+956,304574,94927.51,Priority retention,Income (4%),1,0.0178,337.94,False
+957,301842,94877.94,Protect,Investments (1.8%),2,0.0178,337.77,False
+958,303593,94819.11,Protect,Income (4%),1,0.0178,337.56,False
+959,300624,94807.69,Protect,Income (4%),1,0.0178,337.52,False
+960,304886,94779.64,Priority retention,Deposits (3% of balance),1,0.0178,337.42,False
+961,301743,94742.82,Priority retention,Investments (1.8%),0,0.0178,337.28,False
+962,301197,94704.48,Priority retention,Income (4%),0,0.0178,337.15,False
+963,304866,94688.03,Protect,Income (4%),1,0.0178,337.09,False
+964,302203,94637.85,Priority retention,Income (4%),0,0.0178,336.91,False
+965,301495,94540.81,Protect,Investments (1.8%),0,0.0178,336.57,False
+966,304642,94503.69,Priority retention,Deposits (3% of balance),2,0.0178,336.43,False
+967,300926,94417.08,Protect,Income (4%),0,0.0178,336.12,False
+968,300919,94406.71,Priority retention,Income (4%),1,0.0178,336.09,False
+969,303257,94379.82,Protect,Investments (1.8%),3,0.0178,335.99,False
+970,300768,94371.49,Protect,Income (4%),4,0.0178,335.96,False
+971,301177,94240.18,Protect,Deposits (3% of balance),2,0.0178,335.5,False
+972,301339,94209.12,Protect,Income (4%),1,0.0178,335.38,False
+973,301423,94208.73,Protect,Income (4%),0,0.0178,335.38,False
+974,301406,94206.23,Protect,Income (4%),3,0.0178,335.37,False
+975,301072,94184.24,Protect,Income (4%),1,0.0178,335.3,False
+976,303659,94111.66,Protect,Income (4%),1,0.0178,335.04,False
+977,300145,94104.54,Protect,Income (4%),0,0.0178,335.01,False
+978,304248,94041.99,Protect,Deposits (3% of balance),2,0.0178,334.79,False
+979,302673,93957.01,Protect,Income (4%),2,0.0178,334.49,False
+980,301898,93861.02,Protect,Income (4%),1,0.0178,334.15,False
+981,301483,93841.88,Protect,Income (4%),1,0.0178,334.08,False
+982,300046,93837.76,Protect,Deposits (3% of balance),2,0.0178,334.06,False
+983,302004,93805.2,Priority retention,Income (4%),0,0.0178,333.95,False
+984,304514,93695.13,Protect,Income (4%),4,0.0178,333.55,False
+985,300814,93667.28,Protect,Income (4%),1,0.0178,333.46,False
+986,300374,93644.51,Protect,Income (4%),1,0.0178,333.37,False
+987,302396,93628.0,Protect,Income (4%),0,0.0178,333.32,False
+988,303281,93542.91,Protect,Income (4%),3,0.0178,333.01,False
+989,300334,93542.85,Priority retention,Income (4%),1,0.0178,333.01,False
+990,302250,93487.26,Protect,Investments (1.8%),4,0.0178,332.81,False
+991,300307,93406.47,Protect,Income (4%),2,0.0178,332.53,False
+992,300721,93197.23,Protect,Investments (1.8%),0,0.0178,331.78,False
+993,302409,93174.16,Protect,Deposits (3% of balance),1,0.0178,331.7,False
+994,301344,93167.6,Protect,Income (4%),1,0.0178,331.68,False
+995,304592,93161.96,Priority retention,Income (4%),3,0.0178,331.66,False
+996,304447,93147.32,Protect,Income (4%),4,0.0178,331.6,False
+997,304362,93096.84,Priority retention,Income (4%),1,0.0178,331.42,False
+998,301627,93042.4,Priority retention,Investments (1.8%),1,0.0178,331.23,False
+999,303478,93034.3,Protect,Income (4%),2,0.0178,331.2,False
+1000,302729,93018.62,Protect,Investments (1.8%),1,0.0178,331.15,False
