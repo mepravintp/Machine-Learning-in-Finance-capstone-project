@@ -1,0 +1,4 @@
+model,mean_abs_error,p95_abs_error,wrong_sign,flat (|delta| < 0.01 where BS > 0.2),"outside [-1, 1]"
+XGBoost (direct),0.1355055232736238,0.3921672191293333,0.022,0.001,0.0725
+Neural network (direct),0.09306584549941901,0.2471061296285077,0.051,0.0015,0.03
+Hybrid: BS + XGBoost,0.0026485340009072943,0.013052804857040017,0.0065,0.0,0.0105
