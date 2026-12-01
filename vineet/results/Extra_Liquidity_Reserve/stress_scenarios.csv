@@ -1,0 +1,4 @@
+scenario,deposit run (₹ cr),22-day gap (₹ cr),stressed outflow (₹ cr),buffer (₹ cr),shortfall (₹ cr),weekdays the buffer lasts (99% path),weekdays the buffer lasts (average path),lasts with the reserve (99% path),LCR with the reserve
+A. Wholesale freeze,0.0,165.2374,165.2374,113.81530000000001,51.4221,14,22,22,1.3242480213317325
+B. Freeze + 10% deposit run,49.965120000000006,165.2374,215.20252000000002,113.81530000000001,101.38722000000001,6,13,22,1.0167878145664837
+C. Freeze + 20% deposit run,99.93024000000001,165.2374,265.16764,113.81530000000001,151.35234,0,2,14,0.8251960910464037

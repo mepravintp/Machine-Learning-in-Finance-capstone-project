@@ -1,0 +1,46 @@
+{
+  "module": "Extra_Liquidity_Reserve",
+  "lines": [
+    {
+      "business_line": "Liquidity reserve (Treasury bills, ring-fenced)",
+      "capacity_cr": 105.0,
+      "expected_return_pct": 6.5,
+      "expected_loss_pct": 0.0,
+      "capital_charge_pct": 0.0,
+      "stress_loss_pct": 0.5,
+      "raroc_pct": null,
+      "ml_edge": "none",
+      "evidence": "Gap = outflows − inflows, about ₹4.9 cr a day, funded by wholesale money (₹5.0 cr a day); buffer ₹113.8 cr. Over 22 weekdays (the LCR's 30 days) the gap is ₹165 cr at the larger of the bootstrap 99th percentile and the worst window in 4.7 years. With wholesale funding frozen and a 10% deposit run (₹50 cr), the outflow is ₹215 cr and the buffer lasts 6.0 weekdays; the ₹105 cr reserve closes the gap. No forecast beats the historical average (ridge +0.01 cr RMSE on 2026); the day's loan schedule nowcasts it (RMSE ₹3.16 cr against ₹4.69 cr).",
+      "key_risks": [
+        {
+          "risk": "A run larger than 10% (a 20% run needs ₹46 cr more)",
+          "control": "Contingency funding plan: halt new disbursements (the average day then brings in about ₹9 cr) and sell equities at a 50% haircut"
+        },
+        {
+          "risk": "The file holds no stress episode, so run-off rates are assumed, not estimated",
+          "control": "Basel LCR run-off rates; re-size quarterly and whenever the wholesale share of funding changes"
+        }
+      ],
+      "mandatory_floor": true,
+      "gap_mean_cr_a_day": 4.9,
+      "gap_22_days_stress_cr": 165.2,
+      "buffer_cr": 113.8,
+      "deposits_cr": 499.7,
+      "shortfall_by_scenario_cr": {
+        "A. Wholesale freeze": 51.4,
+        "B. Freeze + 10% deposit run": 101.4,
+        "C. Freeze + 20% deposit run": 151.4
+      },
+      "buffer_lasts_weekdays": {
+        "A. Wholesale freeze": 14,
+        "B. Freeze + 10% deposit run": 6,
+        "C. Freeze + 20% deposit run": 0
+      },
+      "severe_case_extra_cr": 46.4,
+      "equity_to_cover_severe_case_cr": 92.7,
+      "inflow_a_day_if_lending_halted_cr": 9.3,
+      "nowcast_rmse_cr": 3.16
+    }
+  ],
+  "notes": "A floor, not a RAROC line: capital charge 0, so RAROC is undefined. Module 9 holds at least ₹105 cr here before ranking other lines. Scenario C (20% run) needs ₹46 cr more, met by contingency: equities count at 50% (Basel Level 2B), so an equity sleeve of at least ₹93 cr covers it. Units: the liquidity file is in ₹ lakh (data README)."
+}
