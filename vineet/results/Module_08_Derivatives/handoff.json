@@ -1,0 +1,85 @@
+{
+  "module": "Module_08_Derivatives",
+  "lines": [
+    {
+      "business_line": "Equity investments with a 1-year 90% put floor",
+      "capacity_cr": 345.6,
+      "expected_return_pct": 12.82,
+      "expected_loss_pct": 0.0,
+      "capital_charge_pct": 100.0,
+      "stress_loss_pct": 11.97,
+      "raroc_pct": 12.82,
+      "ml_edge": "none",
+      "evidence": "Notebook 06's equal-weight sleeve with a one-year put struck at 90%, priced by Black-Scholes at 19.4% volatility (the sleeve at correlation 0.4) and 6.5%: premium 1.85%, expected payoff 1.08%, net cost 0.89% a year. One-year 99% loss 12.0% with the floor against 37.4% without; expected return 12.8% against 13.7%. ML does not price options better than Black-Scholes here (test RMSE 9.55 against 9.54).",
+      "key_risks": [
+        {
+          "risk": "Volatility at purchase above the 19.4% assumed, raising the floor's cost",
+          "control": "Buy the floor in tranches; cap its cost at 2.5% of the sleeve, or move to an 85% strike"
+        },
+        {
+          "risk": "Basis between an index put and the 15-stock sleeve",
+          "control": "Equal weights track a broad large-cap index closely; review the tracking monthly"
+        }
+      ],
+      "premium_pct": 1.847,
+      "net_cost_pct_a_year": 0.887,
+      "floors": {
+        "100%": {
+          "premium_pct": 4.738,
+          "net_cost_pct": 1.918,
+          "expected_return_pct": 11.79,
+          "loss_99_pct": 5.05
+        },
+        "95%": {
+          "premium_pct": 3.07,
+          "net_cost_pct": 1.356,
+          "expected_return_pct": 12.35,
+          "loss_99_pct": 8.27
+        },
+        "90%": {
+          "premium_pct": 1.847,
+          "net_cost_pct": 0.887,
+          "expected_return_pct": 12.82,
+          "loss_99_pct": 11.97
+        },
+        "80%": {
+          "premium_pct": 0.503,
+          "net_cost_pct": 0.284,
+          "expected_return_pct": 13.42,
+          "loss_99_pct": 20.54
+        }
+      },
+      "replaces": "Equity investments (15 large caps, equal weight), notebook 06"
+    },
+    {
+      "business_line": "Options book: reserve for the written book, delta- and vega-hedged",
+      "capacity_cr": 0.0328,
+      "expected_return_pct": -35.07,
+      "expected_loss_pct": 0.0,
+      "capital_charge_pct": 100.0,
+      "stress_loss_pct": 100.0,
+      "raroc_pct": -35.07,
+      "ml_edge": "none",
+      "evidence": "10,000 written options, one unit each (₹19.4 lakh premium). One-day 99% VaR at correlation 0.4: ₹73,510 unhedged, ₹11,943 delta-hedged, ₹3,081 delta- and vega-hedged. In a 2020-style fall (−38%, volatility +20 points) the delta-hedged book loses 128% of premium, the delta- and vega-hedged book 17%; the reserve is that loss. Black-Scholes for pricing and Greeks: no ML model beats it, and ML deltas are unusable.",
+      "key_risks": [
+        {
+          "risk": "Volatility spike with a market fall: the written book is short vega and gamma",
+          "control": "Hedge vega with bought options as well as delta; hold the 2020-style loss as a reserve"
+        },
+        {
+          "risk": "Model risk: pricing or hedging with an ML model",
+          "control": "Black-Scholes prices and Greeks only; ML pricing failed against it on test and its deltas are noise"
+        }
+      ],
+      "premium_lakh": 19.39,
+      "var99_unhedged_pct_premium": 3.79,
+      "var99_delta_pct_premium": 0.62,
+      "var99_delta_vega_pct_premium": 0.16,
+      "stress_2020_delta_pct_premium": 127.7,
+      "stress_2020_delta_vega_pct_premium": 16.9,
+      "hedge_cost_lakh_a_year": 1.15,
+      "mandatory_reserve": true
+    }
+  ],
+  "notes": "Line 1 is an alternative to notebook 06's equity line, not an addition: Module 9 funds one or the other. Its stress loss is the one-year 99% loss with the floor, comparable with notebook 06's. Line 2 is a reserve for the options book as given (one unit of each written option); for a larger book, scale it by premium: the hedged 2020-style loss is about 17% of premium. Pricing uses Black-Scholes throughout (ml_edge none)."
+}

@@ -55,6 +55,6 @@ Notebooks run from their own folder, which is what `../src` assumes.
 | 05 | 05_equity_returns | 5 Equity returns | Done: no forecast ranks the stocks (IC −0.02 to +0.04, Holm p 1.00); no top-5 portfolio beats equal weight net of costs (ml_edge none); predictions passed to 06 |
 | 06 | 06_portfolio | 6 Portfolio optimisation | Done: hold equal weight; no optimiser or ML portfolio beats it gross or net (Holm p 1.00, 18 flip settings); stress loss 37% at correlation 0.4; capacity ₹346 cr; handoff written |
 | 07 | 07_hft | 7 High-frequency order book | Done: logistic on 26 book features (log loss −11.6%, OBI does most); trading nets +0.59 bp after 3.5 bp fees (break-even 4.1 bp), capped by thin books: not funded; execution aid saves 1.31 bp per order (ml_edge validated, +0.03 bp over OBI); handoff written |
-| 08 | 08_options | 8 Derivatives | Skeleton |
+| 08 | 08_options | 8 Derivatives | Done: Black–Scholes prices within noise (RMSE ₹9.8, R² 0.998, no smile); no ML model beats it on test (direct XGBoost +₹3.2; hybrids tie; ml_edge none); written book: delta hedge alone deepens a 2020-style loss to 128% of premium, delta-vega cuts it to 17%; 90% put floor cuts the equity sleeve's 99% loss from 37% to 12% for 0.89% a year; handoff written |
 | 09 | 09_liquidity_stress | Treasury: liquidity reserve | Skeleton |
 | 10 | 10_allocation | 9 Integrated allocation | Skeleton |
