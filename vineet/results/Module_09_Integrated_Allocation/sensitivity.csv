@@ -1,0 +1,11 @@
+,"Liquidity reserve (Treasury bills, ring-fenced)",Strategic initiatives,Corporate lending,Retail lending,"Equity investments (15 large caps, equal weight)",Equity investments with a 1-year 90% put floor,"Options book: reserve for the written book, delta- and vega-hedged",Treasury bills above the reserve (held for staged deployment),expected net return (₹ cr),stress loss (₹ cr)
+"Base: hurdle 15%, stress limit 10%",105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,93.1,49.6
+Hurdle 10%,105.0,44.8,24.3,93.8,0.0,345.6,0.0,386.5,93.8,58.4
+Hurdle 20%,105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,93.1,49.6
+Stress limit 5%,105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,93.1,49.6
+Stress limit 15%,105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,93.1,49.6
+Equity return 1 s.e. lower,105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,81.8,49.6
+Equity stress at the 2008 fall (52%),105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,93.1,49.6
+Initiatives at their stressed IRR,105.0,0.0,0.0,0.0,0.0,345.6,0.0,549.4,86.8,44.7
+Lending LGD 60% (losses × 1.5),105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,93.1,49.6
+Equity trading costs 50 bp,105.0,44.8,0.0,0.0,0.0,345.6,0.0,504.6,92.1,49.6
