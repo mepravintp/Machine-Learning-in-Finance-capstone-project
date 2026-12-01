@@ -58,3 +58,23 @@ Notebooks run from their own folder, which is what `../src` assumes.
 | 08 | 08_options | 8 Derivatives | Done: Black–Scholes prices within noise (RMSE ₹9.8, R² 0.998, no smile); no ML model beats it on test (direct XGBoost +₹3.2; hybrids tie; ml_edge none); written book: delta hedge alone deepens a 2020-style loss to 128% of premium, delta-vega cuts it to 17%; 90% put floor cuts the equity sleeve's 99% loss from 37% to 12% for 0.89% a year; handoff written |
 | 09 | 09_liquidity_stress | Treasury: liquidity reserve | Done: file in ₹ lakh; ₹4.9 cr a day funded by wholesale money; no forecast beats the average (ml_edge none), the loan schedule nowcasts it; freeze + 10% run needs ₹215 cr over 30 days against a ₹114 cr buffer: ring-fence ₹105 cr; 20% run met by contingency; handoff written |
 | 10 | 10_allocation | 9 Integrated allocation | Done: LP on the handoffs (risk-adjusted, 15% hurdle on unexpected stress): ₹346 cr equity with a 90% put floor, ₹45 cr initiatives, ₹105 cr liquidity reserve, ₹505 cr Treasury bills for staged deployment; ₹93 cr expected a year, about break-even in the combined stress year, ₹50 cr at every line's 99% loss; lending at the margin (in at a 10% hurdle); HFT not funded |
+
+## Answer to the Board
+
+Built by notebook 10's optimiser from the handoff files alone. The objective is risk-adjusted return: 15% hurdle on unexpected stress loss.
+
+| Deploy | ₹ cr | Why |
+|---|---|---|
+| Equity sleeve (15 large caps, equal weight) with a 1-year 90% put floor | 346 | 12.8% expected after the floor; a 2020-style fall costs about 12%, not 37%; size capped by the least-traded stock |
+| Strategic initiatives (30 projects) | 45 | 20.6% expected IRR net of failures |
+| Liquidity reserve (Treasury bills) | 105 | Wholesale freeze plus a 10% deposit run in the worst month on record (LCR 1.0) |
+| Options-book reserve | 0.03 | The written book's 2020-style loss after delta and vega hedging |
+| Treasury bills, held for staged deployment | 505 | Nothing else in the data pays for its risk at a 15% hurdle |
+| **Total** | **1,000** | **₹93 cr expected a year (9.3%); −₹0.6 cr in the combined stress year; ₹50 cr if every line hits its 99% loss** |
+
+**Not funded.**
+- **Lending:** priced at the hurdle, so 7.0–7.5% after expected losses when funded from capital. It enters at a 10% hurdle.
+- **Unhedged equity:** the floor removes two-thirds of the stress loss for 0.9 points of return.
+- **High-frequency trading:** 0.6 bp a trade after fees; its signal times NovaFin's own orders instead.
+
+**ML edge.** Validated for the execution aid (Module 7) and weak for initiative success (Module 1). None elsewhere: simple, explainable rules and benchmarks won on held-out data.
