@@ -36,7 +36,8 @@ ASSUMPTIONS = {
                                                               # brokerage and the spread excluded
 }
 
-# Units: initiatives are in ₹ lakh, loans and customers in rupees, the liquidity file in ₹ crore (weakest assumption).
+# Units: initiatives and the liquidity file are in ₹ lakh (the data README: "all monetary variables ... in INR lakh"),
+# loans and customers in rupees.
 LAKH, CRORE = 1e5, 1e7
 
 ROOT = Path(__file__).resolve().parents[2]                    # vineet/
