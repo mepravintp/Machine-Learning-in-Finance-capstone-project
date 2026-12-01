@@ -1,0 +1,11 @@
+,Risk-adjusted (base),Risk-adjusted (base),Risk-adjusted (base),"Return only, same limits","Return only, same limits","Return only, same limits"
+,₹ cr,expected (₹ cr),combined stress year (₹ cr),₹ cr,expected (₹ cr),combined stress year (₹ cr)
+"Liquidity reserve (Treasury bills, ring-fenced)",105.0,6.82,6.3,105.0,6.82,6.3
+Strategic initiatives,44.8,9.22,4.07,44.8,9.22,4.07
+Corporate lending,0.0,0.0,0.0,24.26,1.81,1.43
+Retail lending,0.0,0.0,0.0,93.78,6.53,4.89
+"Equity investments (15 large caps, equal weight)",0.0,0.0,-0.0,163.49,22.4,-40.87
+Equity investments with a 1-year 90% put floor,345.6,44.31,-40.94,182.11,23.35,-21.57
+"Options book: reserve for the written book, delta- and vega-hedged",0.03,-0.01,-0.03,0.03,-0.01,-0.03
+Treasury bills above the reserve (held for staged deployment),504.57,32.8,30.27,386.53,25.12,23.19
+Fraud losses doubled (operating),0.0,0.0,-0.25,0.0,0.0,-0.25

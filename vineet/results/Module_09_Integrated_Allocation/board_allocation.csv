@@ -1,0 +1,7 @@
+,₹ cr,share,expected net return (₹ cr),99% stress loss (₹ cr),combined stress year (₹ cr),ml_edge,source
+"Treasury bills, held for staged deployment",504.56719999999996,0.5045672,32.796867999999996,2.522836,30.274032,none,(residual)
+Equity sleeve with a 1-year 90% put floor,345.6,0.3456,44.30592000000001,41.368320000000004,-40.943232,none,Module_08_Derivatives
+Liquidity reserve,105.0,0.105,6.825,0.525,6.3,none,Extra_Liquidity_Reserve
+Strategic initiatives (30 funded),44.8,0.0448,9.22432,5.151999999999999,4.072320000000001,weak,Module_01_Strategic_Initiatives
+Options-book reserve (delta- and vega-hedged),0.0328,3.2800000000000004e-05,-0.011502960000000001,0.0328,-0.0328,none,Module_08_Derivatives
+Total,999.9999999999999,1.0,93.14060504000001,49.600956000000004,-0.32968000000000247,,
