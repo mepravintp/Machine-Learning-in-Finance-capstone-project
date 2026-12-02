@@ -54,12 +54,12 @@ def m1():
     ]
     story = story_page("MODULE 1 · CORPORATE FINANCE", "Which strategic initiatives should get capital?",
         "For each of the <b>180 proposed projects</b>: should NovaFin <b>Fund</b>, <b>Review</b> or <b>Reject</b> it, and why?",
-        f"<b>Fund 21</b>, Review 18, Reject 141. Of the 21, the <b>best 5 get ₹{funded_cr:.0f} cr</b> in the final ₹1,000 cr plan (all low-risk, ≥ 90% chance of success).",
+        f"<b>Fund 21</b>, Review 18, Reject 141. All 21 fit in the final ₹1,000 cr plan: <b>₹{funded_cr:.0f} cr</b> (the file is in ₹ lakh, so the whole pipeline is only ₹283 cr).",
         "ML weak · NPV decides", "amber",
         [("Started with", "180 past projects", "77% of them succeeded"), ("ML predicted", "Chance of success", "a modest predictor (0.63 out of 1)"),
          ("Money test", f"{n_fund} pass", "worth more than they cost, even allowing for failure"),
          ("Stress test", "12 still pass", "if every chance of success is 10 points lower"),
-         ("Decision", f"5 funded · ₹{funded_cr:.0f} cr", "best value per rupee in the plan")],
+         ("Decision", f"21 funded · ₹{funded_cr:.0f} cr", "all Fund-list projects fit in the plan")],
         panels,
         ["<b>Fund on value, not on model scores.</b> NPV does the filtering; the model only adjusts for failure risk.",
          "<b>Ask for a Low risk rating and a growing segment.</b> They are the only traits that reliably raise success odds.",
@@ -665,23 +665,23 @@ def m9():
         panel("money", "Where the ₹1,000 cr goes",
               hbars(order, [board[k]["₹ crore"] for k in order], C["money"], lambda v: f"₹{v:.0f} cr", title="Recommended allocation by Board category (₹ cr)",
                     highlight=tuple(range(len(order)))),
-              "Mandatory first (reserve, hedging buffer, HFT pilot), then down the ranking within limits: 16.5% expected return a year."),
+              "Mandatory first (reserve, hedging buffer, HFT pilot), then down the ranking within limits: 8.6% expected return a year."),
         panel("risk", "The answer holds when assumptions move",
               columns([lbl for _, lbl in sens_keys], [ss[k]["Expected return %"] * 100 for k, _ in sens_keys], C["risk"], lambda v: f"{v:.1f}%",
                       title="Expected return of the allocation under each scenario (%)", highlight=(0,), rotate=20),
-              "The allocation itself barely changes; only the expected return moves (11.6–16.5%). A combined crisis year still nets +₹49 cr."),
+              "The allocation itself barely changes; only the expected return moves (7.4–8.6%). A combined crisis year ends about ₹6 cr down."),
     ]
     story = story_page("MODULE 9 · INTEGRATED CAPITAL ALLOCATION", "Where should the ₹1,000 crore go?",
         "Allocate <b>₹1,000 cr</b> across NovaFin's businesses using every module's results, and show <b>what risks</b> we take and <b>how they are controlled</b>.",
-        "<b>Grow</b> (₹487 cr in 5 initiatives + ₹58 cr lending), <b>earn steadily</b> (₹250 cr equity), <b>protect</b> (₹175 cr reserve, ₹20 cr hedge buffer, ₹10 cr HFT pilot): <b>16.5% a year</b>.",
+        "<b>Grow</b> (₹30 cr in 21 initiatives + ₹62 cr lending), <b>earn steadily</b> (₹250 cr equity), <b>protect</b> (₹628 cr reserve, ₹20 cr hedge buffer, ₹10 cr HFT pilot): <b>8.6% a year</b>.",
         "Integrated decision", "green",
         [("Started with", "9 module results", "no number typed by hand"), ("Common yardstick", "Return · stress · capacity", "for every line"),
-         ("Money test", "Rank by return ÷ risk", "fund whole projects only"), ("Stress test", "₹116 cr stress loss", "limit ₹150 cr; crisis year +₹49 cr"),
-         ("Decision", "₹1,000 cr split", "16.5% expected return")],
+         ("Money test", "Rank by return ÷ risk", "fund whole projects only"), ("Stress test", "₹92.5 cr stress loss", "limit ₹150 cr; crisis year −₹6 cr"),
+         ("Decision", "₹1,000 cr split", "8.6% expected return")],
         panels,
         ["<b>Approve the allocation and the risk-appetite limits</b> (reserve ≥ ₹175 cr, ≤ 30% per category, initiatives ≤ 50%, equity ≤ 25%, stress loss ≤ 15%).",
          "<b>Fund the reserve and the hedging buffer first</b>, then release initiative money in stage-gated tranches.",
-         "<b>Return-chasing would earn 22% but fails every limit</b> (no reserve, ₹971 cr in initiatives); our split trades a little return for survival."],
+         "<b>Return-chasing earns only 0.3 points more</b> by dropping the hedging buffer and the HFT pilot; we keep them as policy."],
         "10_allocation.ipynb", "§2 yardstick · §3 limits · §4 ranking allocation · §5 alternatives · §6 sensitivity · §7 crisis · §9 controls",
         ["construct your own allocation of ₹1,000 cr and explain it", "risks & limitations, governance"])
     method = method_card("MODULE 9", "Integrated allocation",
@@ -690,9 +690,9 @@ def m9():
         """- **Not a prediction task:** validated by comparing with simple alternatives, sensitivity on each key assumption, and a combined crisis test.""",
         """| Allocation | Expected return | Stress loss | Meets every limit? | Chosen |
 |---|---|---|---|---|
-| Return-chasing (no limits) | 22.0% | 8.5% | No: no reserve, ₹971 cr initiatives | |
-| **Recommended** | **16.5% (₹165 cr / yr)** | 11.6% (₹116 cr) | Yes | ✔ |
-| Equal split (₹125 cr per category) | 12.3% | 8.2% | Yes | |
+| Return-chasing (no limits) | 8.9% | 7.8% | Yes, but no hedging buffer or HFT pilot | |
+| **Recommended** | **8.6% (₹86 cr / yr)** | 9.3% (₹92.5 cr) | Yes | ✔ |
+| Equal split (₹125 cr per category) | 7.8% | 6.1% | Yes | |
 | All in liquid assets | 6.5% | 0% | Yes | |""",
         """- **Initiatives:** 12% + PI ÷ 5; stress = loss-on-failure × (failure prob + 10 pts).
 - **Lending:** 7% + spread after EL ÷ 12.5% capital ratio; stress = extra ECL at PD × 1.5, LGD 50% ÷ 12.5%.
@@ -700,11 +700,11 @@ def m9():
 - **Rule (Session 5 capital rationing, risk-adjusted):** mandatory lines → rank by (return − 7%) ÷ stress → fund within limits → leftover stays liquid.""",
         """| Scenario | Expected return |
 |---|---|
-| Base | 16.5% |
-| Initiatives −10 pts (3-year view) | 11.6% |
-| Equity −5 pts / lending −4 pts | 15.2% / 16.2% |
-| Severe reserve / stress ≤ 10% | 16.0% / 16.1% |
-| Combined crisis year | +₹49 cr net |""",
+| Base | 8.6% |
+| Initiatives −10 pts (3-year view) | 8.3% |
+| Equity −5 pts / lending −4 pts | 7.4% / 8.4% |
+| Severe reserve / stress ≤ 10% | 8.6% / 8.6% |
+| Combined crisis year | −₹6.5 cr net |""",
         """Notebook `10_allocation.ipynb` · results `Module_09_Integrated_Allocation/allocation.json`, `final_allocation_board.csv`, `final_allocation_lines.csv`, `funded_initiatives.csv` · figure `allocation`.""")
     return story + method
 
@@ -714,21 +714,21 @@ def m9():
 SUMMARY = f"""<div class="mod">
 <div class="mhead"><div><div class="mcode">NOVAFIN CAPSTONE · DETAILED REPORT &amp; CODE GUIDE · v2</div><h2>Executive summary: deploying ₹1,000 crore with ML</h2></div></div>
 <p class="lead"><b>The Board asked:</b> how should NovaFin use ML to grow while keeping credit, fraud, market, liquidity and derivatives risk acceptable, and where should the new ₹1,000 crore go?</p>
-<div class="kpis"><div><b>16.5%</b><span>expected return a year (₹165 cr)</span></div><div><b>₹116 cr</b><span>stress loss (limit ₹150 cr)</span></div>
-<div><b>+₹49 cr</b><span>even if every stress hits at once</span></div><div><b>₹175 cr</b><span>liquidity reserve</span></div></div>
+<div class="kpis"><div><b>8.6%</b><span>expected return a year (₹86 cr)</span></div><div><b>₹92.5 cr</b><span>stress loss (limit ₹150 cr)</span></div>
+<div><b>−₹6 cr</b><span>if every stress hits at once (capital ≈ ₹994 cr)</span></div><div><b>₹628 cr</b><span>liquidity reserve (₹175 cr floor)</span></div></div>
 {md('''| Board category | ₹ crore | Share | What it funds |
 |---|---|---|---|
+| Liquidity reserves | 628 | 63% | cash + government securities (₹175 cr stress floor + undeployed capital) |
 | Equity investments | 250 | 25% | equal-weight 15-stock sleeve |
-| Wealth management | 221 | 22% | initiative 1075 (Low risk, P(success) 0.92) |
-| Liquidity reserves | 175 | 18% | cash + government securities |
-| Digital banking | 163 | 16% | initiatives 1041, 1149, 1038 |
-| Corporate lending | 120 | 12% | initiative 1062 + capital for approved corporate loans |
-| Retail lending | 41 | 4% | capital for ≈ ₹330 cr of approved retail loans |
-| Risk management / hedging | 20 | 2% | derivatives hedging buffer |
-| High-frequency trading | 10 | 1% | pilot with kill switch |''')}
+| Retail lending | 48 | 5% | capital for approved retail loans + 1 SME initiative |
+| Risk management / hedging | 26 | 3% | derivatives hedging buffer + 4 Risk Analytics initiatives |
+| Corporate lending | 20 | 2% | capital for approved corporate loans + 2 initiatives |
+| High-frequency trading | 10 | 1% | pilot with kill switch |
+| Wealth management | 10 | 1% | 5 initiatives incl. 1075 (Low risk, P(success) 0.92) |
+| Digital banking | 9 | 1% | 9 Digital Banking and Payments initiatives |''')}
 <h3>What ML delivered, module by module</h3>
 <table><tr><th>Module</th><th>Board question</th><th>ML verdict</th><th>Decision</th></tr>
-<tr><td>M1 Initiatives</td><td>Which projects to fund?</td><td><span class="verdict amber">ML weak · NPV decides</span></td><td>5 funded · ₹487 cr</td></tr>
+<tr><td>M1 Initiatives</td><td>Which projects to fund?</td><td><span class="verdict amber">ML weak · NPV decides</span></td><td>21 funded · ₹30 cr</td></tr>
 <tr><td>M2 Credit</td><td>Which loans to approve?</td><td><span class="verdict green">ML useful</span></td><td>836 approved · ECL 2.8%</td></tr>
 <tr><td>M3 Fraud</td><td>Which transactions to check?</td><td><span class="verdict green">ML useful</span></td><td>38% lower cost</td></tr>
 <tr><td>M4 Churn &amp; CLV</td><td>Whom should RMs call?</td><td><span class="verdict red">No churn signal</span></td><td>value-led list · net ₹23 lakh</td></tr>
@@ -737,7 +737,7 @@ SUMMARY = f"""<div class="mod">
 <tr><td>M7 HFT</td><td>Can the order book be traded?</td><td><span class="verdict amber">Signal real · profit fragile</span></td><td>₹10 cr pilot</td></tr>
 <tr><td>M8 Derivatives</td><td>Can ML price options?</td><td><span class="verdict red">Black-Scholes wins</span></td><td>hedge · ₹20 cr buffer</td></tr>
 <tr><td>Liquidity</td><td>How much cash to keep?</td><td><span class="verdict grey">Stress test</span></td><td>₹175 cr reserve</td></tr>
-<tr><td>M9 Allocation</td><td>Where does ₹1,000 cr go?</td><td><span class="verdict green">Integrated</span></td><td>16.5% return</td></tr></table>
+<tr><td>M9 Allocation</td><td>Where does ₹1,000 cr go?</td><td><span class="verdict green">Integrated</span></td><td>8.6% return</td></tr></table>
 <p class="lead"><b>The lesson:</b> ML adds value where there is real signal and a clear cost function (credit, fraud, trade execution). Where it does not, the simpler model or the theory wins, and the capital decision rests on finance: NPV, ECL, diversification and stress tests.</p>
 </div>"""
 
@@ -756,7 +756,7 @@ APPROACH = f"""<div class="mod">
 | HFT order book | split by trading day | events within a day are not independent |
 
 **Leakage rules:** no future columns (HFT `Future_*`), history from earlier rows only, `Estimated_CLV` kept out of churn, supplied Black-Scholes price kept out of the ML pricer.
-**Explainability:** SHAP or coefficients for every chosen model. **Units:** loans and customers in rupees; initiatives assumed ₹ crore; liquidity in ₹ lakh.
+**Explainability:** SHAP or coefficients for every chosen model. **Units:** loans and customers in rupees; initiatives and liquidity in ₹ lakh (README).
 
 **Course alignment:** only methods from sessions 1–19 were used. Untaught techniques were replaced (chi-square → group rates + t-stat; Brier → calibration gap; bootstrap / Monte Carlo VaR → historical simulation; solvers → profitability-index ranking). Black-Scholes, the Greeks and HFT direction prediction are kept because the brief requires them.
 
@@ -776,7 +776,7 @@ RISKS = f"""<div class="mod">
 | Fraud | cost-optimal threshold; monthly PR-AUC | PR-AUC −30% or alerts × 2 → retrain | Head of fraud ops |
 | Model risk | model inventory, annual validation, SHAP on file | any drift alarm → revalidate | Model risk committee |
 
-**Data limitations.** Synthetic data with unrealistic features (near-zero stock correlations; HFT moves 3.5× the spread; macro columns that vary by stock; a churn flag that looks random). Small samples (180 initiatives with 42 failures; 4 HFT test days). Unit assumptions (initiatives in crore, liquidity in lakh).
+**Data limitations.** Synthetic data with unrealistic features (near-zero stock correlations; HFT moves 3.5× the spread; macro columns that vary by stock; a churn flag that looks random). Small samples (180 initiatives with 42 failures; 4 HFT test days). Units: initiatives and liquidity in ₹ lakh as the README states; loans and customers in rupees.
 
 **Model risk.** Weak or absent signals in initiatives, churn and equity; regime change in fraud and HFT. Key assumptions (5-year project life, loss on failure, 12.5% capital ratio, save rate, run-off rates) are stated and stress-tested on each Method page.
 

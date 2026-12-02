@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NovaFin Capstone: Team Code Review (Group 7)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --ink:#1d2330; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#ffffff;
+    --accent:#1f5fa8; --accent-soft:#e8f0fa;
+    --good:#1e7b4f; --good-soft:#e5f4ec; --warn:#9a6200; --warn-soft:#fdf3e0; --bad:#a83232; --bad-soft:#fbe9e9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#18233a;color:#fff;padding:18px 28px 14px}
+  header h1{margin:0;font-size:21px;font-weight:600}
+  header p{margin:4px 0 0;color:#c4cede;font-size:13px}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px;padding:6px 18px}
+  nav button{border:0;background:none;padding:8px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;border-radius:6px;border-bottom:2px solid transparent}
+  nav button:hover{background:var(--bg);color:var(--ink)}
+  nav button.active{color:var(--accent);font-weight:600;background:var(--accent-soft)}
+  nav button.final{margin-left:auto;color:#fff;background:var(--accent)}
+  nav button.final.active{background:#123f73;color:#fff}
+  main{max-width:1400px;margin:0 auto;padding:20px 28px 40px}
+  section.tab{display:none}
+  section.tab.active{display:block}
+  h2{font-size:19px;margin:0 0 4px}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 14px}
+  .brief{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:10px 0 16px;font-size:13px}
+  .brief b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:12.5px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#eef1f6;font-weight:600;font-size:12px;color:#33405a;white-space:nowrap}
+  td.who{font-weight:600;white-space:nowrap}
+  td ul{margin:0;padding-left:16px}
+  td li{margin:0 0 2px}
+  tr.na td{color:var(--muted);background:#fafbfc;font-style:italic}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--good-soft);color:var(--good)}
+  .warn{background:var(--warn-soft);color:var(--warn)}
+  .bad{background:var(--bad-soft);color:var(--bad)}
+  .grey{background:#eceff3;color:var(--muted)}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-top:16px}
+  .rec h3{margin-top:0}
+  .rec .verdict{font-size:14.5px;font-weight:600;margin:0 0 8px}
+  .rec ul{margin:6px 0 0;padding-left:18px}
+  .rec li{margin-bottom:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 4px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+  .kpi .v{font-size:20px;font-weight:700;color:var(--accent)}
+  .kpi .l{font-size:12px;color:var(--muted)}
+  .num{text-align:right;white-space:nowrap}
+  @media (max-width:900px){.grid2,.kpis{grid-template-columns:1fr}}
+  @media print{
+    @page{size:A4 landscape;margin:11mm}
+    body{background:#fff;font-size:11px}
+    nav{display:none}
+    header{padding:10px 0;background:#fff;color:var(--ink);border-bottom:2px solid var(--ink)}
+    header p{color:var(--muted)}
+    main{padding:0;max-width:none}
+    section.tab{display:block !important;break-before:page}
+    section.tab:first-of-type{break-before:auto}
+    table{font-size:9.5px}
+    th,td{padding:4px 6px}
+    tr,.rec,.brief{break-inside:avoid}
+    .rec{border:1px solid #bbb}
+    .kpis{grid-template-columns:repeat(4,1fr) !important}
+    .kpi .v{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>NovaFin Capstone: Team Code Review</h1>
+  <p>Group 7 · Pravin (novafin_capstone/), Arg (Arg/), Pratik (pratik/), Vineet (vineet/) · Kshitij: pending · Checked against <i>NovaFin_Group_Capstone_Project_CORRECTED.docx</i> · Reviewed 27 Nov 2026 from GitHub main @ 5f875b6</p>
+</header>
+
+<nav id="tabs">
+  <button data-t="overview" class="active">Overview</button>
+  <button data-t="m1">M1 Initiatives</button>
+  <button data-t="m2">M2 Credit</button>
+  <button data-t="m3">M3 Fraud</button>
+  <button data-t="m4">M4 Churn/CLV</button>
+  <button data-t="m5">M5 Equity</button>
+  <button data-t="m6">M6 Portfolio</button>
+  <button data-t="m7">M7 HFT</button>
+  <button data-t="m8">M8 Derivatives</button>
+  <button data-t="m9">M9 Allocation</button>
+  <button data-t="liq">Liquidity (extra)</button>
+  <button data-t="final" class="final">Final Decision</button>
+</nav>
+
+<main>
+
+<!-- ============================== OVERVIEW ============================== -->
+<section class="tab active" id="overview">
+  <h2>Overview</h2>
+  <p class="sub">The best model and decision rule per module across the three completed submissions. Each module tab has the full comparison and the reasoning.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">3 of 4</div><div class="l">submissions complete (Pravin, Arg, Pratik)</div></div>
+    <div class="kpi"><div class="v">Incomplete</div><div class="l">Vineet: toolkit + data audit done; modules 01–10 are skeletons</div></div>
+    <div class="kpi"><div class="v">Pending</div><div class="l">Kshitij: not pushed yet</div></div>
+    <div class="kpi"><div class="v">7 / 9</div><div class="l">modules where all three agree on the business decision (M2–M8)</div></div>
+  </div>
+
+  <h3>Summary by module</h3>
+  <table>
+    <tr><th>Module</th><th>Pravin</th><th>Arg</th><th>Pratik</th><th>Agreement</th><th>Recommended for the group</th></tr>
+    <tr><td class="who">M1 Initiatives</td><td>Logistic (3 drivers), CV AUC 0.625; Fund P≥0.75 &amp; PI≥0.10, Reject P&lt;0.60; <span class="tag bad">units ₹ crore</span></td><td>Lasso, CV AUC 0.578 (not beyond luck); flag P&lt;0.767; 3-yr NPV + 5-yr payback; Fund 2 / Review 38</td><td>Logistic, CV AUC 0.545; Fund ENPV&gt;0 &amp; P≥0.70 &amp; Low/Med risk; 5-yr life; Fund 45</td><td><span class="tag warn">Partial</span></td><td>Pratik's ENPV framework (5-yr, risk-adjusted rate) + Arg's hurdle, luck test and staged funding; ₹ lakh</td></tr>
+    <tr><td class="who">M2 Credit</td><td>Logistic, test AUC 0.746; Approve PD&lt;11%, Reject ≥35%</td><td>Lasso scorecard, AUC 0.731 CV / 0.741 test, calibrated; Reject PD&gt;30%, pricing + size + collateral rules, 6% EL cap</td><td>Logistic, test AUC 0.740, KS 0.38; Approve &lt;15%, Review 15–30%, Reject &gt;30%</td><td><span class="tag ok">Model agreed</span></td><td>Logistic/lasso PD; brief's bands (15% / 30%); Arg's six-factor rule with required rate</td></tr>
+    <tr><td class="who">M3 Fraud</td><td>RF, test AUC 0.805 / PR-AUC 0.142; cost threshold 0.534; −37.6% cost</td><td>LightGBM, test AUC 0.815 / PR-AUC 0.124; threshold 4.76% (calibrated); −38% cost</td><td>RF balanced, test AUC 0.792 / PR-AUC 0.125; threshold 0.486; −35% cost</td><td><span class="tag ok">Yes</span></td><td>Cost-optimal threshold (from validation data). Arg's calibrated 4.76% rule; IF only as a monitor</td></tr>
+    <tr><td class="who">M4 Churn/CLV</td><td>GB, AUC 0.51; top-1,000 by churn×CLV; assumes 30% save rate</td><td>All AUC ≈ 0.49 (luck p 0.83); top-1,000 by CLV; break-even save rate 20%</td><td>XGB, AUC 0.50; top-1,000 by churn×CLV (2.5× CLV vs random)</td><td><span class="tag ok">Yes</span></td><td>Churn not predictable. Rank by CLV, run an A/B hold-out test first</td></tr>
+    <tr><td class="who">M5 Equity</td><td>Ridge IC 0.056 (t 1.23); no top-5 beats EW (p≥0.41)</td><td>IC −0.049…+0.005; shuffled-returns p 0.53–0.93</td><td>IC −0.04…+0.005; P(ML&gt;EW)=0.10</td><td><span class="tag ok">Yes</span></td><td>No ML stock-picking on this data</td></tr>
+    <tr><td class="who">M6 Portfolio</td><td>EW Sharpe 1.30; ML tilt 1.43 (p 0.16); chosen EW</td><td>EW Sharpe 1.06 vs Markowitz 0.80, ML 0.36</td><td>EW Sharpe 1.02 vs 0.62 / 0.31; VaR 1.13% (1-day 99%)</td><td><span class="tag ok">Yes</span></td><td>Equal weight, monthly; VaR limit + crash stress</td></tr>
+    <tr><td class="who">M7 HFT</td><td>Multinomial logistic, acc 0.602; θ=0.55, net 1.65 bp; loses at 2× costs</td><td>Logistic, AUC 0.791 vs OBI 0.781 (DeLong p&lt;0.0001); cost-aware rule</td><td>LightGBM, acc 0.606; θ=0.55, net 1.68 bp</td><td><span class="tag ok">Yes</span></td><td>Logistic + Arg's cost-aware rule; order timing now, ₹5–10 cr capped pilot</td></tr>
+    <tr><td class="who">M8 Derivatives</td><td>BS RMSE ₹9.48 &lt; GB ₹12.74; short book; delta hedge −80% VaR</td><td>BS MAE ₹6.07 &lt; hybrid ₹6.22; hedge C (delta + ½ vega)</td><td>BS RMSE ₹10.15 &lt; hybrid ₹10.39; delta hedge</td><td><span class="tag ok">Yes</span> <span class="tag warn">book sign differs</span></td><td>Black-Scholes pricing; ML as a monitor; delta + vega hedge</td></tr>
+    <tr><td class="who">M9 Allocation</td><td>Return/stress optimiser; ₹487 cr initiatives; 16.5% exp. return</td><td>Ranked by return above 6.8% hurdle; ₹638 cr reserve released in stages; 9.2%</td><td>Optimiser, 8% stress budget; ₹307 cr lending; ₹344 cr reserve</td><td><span class="tag bad">No</span></td><td>See <b>Final Decision</b> tab</td></tr>
+    <tr><td class="who">Liquidity</td><td>Forecast + 30-day 99% stress; ₹175 cr reserve</td><td>Not modelled (removed in CORRECTED brief)</td><td>Not modelled; 10% policy floor</td><td><span class="tag grey">Optional</span></td><td>Keep as an appendix that justifies the reserve floor</td></tr>
+  </table>
+
+  <h3>Alignment with the CORRECTED brief: issues to fix before submission</h3>
+  <table>
+    <tr><th>#</th><th>Issue</th><th>Who</th><th>Brief reference</th><th>Fix</th></tr>
+    <tr><td>1</td><td><b>Units:</b> M1 treats initiative money as ₹ crore. The brief says ₹ lakh, so the M1 totals and the M9 initiative lines are 100× too large (e.g. M9 puts ₹220.85 cr into Wealth, which is initiative 1075 at ₹220.85 <i>lakh</i> = ₹2.2 cr)</td><td>Pravin</td><td>§4 Data Package: "expressed in INR lakh"</td><td>Convert to lakh, re-run M1 and M9. The whole initiative pipeline is only about ₹283 cr</td></tr>
+    <tr><td>2</td><td><b>Liquidity module</b> uses <code>nova_liquidity.csv</code>, which is not in the CORRECTED data package</td><td>Pravin</td><td>§4 lists 7 files; no liquidity file</td><td>Move to an appendix; size the reserve by policy in M9</td></tr>
+    <tr><td>3</td><td><b>SHAP coverage:</b> SHAP is used only in M1–M3 (Pratik also in M7). The brief lists "Interpret models using SHAP" as a learning objective</td><td>All</td><td>§3 ML skills</td><td>Add SHAP for the M7 direction model in the final deck. M4/M5/M8 have no model worth explaining</td></tr>
+    <tr><td>4</td><td><b>M2 decision factors:</b> the brief asks for PD, ECL, borrower traits, loan size, collateral and risk appetite. Pravin's rule uses PD, value and an ECL cap; loan size isn't an explicit rule</td><td>Pravin</td><td>Module 2, Final decision</td><td>Adopt Arg's six-factor rule table (each factor maps to a rule)</td></tr>
+    <tr><td>5</td><td><b>Inconsistent assumptions across members:</b> project life (3 vs 5 yr), discount rate (12% flat / Interest_Rate / +risk premium), option-book sign (short vs long)</td><td>All</td><td>"Make suitable assumptions… clearly outline"</td><td>Agree one assumptions register for the group (see Final Decision)</td></tr>
+    <tr><td>6</td><td>Vineet's modules 01–10 are skeletons (no code output)</td><td>Vineet</td><td>—</td><td>Marked Incomplete. Suggest he owns the assumptions register and the reproducibility checks using his tested <code>novakit</code> toolkit</td></tr>
+  </table>
+  <p class="note">Leakage check passed for everyone: all three M7 submissions exclude <code>Future_Return_100ms</code> / <code>Future_Price_100ms</code> from the features, and treat FLAT as NO_MOVE. All three M3 submissions include Isolation Forest and the ₹10,000 / ₹500 cost threshold. All three M6 submissions compare equal-weight, Markowitz and an ML-predicted-return portfolio, as required.</p>
+</section>
+
+<!-- ============================== M1 ============================== -->
+<section class="tab" id="m1">
+  <h2>Module 1: Strategic Initiatives</h2>
+  <p class="sub">strategic_initiatives.csv: 180 initiatives, 77% historical success</p>
+  <div class="brief"><b>Brief asks:</b> EDA (6 views) · compare models for Historical_Success with explainability · approximate NPV and expected NPV · Fund (high EV, acceptable risk) / Review (attractive but uncertain) / Reject (low EV or excessive risk).</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Models → chosen</th><th>Methods / validation</th><th>Metrics</th><th>Decision rule &amp; thresholds</th><th>Outcome</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Logistic (3 drivers), full logistic, RF, GB → <b>Logistic (3 drivers)</b></td><td>Repeated stratified CV; SHAP / drivers: Risk_Rating, Business_Growth, Expected_ROI; ENPV with loss-on-failure (Low 30%, Med 50%, High 70%); sensitivity on life and rate</td><td>CV ROC-AUC <b>0.625 ± 0.098</b>; PR-AUC 0.85 (base 0.77); RF 0.446, GB 0.503</td><td>Discount 12% flat, life 5 yr<br><b>Fund:</b> P(success) ≥ <b>0.75</b> &amp; PI ≥ 0.10<br><b>Reject:</b> P &lt; <b>0.60</b><br>Review: otherwise</td><td>Fund 21 / Review 18 / Reject 141. Funded group realised 85.7% success</td><td><span class="tag bad">Units ₹ crore</span> <span class="tag ok">Tasks covered</span></td></tr>
+    <tr><td class="who">Arg</td><td>Lasso, logistic, tree, RF, boosting (7 set-ups) vs historical-rate benchmark → <b>Lasso</b></td><td>25-round repeated CV; shuffled-label luck test; Brier; odds ratios + SHAP; break-even, hurdle, loss tolerance</td><td>CV ROC-AUC <b>0.578 ± 0.08</b>; luck p = 0.17 (not beyond chance)</td><td>Discount = each initiative's Interest_Rate; 3-yr NPV, 5-yr payback limit<br>Hurdle: Expected_ROI &gt; Interest_Rate<br>"At-risk" flag: P &lt; <b>0.767</b> (base rate)<br>Fund: NPV&gt;0, Low risk; full vs staged funding by loss tolerance</td><td>Fund 2 (₹3.2 cr) / Review 38 (₹62.9 cr) / Reject 140</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Dummy, logistic, RF, XGBoost → <b>Logistic</b></td><td>Repeated stratified 5×10 CV; out-of-fold P(success); coefficients + SHAP; life sensitivity 3/5/7 yr</td><td>CV ROC-AUC <b>0.545 ± 0.093</b>; OOF 0.574; RF 0.458, XGB 0.493</td><td>Life 5 yr; discount = Interest_Rate + risk premium (Low +2%, Med +4%, High +6%)<br><b>Fund:</b> ENPV &gt; 0 &amp; P ≥ <b>0.70</b> &amp; Low/Med risk<br>Review: ENPV &gt; 0 but High risk or P &lt; 0.70<br>Reject: ENPV ≤ 0</td><td>Fund 45 (₹67.3 cr) / Review 20 / Reject 115</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only (headings and plan: repeated stratified CV + 20% hold-out). No code output.</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span> Not pushed yet.</td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">Use Pratik's ENPV decision framework (5-year life, risk-adjusted discount rate). Add Arg's validation (luck test, hurdle, staged funding), and use ₹ lakh throughout.</p>
+    <ul>
+      <li><b>The model is weak for everyone</b> (AUC 0.55–0.63, and Arg shows it isn't beyond luck). P(success) should be a screen, not the main driver. That favours rules led by ENPV and risk (Pratik, Arg) over Pravin's rule, which uses P(success) alone for Fund/Reject.</li>
+      <li><b>P(success) threshold:</b> 0.60 / 0.75 (Pravin) and 0.70 (Pratik) are judgement calls. Arg's 0.767 is the base rate, so it's the most defensible ("less likely than a typical initiative"). Recommend <b>0.70–0.77 as a flag</b> that sends initiatives to Review, never a stand-alone Fund trigger.</li>
+      <li><b>Project life drives the answer more than the model:</b> only 3% have NPV &gt; 0 at 3 years, 36% at 5 years, 61% at 7 years (Pratik). The group needs to agree on 5 years and show 3 and 7 as sensitivity.</li>
+      <li><b>Pravin's loss-on-failure ENPV</b> (30/50/70% by risk) is a useful addition the others lack. Keep it as the "risk" part of the Fund test.</li>
+      <li><b>Fix before merging:</b> Pravin's crore assumption contradicts the brief (₹ lakh). His funded total of "₹970.9 cr" is really about ₹9.7 cr.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M2 ============================== -->
+<section class="tab" id="m2">
+  <h2>Module 2: Credit Risk</h2>
+  <p class="sub">nova_loans.csv: 5,000 loans, 19.9% default, ₹639.7 cr exposure</p>
+  <div class="brief"><b>Brief asks:</b> PD model on Default_Flag · Predicted_PD + Risk_Category (bands &lt;5 / 5–15 / 15–30 / &gt;30%, <i>justified</i>) · ECL = PD × LGD (40%) × EAD · Approve / Review / Reject based on PD, ECL, borrower characteristics, loan size, collateral, risk appetite.</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Models → chosen</th><th>Methods / validation</th><th>Metrics</th><th>Decision rule &amp; thresholds</th><th>Outcome</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Logistic, RF, GB → <b>Logistic</b> (not recalibrated)</td><td>Hold-out test + out-of-fold PD; SHAP; LGD 40%, cost of funds 6%; stress PD × 1.5 and LGD 50%</td><td>Test ROC-AUC <b>0.746</b>; OOF 0.732</td><td><b>Approve:</b> PD &lt; <b>11%</b> and positive value<br><b>Review:</b> positive value, PD 11–35%<br><b>Reject:</b> PD ≥ <b>35%</b> or negative value<br>Approved-book ECL cap 3%</td><td>Approve 836 / Review 815 / Reject 3,349 (67% rejected); approved ECL ratio 2.8%</td><td><span class="tag warn">Loan size not explicit</span></td></tr>
+    <tr><td class="who">Arg</td><td>Lasso 7-input scorecard, logistic, tree, RF, LightGBM vs <i>bank's own rate</i> benchmark → <b>Lasso</b></td><td>25-round CV + 1,000-loan held-out test; DeLong; 4 calibration tests; band tests; trees rejected for overfitting</td><td>ROC-AUC <b>0.731</b> CV (bank rate 0.702); <b>0.741</b> test (DeLong p 0.065); ECL ₹63.0 cr predicted vs ₹62.7 cr actual</td><td>1) PD &gt; <b>30%</b> → Reject<br>2) Rate ≤ PD × 40% → Review with required rate<br>3a) Loan ≥ ₹33.3 lakh (top 5%) → Review<br>3b) Collateral-aware LGD (50% recovery)<br>4) Approved EL cap <b>6%</b></td><td>Approve 2,934 (₹285.9 cr, 11.3% default) / Review 1,045 / Reject 1,021</td><td><span class="tag ok">Full: all 6 factors</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Logistic, RF, XGBoost → <b>Logistic</b></td><td>Stratified 70/30 split; out-of-fold PD; SHAP reason codes; band calibration check; break-even rate by band</td><td>Test ROC-AUC <b>0.740</b>, KS 0.382, PR-AUC 0.418, Brier 0.140; OOF 0.733</td><td><b>Approve:</b> PD &lt; <b>15%</b> (top-5% size → Review)<br><b>Review:</b> PD 15–30% (approve if LTV ≤ 80%)<br><b>Reject:</b> PD &gt; <b>30%</b><br>Brief's bands kept</td><td>Approve 2,278 (₹201.8 cr, 8.9% default) / Review 1,714 / Reject 1,008</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only.</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">Use a logistic/lasso PD (everyone agrees, AUC ≈ 0.74), the brief's bands, and Arg's six-factor decision rule.</p>
+    <ul>
+      <li><b>Model:</b> logistic-type PD beats trees for all three, and it's explainable to a regulator. Report Pratik's KS (0.38 &gt; 0.30 industry rule) and Arg's calibration proof (ECL ₹63.0 vs ₹62.7 cr actual).</li>
+      <li><b>Thresholds:</b> Reject at PD &gt; 30% (Arg and Pratik, the brief's Very High band, where loans lose 4.3% a year). Pravin's 11% / 35% cut-offs reject 67% of applicants, which works against the brief's goal to "increase lending while reducing defaults".</li>
+      <li><b>Arg's rule covers all six factors the brief names</b>, each with a source and a check. It also adds the strongest finance insight: <b>today's pricing breaks even at a 0.48% cost of funds</b>, so re-pricing (a required rate per loan) comes before lending growth. Pratik reached the same conclusion through break-even rates by band.</li>
+      <li>Arg's benchmark against the bank's own interest rate is the best proof that ML adds value. Keep it in the deck.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M3 ============================== -->
+<section class="tab" id="m3">
+  <h2>Module 3: Fraud Detection</h2>
+  <p class="sub">nova_transactions.csv: 30,000 transactions, 2.28% fraud</p>
+  <div class="brief"><b>Brief asks:</b> EDA (rate, type, amount, location, behaviour) · supervised model comparison · Isolation Forest vs supervised · threshold that minimises cost with missed fraud ₹10,000 and false positive ₹500.</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Models → chosen</th><th>Methods / validation</th><th>Metrics (test)</th><th>Threshold</th><th>Business result</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Logistic, RF, GB, Isolation Forest, amount-ratio rule → <b>Random forest</b></td><td>Time split 60/20/20; threshold picked on validation; SHAP; cost stress (₹5k / ₹20k miss, ₹1k investigation)</td><td>ROC-AUC <b>0.805</b>, PR-AUC <b>0.142</b> (best PR-AUC); GB 0.808 / 0.127; IF 0.623</td><td><b>0.534</b> (validation cost-optimal). Shows the theory 4.8% fails on uncalibrated RF (cost +101%)</td><td>449 alerts, recall 50.7%, precision 16.3%; cost <b>−37.6%</b>; ₹90,333 per 1,000 txns</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Arg</td><td>Logistic, lasso, tree, RF, LightGBM (11 set-ups) vs "amount alone" → <b>small LightGBM</b></td><td>25-round CV + time-ordered test; feature screening with multiple-test correction; calibration checked around the line; SHAP</td><td>ROC-AUC <b>0.815</b> (best), PR-AUC 0.124 (amount alone 0.787 / 0.103)</td><td><b>4.76%</b> = 500 ÷ (10,000 + 500), valid because the probabilities are calibrated; verified against a full sweep</td><td>79 checks per 1,000; 52% of frauds and 80% of fraud ₹ caught; cost <b>−38%</b> (−75% in real ₹)</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Logistic (balanced), Logistic + SMOTE, RF (balanced), XGBoost → <b>RF (balanced)</b></td><td>Time split 60/20/20; SMOTE on train only; calibrated-logistic check (0.059 vs theory 0.048); SHAP</td><td>ROC-AUC <b>0.792</b>, PR-AUC 0.125; IF ROC-AUC 0.717</td><td><b>0.486</b> (validation cost-optimal)</td><td>Recall 47%, alerts 7%; cost <b>−35%</b>; ₹84,000 per 1,000 txns; ₹15.2 lakh a year</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only.</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">All three reach the same answer: a supervised model with a cost-optimal threshold saves about 35–38%. Use Arg's calibrated 4.76% rule as the headline and keep Pravin's cost stress table.</p>
+    <ul>
+      <li><b>Why the thresholds differ (0.486 / 0.534 / 4.76%):</b> class-weighted RFs (Pravin, Pratik) inflate scores, so their cost-optimal cut-off on validation data lands near 0.5. Arg's calibrated model lets the theoretical cut-off 500 / 10,500 apply directly. Both are valid. The calibrated version is easier to explain to the Board ("investigate when the chance of fraud &gt; 4.8%") and is stable when costs change.</li>
+      <li><b>Best metrics:</b> Arg has the top ROC-AUC (0.815), Pravin the top PR-AUC (0.142). PR-AUC matters more at 2% prevalence, so report both against the "amount alone" benchmark.</li>
+      <li><b>Isolation Forest:</b> all three find it clearly worse (AUC 0.62–0.72). Keep it as a monitor for new fraud patterns only, as the brief's comparison requires.</li>
+      <li>Arg's "real ₹" view (fraud at its actual amount: −75%) is a strong Board message. Pravin's stress (miss cost ₹5k → ₹20k gives savings of 20% → 50%) shows the decision is robust.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M4 ============================== -->
+<section class="tab" id="m4">
+  <h2>Module 4: Customer Analytics (Churn &amp; CLV)</h2>
+  <p class="sub">nova_customers.csv: 5,000 customers, 89 churners (1.8%)</p>
+  <div class="brief"><b>Brief asks:</b> churn classifier · CLV from customer financial variables · 2×2 groups (Protect / Priority retention / Maintain / Low-cost intervention) · which 1,000 customers to contact.</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Models → chosen</th><th>Methods / validation</th><th>Metrics</th><th>CLV &amp; targeting rule</th><th>Outcome</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Logistic, RF, GB → <b>GB</b> (verdict: not predictable)</td><td>Repeated CV; signal-to-noise check; back-test of 4 targeting lists</td><td>CV ROC-AUC 0.49–<b>0.51</b>; PR-AUC 0.03</td><td>CLV = brief margins (4% income, 3% deposits, 1.2% loans, 1.8% inv., −₹5,000/complaint) over 10 yr at 12%<br>Target: top 1,000 by <b>churn × CLV</b></td><td>Reaches 19% of churners and 31.9% of churned value (CLV-only list 33.7%); net ₹22.8 lakh <i>if</i> 30% saved at ₹1,500 a call</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Arg</td><td>Logistic, tree, RF, LightGBM + 115-input search → <b>none</b></td><td>25-round CV; shuffled-label test; Bonferroni; segment churn test (p 0.67)</td><td>ROC-AUC <b>0.490</b>; luck p 0.83</td><td>CLV formula matched exactly (to ₹0.01)<br>Target: top 1,000 by <b>CLV</b> (Priority retention first, then Protect)</td><td>Covers ₹13.79 cr (42% of value). Calls break even only if ≥ <b>20%</b> of leavers are saved at ₹500 a call</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Logistic (balanced), RF, XGBoost → <b>none usable</b></td><td>Repeated 5×10 CV; out-of-fold scores; own discounted CLV with churn</td><td>CV ROC-AUC 0.49–<b>0.50</b>; OOF 0.448</td><td>Own CLV: 5-yr, 2% deposits + 2.5% loans + 1% inv. − ₹1,000/complaint<br>Groups: CLV median × top-20% churn<br>Target: top 1,000 by <b>churn × CLV</b></td><td>2.77× value at risk vs random; 20 vs 18 churners reached</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only.</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">Churn can't be predicted from this data (AUC ≈ 0.5 for everyone). Prioritise the 1,000 highest-CLV customers (Arg) and test before spending.</p>
+    <ul>
+      <li>With churn scores near random, churn × CLV is effectively CLV plus noise. Pravin's own back-test confirms that <b>CLV-only reaches more churned value</b> (33.7% vs 31.9%).</li>
+      <li><b>Avoid assumed save rates:</b> Pravin's ₹22.8 lakh net depends entirely on the assumed 30% success rate. Arg's break-even framing ("calls pay off only if ≥ 20% saved") is more honest.</li>
+      <li>All three recommend a randomised hold-out test and month-by-month behaviour data. Make that the Board action.</li>
+      <li>CLV: the brief says "using the provided customer financial variables", so the brief-formula CLV (Pravin, Arg) is the safer choice. Pratik's discounted CLV is a good sensitivity.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M5 ============================== -->
+<section class="tab" id="m5">
+  <h2>Module 5: Equity Markets</h2>
+  <p class="sub">nova_market_data.csv: 15 stocks, daily</p>
+  <div class="brief"><b>Brief asks:</b> predict future returns with several models · at each rebalance date: predict, rank, select the top stocks, build a portfolio.</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Models</th><th>Methods / validation</th><th>Prediction metrics</th><th>Portfolio rule</th><th>Portfolio result</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Ridge, RF, GB, momentum baseline</td><td>Monthly walk-forward, min 24 training months, 37 test months; target = next-month return minus the 15-stock average; t-test vs EW</td><td>Ridge IC <b>0.056</b> (t 1.23); RF 0.004; GB 0.014; momentum −0.024</td><td>Top 5, equal weight, monthly; 10 bps cost</td><td>Sharpe: EW <b>1.32</b>, GB top-5 1.03, Ridge 0.72; none significant (p 0.41–0.81)</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Arg</td><td>Linear, ridge, RF, LightGBM + 2 benchmarks</td><td>Walk-forward over 43 months; shuffled-returns luck test; 66 single-feature tests; 946 combined conditions</td><td>IC <b>−0.049 to +0.005</b>; luck p 0.53–0.93; 0 / 66 features pass</td><td>Top 3 / 5 / 7, monthly and quarterly variants</td><td>EW ₹100 → ₹169 cr; model top-5 ₹133–187 cr, p 0.40–0.98; top-5 risk 1.8× EW</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Historical mean, ridge, RF, LightGBM</td><td>Walk-forward over 43 months; target known at least one month earlier (no look-ahead); bootstrap of excess returns</td><td>IC: hist-mean 0.005, ridge −0.040, RF −0.009, LGBM −0.019</td><td>Top 5 by the best IC model (RF), equal weight</td><td>ML top-5 Sharpe <b>0.05</b> vs EW 1.02; P(excess &gt; 0) = 0.10</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only (plan: XGBoost instead of LightGBM).</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">All three agree: ML doesn't identify superior stocks on this data. No ML stock-picking.</p>
+    <ul>
+      <li>Use <b>Arg's evidence</b> as the main proof: the shuffled-returns luck band and feature screening show the data itself contains no signal (the macro columns are random).</li>
+      <li>Pravin's ridge IC of 0.056 is the only positive IC, but with t = 1.23 it isn't significant. Mention it as "a small edge may exist but can't be proven in 37–43 months".</li>
+      <li>Present ICs on one common walk-forward window (43 months) so the three sets of numbers can be compared.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M6 ============================== -->
+<section class="tab" id="m6">
+  <h2>Module 6: Portfolio Optimisation &amp; Risk</h2>
+  <p class="sub">Same dataset as Module 5</p>
+  <div class="brief"><b>Brief asks:</b> turn the ML predictions into a portfolio · compare Equal-weight, Markowitz and ML-predicted-return portfolios · backtest with performance metrics. (VaR and stress testing are learning objectives.)</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Strategies</th><th>Methods</th><th>Sharpe (backtest)</th><th>Risk metrics</th><th>Chosen &amp; rule</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>EW, Markowitz max-Sharpe, min-variance, ML mean-variance, ML tilt</td><td>252-day window, 30% cap, 10 bps, rf 7%; t-test vs EW; cap/cost/window sensitivity</td><td>EW <b>1.30</b>, min-var 1.28, Max-Sharpe 0.15, ML MV 1.38, ML tilt <b>1.43</b> (p 0.16)</td><td>VaR 99% 1-month 2.95% (crisis 30%); −25% shock; Sortino; effective N</td><td><b>EW</b>: switch only if Sharpe gain &gt; 0.10 <i>and</i> significant</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Arg</td><td>EW, Markowitz (0–25%), ML (ridge → Markowitz), top-5</td><td>Monthly rebalance after costs; luck test; correlation-0.4 stress</td><td>EW <b>1.06</b>, Markowitz 0.80, top-5 0.51, ML 0.36</td><td>1-day VaR ₹0.76 cr per ₹100 cr; real-market vol 7.8% → 19.4%; −20% crash</td><td><b>EW</b> (Markowitz 16.6% vs 15.6%, p 0.79)</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>EW, Markowitz (Ledoit-Wolf, 30% cap), ML top-5, ML + Markowitz</td><td>10 bps per turnover; bootstrap; VaR three ways + backtest</td><td>EW <b>1.02</b>, Markowitz 0.62, ML+MV 0.31, ML top-5 0.05</td><td>1-day 99% VaR: hist 1.13%, param 1.06%, MC 1.06%; ES 1.20%; backtest 8 / 684 days (1.17%)</td><td><b>EW</b></td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only.</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">Equal weight, rebalanced monthly. Everyone agrees, and the evidence is consistent.</p>
+    <ul>
+      <li>Take the <b>VaR section from Pratik</b> (three methods + exception backtest, the most complete) and the <b>stress test from Arg</b> (realistic correlation raises risk about 2.5×). Use that to size the M9 equity limit.</li>
+      <li>Pravin's ML tilt shows the best Sharpe (1.43) but isn't significant (p 0.16). His "switch only if &gt; 0.10 and significant" rule is a good governance rule to state on the slide.</li>
+      <li>Sharpe levels differ (1.02–1.30) because of different risk-free rates and windows. State one rf (e.g. 6.8–7%) in the final report.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M7 ============================== -->
+<section class="tab" id="m7">
+  <h2>Module 7: High-Frequency Trading</h2>
+  <p class="sub">nova_hft_orderbook: 10 stocks, 20 trading days, 3-class direction</p>
+  <div class="brief"><b>Brief asks:</b> predict Price_Move_Class (FLAT = NO_MOVE), <b>excluding Future_Return_100ms / Future_Price_100ms</b> · compare models · turn probabilities into a trading signal and backtest its economic value.</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Models → chosen</th><th>Methods / validation</th><th>Metrics (test)</th><th>Signal threshold</th><th>Economics</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Multinomial logistic, RF, GB, no-skill, sign-of-OBI rule → <b>Multinomial logistic</b></td><td>Whole-day split 12 / 4 / 4; leakage columns excluded; stress on costs and latency</td><td>Accuracy <b>0.602</b>, macro-F1 0.438 (no-skill 0.426 / 0.199); FLAT recall 0</td><td>Trade if P(up/down) ≥ <b>0.55</b>; fee 0.5 bp</td><td>3,812 trades/day, hit 62.4%, net 1.65 bp, ₹6.3 lakh/day. <b>Costs ×2 → −0.22 bp; 1-event delay → loss</b></td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Arg</td><td>Logistic, RF, LightGBM vs order-book-imbalance benchmark → <b>Logistic</b></td><td>Separate tuning and test days; DeLong; shuffled-label test; overfitting gap</td><td>AUC <b>0.791</b> vs OBI 0.781 (DeLong p &lt; 0.0001); accuracy 60.6% vs 42%; luck p 0.0099</td><td><b>Cost-aware:</b> trade when expected gain &gt; that moment's cost (replaced a fixed 0.70 cut-off)</td><td>+₹10.3 lakh over 3 days (vs +₹4.5 lakh fixed); order-timing saves ₹1,315 per ₹1 cr; 1 bp extra cost → loss</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Logistic, RF, LightGBM → <b>LightGBM</b></td><td>Split by trading day; leakage removed; SHAP</td><td>Accuracy <b>0.606</b> vs baseline 0.415</td><td>θ = <b>0.55</b></td><td>Hit rate 75.6%, net 1.68 bp; break-even at 2.25× cost; ₹1.59 cr a year</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only.</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">ML has real predictive skill (≈ 60.5% vs 42%), but trading profit is fragile. Use the model for order timing now and run a capped trading pilot with a cost-aware rule.</p>
+    <ul>
+      <li>All three models land at the same accuracy (0.602–0.606), so choose the <b>simplest (logistic)</b> for governance. Arg proves it beats the imbalance rule beyond luck.</li>
+      <li><b>Threshold:</b> a fixed θ = 0.55 (Pravin, Pratik) is profitable only at the assumed cost. Pravin's own stress shows a loss at 2× costs. Arg's cost-aware rule adapts to the spread and stayed positive at +1 bp. Adopt it.</li>
+      <li>Order timing (₹1,315 saved per ₹1 cr of orders) answers the brief's "improve order execution" and needs no capital. Lead with it.</li>
+      <li>Allocation: <b>₹5–10 cr pilot</b> with a daily loss limit and kill switch (Arg ₹5 cr, Pravin and Pratik ₹10 cr).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M8 ============================== -->
+<section class="tab" id="m8">
+  <h2>Module 8: Derivatives</h2>
+  <p class="sub">nova_options.csv: 10,000 options on 15 underlyings</p>
+  <div class="brief"><b>Brief asks:</b> Black-Scholes benchmark vs market price · ML to predict the market price and compare with BS. (Greeks, simple hedges and VaR are learning objectives.)</div>
+
+  <h3>Comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Models</th><th>Methods</th><th>Pricing error (test)</th><th>Book &amp; Greeks</th><th>Hedge / risk result</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>BS, Ridge, RF, GB, Hybrid (BS + ML correction)</td><td>Own BS check (max diff 0.27 vs file); error by moneyness; full-revaluation VaR (5,000 scenarios); stress</td><td>RMSE: <b>BS ₹9.48</b>, hybrid 10.32, GB 12.74, RF 14.64, Ridge 59.5</td><td><b>Short</b> every option (dealer book): delta −₹22.6 cr, vega −₹0.50 cr/pt</td><td>Delta hedge cuts 1-day 99% VaR by <b>80%</b> (₹0.28 → 0.06 cr), but is worse in a crash and doesn't help in a vol spike</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Arg</td><td>BS vs direct ML and hybrid × 4 models</td><td>Paired 95% ranges; shuffled corrections; by group / stock; hedge choices A–D</td><td>MAE: <b>BS ₹6.07</b>, hybrid 6.22, direct 8.48; BS best in 12 / 12 groups</td><td><b>Long</b> one unit each: worth ₹19.4 lakh; biggest risk = vol −5 pts</td><td><b>Hedge C (delta + ½ vega):</b> 1-in-100 bad day −₹1.03 lakh → −₹56,653 (−45%); delta-only is worse than no hedge</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>BS, direct LightGBM, direct neural net, hybrid BS + LGBM</td><td>Implied-vol smile check; Greeks by underlying; delta hedge scenarios</td><td>RMSE: <b>BS ₹10.15</b>, hybrid 10.39, LGBM 13.65, NN 21.90; MAPE 4.1%</td><td><b>Long</b> book: net long delta and vega</td><td>Delta hedge: −10% shock −₹90.6k unhedged → +₹135k hedged (gamma gain)</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="6"><span class="tag grey">Incomplete</span> Skeleton only.</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="6"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">Keep Black-Scholes as the pricing model (everyone agrees: ML doesn't beat it). Use ML only to flag mispriced contracts. Hedge delta and vega, not delta alone.</p>
+    <ul>
+      <li>Pratik's smile check explains <i>why</i> ML fails (the residual is noise). Arg's group-by-group proof is the strongest evidence. Use both on the slide.</li>
+      <li><b>Align the book direction:</b> Pravin values a <i>short</i> dealer book, Arg and Pratik a <i>long</i> one, so the signs of the Greeks and stress results flip. The brief only says "exposure to equity options", so agree one convention (long, as two of three assumed) before the report.</li>
+      <li>Pravin and Arg both show <b>delta-only hedging fails in a crash or vol shock</b>. Arg's hedge C, sized by a Board bad-day limit (4% of the book), is the most decision-ready.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== M9 ============================== -->
+<section class="tab" id="m9">
+  <h2>Module 9: Integrated Capital Allocation (₹1,000 crore)</h2>
+  <div class="brief"><b>Brief asks:</b> allocate ₹1,000 cr across corporate lending, retail lending, digital banking, equity, wealth, HFT and derivatives hedging (plus liquidity reserves in the Board question), justified by Modules 1–8, with risks, controls, governance and explainability.</div>
+
+  <h3>Method comparison</h3>
+  <table>
+    <tr><th>Member</th><th>Method</th><th>Key limits / thresholds</th><th>Expected return</th><th>Stress result</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Optimiser on return per unit of stress loss, with limits; alternatives and crisis sensitivity</td><td>Initiatives ≤ ₹500 cr; stress ≤ ₹150 cr; category ≤ ₹300 cr; equity ≤ ₹250 cr; reserve ≥ ₹175 cr</td><td><b>16.5%</b> (₹164.7 cr)</td><td>Stress loss ₹116 cr</td><td><span class="tag bad">Inflated by the M1 units issue</span></td></tr>
+    <tr><td class="who">Arg</td><td>Method A: rank by return above the <b>6.8% hurdle</b> per ₹ of bad-year loss; Method B optimiser confirms the result</td><td>30% cap per category; ₹100 cr bad-year budget (10%); reserve floor ₹100 cr; staged release tests (PSI ≤ 0.25, defaults ≤ 1.5 × PD)</td><td><b>9.2%</b> (₹91.8 cr); grows to ₹97.9 cr after release</td><td>Combined bad year <b>−₹5.1 cr</b> (−₹63 cr after all releases, LGD 60%)</td><td><span class="tag ok">Full</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Optimiser with an <b>8% stress budget</b> + management overlay; 6% / 10% appetite sensitivity</td><td>Reserve ≥ 10%; equity ≤ 25%; hedging 5% of equity; HFT ₹10 cr cap; lending only if PD &lt; 15% and re-priced</td><td>≈ 9.4% (₹94 cr)</td><td>Combined severe year <b>−₹79.4 cr</b> (7.9%), covered by the reserve</td><td><span class="tag ok">Full</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="5"><span class="tag grey">Incomplete</span> Skeleton (planned RAROC hand-off records from every module).</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td colspan="5"><span class="tag grey">Pending</span></td></tr>
+  </table>
+
+  <h3>Allocation comparison (₹ crore)</h3>
+  <table>
+    <tr><th>Board category</th><th class="num">Pravin</th><th class="num">Arg (Year 1)</th><th class="num">Pratik</th><th>Comment</th></tr>
+    <tr><td>Equity investments</td><td class="num">250.0</td><td class="num">300.0 (with 90% put)</td><td class="num">250.0</td><td>All three: equal-weight core</td></tr>
+    <tr><td>Strategic initiatives (all units)</td><td class="num">487.3</td><td class="num">51.4</td><td class="num">67.0</td><td>Pravin's figure is 100× too large (units)</td></tr>
+    <tr><td>Retail lending (loans)</td><td class="num">41.3</td><td class="num">0 now; 286 + 164 staged</td><td class="num">300.0</td><td>Everyone: lend more only after re-pricing</td></tr>
+    <tr><td>Corporate lending (loans)</td><td class="num">16.5</td><td class="num">(in staged pool)</td><td class="num">7.0</td><td></td></tr>
+    <tr><td>High frequency trading</td><td class="num">10.0</td><td class="num">5.0</td><td class="num">10.0</td><td>Pilot with kill switch</td></tr>
+    <tr><td>Derivatives hedging</td><td class="num">19.9</td><td class="num">5.6 (+11.5 Risk Analytics initiatives)</td><td class="num">12.0</td><td></td></tr>
+    <tr><td>Fraud / retention programme</td><td class="num">—</td><td class="num">(condition on Digital)</td><td class="num">10.0</td><td></td></tr>
+    <tr><td>Liquidity reserve</td><td class="num">175.0</td><td class="num">638.0 (floor 100)</td><td class="num">344.0</td><td></td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">Use Arg's framework (6.8% hurdle, bad-year budget, staged release with tests) combined with Pratik's direct lending deployment. Pravin's M9 needs a re-run after the units fix.</p>
+    <ul>
+      <li>All three agree on the <b>shape</b>: an equal-weight equity core of about ₹250–300 cr, lending growth gated on re-pricing, a small HFT pilot, a hedging budget and a large liquidity reserve. They differ on how much lending to release in Year 1.</li>
+      <li>Arg holds lending in the reserve until re-priced loans pass a quarterly test. That's safest and fully traceable to M2. Pratik deploys ₹307 cr straight away on the assumption that re-pricing happens. His own sensitivity drops lending to zero if it doesn't.</li>
+      <li>A ₹638 cr reserve (Arg) may look under-deployed to the Board. A middle path (see Final Decision) releases the re-priced approved-loan pool in Year 1.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== LIQUIDITY ============================== -->
+<section class="tab" id="liq">
+  <h2>Extra: Liquidity Reserve</h2>
+  <div class="brief"><b>Brief status:</b> the CORRECTED brief's data package (§4) has no liquidity file, and no liquidity module task. "Liquidity reserves" appears only as an allocation category and "Forecast financial variables" as a learning objective.</div>
+  <table>
+    <tr><th>Member</th><th>Approach</th><th>Models / metrics</th><th>Thresholds</th><th>Result</th><th>Brief fit</th></tr>
+    <tr><td class="who">Pravin</td><td>Daily net-flow forecast + 30-day historical-simulation stress (1,187 windows)</td><td>Naive RMSE ₹6.50 cr; 20-day average ₹4.68 cr (<b>chosen</b>); Ridge ₹4.60 cr; GB ₹4.75 cr (all R² ≤ 0)</td><td>99% confidence, 30-day horizon; policy scenario "freeze + deposit run"</td><td>Buffer ₹113.8 cr covers normal times (2.0×) but not stress (0.40×) → reserve <b>₹175 cr</b></td><td><span class="tag warn">Outside the CORRECTED data package</span></td></tr>
+    <tr><td class="who">Arg</td><td>Not modelled (instructor clarification: liquidity removed)</td><td>—</td><td>Reserve floor 10% = ₹100 cr by policy</td><td>—</td><td><span class="tag ok">Aligned</span></td></tr>
+    <tr><td class="who">Pratik</td><td>Not modelled</td><td>—</td><td>Policy floor 10%</td><td>—</td><td><span class="tag ok">Aligned</span></td></tr>
+    <tr class="na"><td class="who">Vineet</td><td colspan="5"><span class="tag grey">Incomplete</span> Skeleton (09_liquidity_stress).</td></tr>
+  </table>
+  <div class="rec">
+    <h3>Recommendation</h3>
+    <p class="verdict">Don't present liquidity as a core module. Keep Pravin's analysis as an appendix that supports the reserve floor.</p>
+    <ul>
+      <li>It's good work and backs up the reserve size. Because the CORRECTED brief dropped the dataset, label it "supplementary, original data package".</li>
+      <li>In M9 the floor is set by policy (10% = ₹100 cr). Pravin's stress result (₹175 cr) can be cited as why the group keeps more than the floor in Year 1.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== FINAL DECISION ============================== -->
+<section class="tab" id="final">
+  <h2>Final Decision: Proposed Group Position</h2>
+  <p class="sub">For team discussion and sign-off. Built from the three completed submissions; Kshitij's work can be slotted in when pushed.</p>
+
+  <h3>1. What we adopt per module</h3>
+  <table>
+    <tr><th>Module</th><th>Final model</th><th>Headline metric</th><th>Decision rule / threshold</th><th>Primary code base</th><th>Take from others</th></tr>
+    <tr><td class="who">M1 Initiatives</td><td>Logistic / lasso (screen only)</td><td>CV ROC-AUC 0.55–0.63, not beyond luck</td><td>Fund: ENPV &gt; 0, Low/Med risk, passes hurdle (Expected_ROI &gt; Interest_Rate); P(success) &lt; 0.767 → Review flag; 5-yr life (3 / 7 sensitivity)</td><td>Pratik</td><td>Arg: luck test, hurdle, staged funding · Pravin: loss-on-failure</td></tr>
+    <tr><td class="who">M2 Credit</td><td>Logistic / lasso PD</td><td>ROC-AUC 0.74; KS 0.38; calibrated</td><td>Reject PD &gt; 30%; Review PD 15–30%, under-priced, top-5% size or weak collateral; approved-book EL cap 6%; re-price to the required rate</td><td>Arg</td><td>Pratik: KS / band table · Pravin: stress PD × 1.5</td></tr>
+    <tr><td class="who">M3 Fraud</td><td>Calibrated LightGBM (or RF)</td><td>ROC-AUC 0.815; PR-AUC 0.12–0.14</td><td>Investigate when P(fraud) &gt; <b>4.76%</b> (= 500 / 10,500); cost −38%</td><td>Arg</td><td>Pravin: cost-assumption stress · Pratik: SMOTE comparison</td></tr>
+    <tr><td class="who">M4 Churn/CLV</td><td>None (churn AUC ≈ 0.50)</td><td>Luck p 0.83</td><td>Contact the top 1,000 by CLV; spend only if a test shows ≥ 20% save rate</td><td>Arg</td><td>Pravin / Pratik: back-test of the lists</td></tr>
+    <tr><td class="who">M5 Equity</td><td>None (IC ≈ 0)</td><td>IC −0.05…+0.06, not significant</td><td>No ML stock-picking</td><td>Arg</td><td>Pravin: ridge IC as the "possible edge" note</td></tr>
+    <tr><td class="who">M6 Portfolio</td><td>Equal weight</td><td>Sharpe 1.0–1.3; 1-day VaR ≈ 1.1%</td><td>Switch strategy only if Sharpe gain &gt; 0.10 and significant</td><td>Pratik (VaR)</td><td>Arg: correlation stress · Pravin: switch rule</td></tr>
+    <tr><td class="who">M7 HFT</td><td>Logistic (direction)</td><td>Accuracy 60.5% vs 42%; AUC 0.791</td><td>Cost-aware trading rule; kill switch if net P&amp;L &lt; 0</td><td>Arg</td><td>Pravin: cost and latency stress table</td></tr>
+    <tr><td class="who">M8 Derivatives</td><td>Black-Scholes</td><td>BS RMSE ₹9.5–10.2 &lt; best ML</td><td>Hedge delta + ½ vega; 1-in-100 bad day ≤ 4% of the book</td><td>Arg</td><td>Pratik: smile check · Pravin: full-revaluation VaR</td></tr>
+  </table>
+
+  <h3>2. Proposed ₹1,000 crore allocation and expected returns (Year 1)</h3>
+  <div class="kpis">
+    <div class="kpi"><div class="v">≈ ₹77 cr (7.7%)</div><div class="l">expected return a year, base case</div></div>
+    <div class="kpi"><div class="v">≈ ₹102 cr (10.2%)</div><div class="l">expected return a year, upside case</div></div>
+    <div class="kpi"><div class="v">≈ −₹72 cr (7.2%)</div><div class="l">bad year if every stress hits at once</div></div>
+    <div class="kpi"><div class="v">Within budget</div><div class="l">proposed bad-year limit 8–10% of capital</div></div>
+  </div>
+  <table>
+    <tr><th>Category</th><th class="num">₹ crore</th><th class="num">Share</th><th class="num">Base return</th><th class="num">₹ cr / yr (base)</th><th class="num">Upside return</th><th class="num">₹ cr / yr (upside)</th><th class="num">Bad-year loss ₹ cr</th><th>Basis (module evidence)</th><th>Control</th></tr>
+    <tr><td>Equity investments (equal weight, 15 stocks, 90% put)</td><td class="num">250</td><td class="num">25%</td><td class="num">12.0%</td><td class="num">30.0</td><td class="num">15.6%</td><td class="num">39.0</td><td class="num">−29.0</td><td>M5–M6: no ML edge; EW best risk-adjusted. Base = Pratik's haircut backtest; upside = Arg's 15.6%. Crash with the put scaled from Arg (−₹35.4 cr on ₹305 cr)</td><td>1-day 99% VaR limit; −10% drawdown review</td></tr>
+    <tr><td>Retail &amp; SME lending: re-priced approved loans</td><td class="num">200</td><td class="num">20%</td><td class="num">6.8%</td><td class="num">13.6</td><td class="num">9.4%</td><td class="num">18.8</td><td class="num">−20.2</td><td>M2: approved band (PD &lt; 15%) is profitable once re-priced. Base = Arg's 6.8% hurdle pricing; upside = Pratik's 9.4% return on capital; stress 10.1% (Pratik)</td><td>Quarterly test: PSI ≤ 0.25; defaults ≤ 1.5 × PD</td></tr>
+    <tr><td>Corporate lending (re-priced)</td><td class="num">50</td><td class="num">5%</td><td class="num">6.8%</td><td class="num">3.4</td><td class="num">9.3%</td><td class="num">4.7</td><td class="num">−5.8</td><td>M2: ML gain is smaller in Corporate. Upside and stress (11.6%) from Pratik</td><td>Single-name / sector limits</td></tr>
+    <tr><td>Strategic initiatives: Fund list (Wealth, Payments, Digital, Risk Analytics, SME)</td><td class="num">60</td><td class="num">6%</td><td class="num">13.7%</td><td class="num">8.2</td><td class="num">16.3%</td><td class="num">9.8</td><td class="num">−15.0</td><td>M1 in ₹ lakh: Arg ₹51 cr at 13.7%, Pratik ₹67 cr at 16.3%; stress 25% (Pratik)</td><td>Staged release at milestones</td></tr>
+    <tr><td>Derivatives hedging (option-book hedge + equity put)</td><td class="num">15</td><td class="num">1.5%</td><td class="num">cost</td><td class="num">−4.5</td><td class="num">—</td><td class="num">0.0</td><td class="num">0</td><td>M8: delta + vega hedge. Base = Arg's put cost (₹5.4 cr on ₹300 cr) scaled to ₹250 cr; upside = Pratik's 0%</td><td>Daily Greeks limits</td></tr>
+    <tr><td>High frequency trading pilot</td><td class="num">10</td><td class="num">1%</td><td class="num">0%</td><td class="num">0.0</td><td class="num">8%</td><td class="num">0.8</td><td class="num">−1.5</td><td>M7: real but fragile edge. Arg plans 0%; Pratik 8%, stress 15%</td><td>Daily loss limit, kill switch, review after 1 quarter</td></tr>
+    <tr><td>Fraud &amp; retention analytics programme</td><td class="num">10</td><td class="num">1%</td><td class="num">0%</td><td class="num">0.0</td><td class="num">10%</td><td class="num">1.0</td><td class="num">−0.5</td><td>M3 saves 38%; M4 needs a randomised test. No measured return yet; Pratik assumes 10%</td><td>Monthly threshold re-tune; A/B test</td></tr>
+    <tr><td>Liquidity reserve (incl. pool for later lending release)</td><td class="num">405</td><td class="num">40.5%</td><td class="num">6.5%</td><td class="num">26.3</td><td class="num">6.8%</td><td class="num">27.5</td><td class="num">0</td><td>Floor 10% (₹100 cr) + Review-loan pool (~₹164 cr) + future initiatives. 6.5% (Pravin, Pratik) to 6.8% (Arg)</td><td>Released only when the step tests pass (ALCO)</td></tr>
+    <tr><td><b>Total</b></td><td class="num"><b>1,000</b></td><td class="num"><b>100%</b></td><td class="num"><b>7.7%</b></td><td class="num"><b>≈ 77.0</b></td><td class="num"><b>10.2%</b></td><td class="num"><b>≈ 101.6</b></td><td class="num"><b>≈ −72.0</b></td><td colspan="2">Bad-year loss = all stresses at once (7.2% of capital), inside the proposed 8–10% budget and covered by the base-year return</td></tr>
+  </table>
+
+  <h3>How it compares with each member's plan</h3>
+  <table>
+    <tr><th>Plan</th><th class="num">Expected return</th><th class="num">Bad year</th><th>Note</th></tr>
+    <tr><td class="who">Arg</td><td class="num">9.2% (₹91.8 cr)</td><td class="num">−₹5.1 cr</td><td>₹638 cr parked in the reserve; lending released in tested steps</td></tr>
+    <tr><td class="who">Pratik</td><td class="num">9.4% (≈ ₹94 cr)</td><td class="num">−₹79.4 cr</td><td>₹307 cr into lending straight away</td></tr>
+    <tr><td class="who">Pravin</td><td class="num">16.5% (₹164.7 cr)</td><td class="num">−₹116 cr</td><td>Overstated by the M1 units issue (initiatives 100× too large)</td></tr>
+    <tr><td class="who">Recommended</td><td class="num"><b>7.7–10.2%</b></td><td class="num"><b>−₹72 cr</b></td><td>₹250 cr into lending now; the rest released as re-pricing is proven</td></tr>
+  </table>
+  <p class="note">The base case sits below Arg's 9.2% mainly because equity is haircut to 12% (Arg 15.6%) and the put cost is charged to the hedging line. With Arg's equity assumption the base case is about 8.6%. Returns are worked out by hand from the members' module outputs, not a new optimiser run. Confirm them in the final M9 notebook after the units fix.</p>
+
+  <h3>3. Group assumptions to agree (one register for everyone)</h3>
+  <table>
+    <tr><th>Assumption</th><th>Current values in use</th><th>Proposed</th></tr>
+    <tr><td>Money units (initiatives, loans)</td><td>Pravin: ₹ crore · Arg, Pratik: ₹ lakh</td><td><b>₹ lakh</b> (brief §4), converted to ₹ crore in M9</td></tr>
+    <tr><td>Initiative life / discount rate</td><td>3 yr + 5-yr payback (Arg) · 5 yr (Pravin, Pratik); 12% flat / Interest_Rate / + risk premium</td><td>5 yr; Interest_Rate + risk premium; 3 / 7 yr sensitivity</td></tr>
+    <tr><td>Capital hurdle</td><td>Arg 6.8% (safe-securities yield); others implicit</td><td>6.8%</td></tr>
+    <tr><td>LGD / cost of funds</td><td>40% LGD (all) · CoF 6% (Pravin, Pratik), unknown (Arg sensitivity 0–3%)</td><td>LGD 40% (brief), CoF as sensitivity</td></tr>
+    <tr><td>Fraud costs</td><td>₹10,000 / ₹500 (all)</td><td>As brief</td></tr>
+    <tr><td>Option book direction</td><td>Short (Pravin) · Long (Arg, Pratik)</td><td>Long, one unit each</td></tr>
+    <tr><td>Risk appetite (bad-year budget)</td><td>₹150 cr (Pravin) · ₹100 cr / 10% (Arg) · 8% (Pratik)</td><td>8–10% of capital</td></tr>
+    <tr><td>Seed / split rules</td><td>Seed 42 everywhere; time split for transactions, whole days for HFT, walk-forward for equities</td><td>Keep (consistent already)</td></tr>
+  </table>
+
+  <h3>4. Actions before submission</h3>
+  <table>
+    <tr><th>#</th><th>Action</th><th>Owner (suggested)</th></tr>
+    <tr><td>1</td><td>Fix the M1 units to ₹ lakh and re-run M1 → M9</td><td>Pravin</td></tr>
+    <tr><td>2</td><td>Agree the assumptions register above; update the notebooks to match</td><td>Vineet (with the <code>novakit</code> config), all</td></tr>
+    <tr><td>3</td><td>Align the M8 book direction and re-state the Greeks and hedge results</td><td>Pravin</td></tr>
+    <tr><td>4</td><td>Build the final M9 from the agreed module outputs; confirm the stress result is within budget</td><td>Arg / Pratik</td></tr>
+    <tr><td>5</td><td>Add SHAP for the M7 model in the report/deck (brief learning objective)</td><td>Pratik (already done in his M07)</td></tr>
+    <tr><td>6</td><td>Move liquidity to an appendix</td><td>Pravin</td></tr>
+    <tr><td>7</td><td>Fold in Kshitij's submission when pushed: add his row to each module table</td><td>Kshitij</td></tr>
+  </table>
+</section>
+
+</main>
+
+<script>
+  const buttons = document.querySelectorAll('#tabs button');
+  function show(id){
+    document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('active', s.id === id));
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.t === id));
+    history.replaceState(null, '', '#' + id);
+    window.scrollTo({top: 0});
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+  const start = location.hash.slice(1);
+  if (start && document.getElementById(start)) show(start);
+</script>
+</body>
+</html>

@@ -60,26 +60,28 @@ R.append(md("""
 
 **Recommendation.** Deploy the ₹1,000 crore in three layers:
 
-1. **Grow** where the evidence is strongest: five high-value strategic initiatives (₹487 cr) and a small,
-   well-priced lending book.
+1. **Grow** where the evidence is strongest: all 21 Fund-list strategic initiatives (₹30 cr; the file is in ₹ lakh,
+   so the whole pipeline is only ₹283 cr) and a small, well-priced lending book (₹62 cr of capital).
 2. **Earn steadily** through a diversified equity sleeve (₹250 cr).
-3. **Protect** the group with a liquidity reserve, a derivatives hedging buffer and a tightly capped HFT pilot (₹205 cr).
+3. **Protect** the group with a liquidity reserve, a derivatives hedging buffer and a tightly capped HFT pilot (₹658 cr,
+   mostly the reserve: nothing else in the data clears the risk-adjusted bar at scale).
 
 | Board category | ₹ crore | Share | Expected return | What it funds |
 |---|---|---|---|---|
+| Liquidity reserves | 628 | 63% | 6.5% | cash and government securities (₹175 cr stress floor + undeployed capital) |
 | Equity investments | 250 | 25% | 13.3% | equal-weight 15-stock sleeve |
-| Wealth management | 221 | 22% | 26.2% | initiative 1075 (Low risk, P(success) 0.92) |
-| Liquidity reserves | 175 | 18% | 6.5% | cash and government securities |
-| Digital banking | 163 | 16% | 19.6% | initiatives 1041, 1149, 1038 |
-| Corporate lending | 120 | 12% | 21.9% | initiative 1062 + capital for approved corporate loans |
-| Retail lending | 41 | 4% | 11.3% | capital for ≈ ₹330 cr of approved retail loans |
-| Risk management / hedging | 20 | 2% | −3.8% | derivatives hedging buffer (insurance cost) |
+| Retail lending | 48 | 5% | 11.6% | capital for approved retail loans + 1 SME initiative |
+| Risk management / hedging | 26 | 3% | 0.8% | derivatives hedging buffer (₹20 cr) + 4 Risk Analytics initiatives |
+| Corporate lending | 20 | 2% | 13.3% | capital for approved corporate loans + 2 initiatives incl. 1062 |
 | High-frequency trading | 10 | 1% | 0% | pilot with kill switch |
-| **Total** | **1,000** | 100% | **16.5% (₹165 cr / yr)** | stress loss ₹116 cr (limit ₹150 cr) |
+| Wealth management | 10 | 1% | 20.1% | 5 initiatives incl. 1075 (Low risk, P(success) 0.92) |
+| Digital banking | 9 | 1% | 17.1% | 9 Digital Banking and Payments initiatives |
+| **Total** | **1,000** | 100% | **8.6% (₹86 cr / yr)** | stress loss ₹92.5 cr (limit ₹150 cr) |
 
-**Risk.** The combined stress loss (₹116 cr, 11.6% of capital) is inside the 15% appetite. If every stress happens in
-the same year, the group still earns about **₹49 cr**. The liquidity reserve covers a 30-day wholesale-funding freeze
-plus a 10% deposit run.
+**Risk.** The combined stress loss (₹92.5 cr, 9.3% of capital) is inside the 15% appetite. If every stress happens in
+the same year, the losses roughly equal one year of expected earnings (₹86 cr): the group ends about **₹6 cr down** and
+capital stays above ₹990 cr. The liquidity reserve covers a 30-day wholesale-funding freeze plus a 10% deposit run
+3.6 times.
 
 **What ML delivered.** ML adds real value where there is signal and a clear cost function:
 
@@ -132,8 +134,7 @@ module must follow:
 
 **Units.**
 - Loans and customers are in rupees (read as lakh, incomes would be absurd).
-- Initiatives are assumed ₹ crore.
-- Liquidity is in ₹ lakh, as the README says.
+- Initiatives and liquidity are in ₹ lakh, as the README says (initiatives are converted to crore on load).
 
 **Validation rules.** The split always matches how the model would be used:
 
@@ -193,7 +194,7 @@ R.append(md("""
 - **Prediction is weak.** On 42 failures the flexible models overfit, so the smallest model is best.
 - **Drivers.** A Low risk rating (89% success vs about 70%) matters most, then segment growth, then expected ROI.
 - **NPV.** 3% of projects are positive over 3 years and 33% over 5 years.
-- **Decision.** **Fund 21 (₹3,004 cr), Review 18, Reject 141.** Realised success is 86% in the Fund group vs 72–76%
+- **Decision.** **Fund 21 (₹30.0 cr), Review 18, Reject 141.** Realised success is 86% in the Fund group vs 72–76%
   elsewhere.
 - **Key judgement.** Project life: a 3-year view funds nothing.
 """))
@@ -420,28 +421,28 @@ and a capacity limit.
 
 | Allocation | Expected return | Stress loss | Meets every limit? |
 |---|---|---|---|
-| Return-chasing (no limits) | 22.0% | 8.5% | No: no reserve, ₹971 cr in initiatives |
-| **Recommended** | **16.5%** | 11.6% | **Yes** |
-| Equal split (₹125 cr per category) | 12.3% | 8.2% | Yes |
+| Return-chasing (no limits) | 8.9% | 7.8% | Yes, but drops the hedging buffer and the HFT pilot |
+| **Recommended** | **8.6%** | 9.3% | **Yes** |
+| Equal split (₹125 cr per category) | 7.8% | 6.1% | Yes |
 | All in liquid assets | 6.5% | 0% | Yes |
 
 ## 6. Integrated capital allocation (Module 9)
 
 **Sensitivity.**
-- The allocation is unchanged if initiatives earn 10 points less (3-year view), equity earns 5 points less, or
-  lending earns 4 points less. Only the expected return moves, to 11.6–16.2%.
-- A severe liquidity requirement (₹259 cr reserve) or a tighter 10% stress limit mainly moves money out of equity
-  and retail lending.
+- The allocation barely changes if initiatives earn 10 points less (3-year view: 7 of the 21 projects drop out),
+  equity earns 5 points less, or lending earns 4 points less. Only the expected return moves, to 7.4–8.6%.
+- A severe liquidity requirement (₹259 cr reserve) or a tighter 10% stress limit changes nothing: the reserve is already
+  ₹628 cr and the stress loss is 9.3%.
 
-**Combined crisis test.** If every stress happens in the same year, expected earnings are ₹165 cr and stress losses
-₹116 cr, leaving **+₹49 cr**. Capital is preserved, and the reserve covers the 30-day stressed funding need.
+**Combined crisis test.** If every stress happens in the same year, expected earnings are ₹86 cr and stress losses
+₹92.5 cr, leaving **−₹6.5 cr**. Capital is preserved (₹994 cr), and the reserve covers the 30-day stressed funding need.
 
 **Integration map.**
 
 | Line | ML prediction | Financial metric | Risk assessment | Decision |
 |---|---|---|---|---|
-| Initiatives | P(success), AUC 0.63 | E[NPV], PI | success −10 pts; 3-year life | fund 5 projects, ₹487 cr |
-| Credit | PD, AUC 0.75 | ECL, ROE | PD ×1.5 → ECL 4.2% | approve PD < 0.11; ₹58 cr capital |
+| Initiatives | P(success), AUC 0.63 | E[NPV], PI | success −10 pts; 3-year life | fund 21 projects, ₹30 cr |
+| Credit | PD, AUC 0.75 | ECL, ROE | PD ×1.5 → ECL 4.2% | approve PD < 0.11; ₹62 cr capital |
 | Fraud | RF, PR-AUC 0.142 | operational cost | cost and drift stress | deploy; 38% saving (opex) |
 | Churn & CLV | no signal | lifetime CLV, EVaR | save-rate / cost grid | 1,000 RM calls; net ₹23 lakh |
 | Equity | IC 0.056 (n.s.) | Sharpe, VaR | crisis VaR 30% | ₹250 cr equal-weight |
@@ -457,7 +458,7 @@ R.append(md("""
 - **Synthetic data.** Several patterns are unrealistic: the stocks are uncorrelated, HFT moves exceed the spread by
   3.5×, the macro columns vary by stock, and the churn flag looks random.
 - **Small samples.** Initiatives have 180 rows and 42 failures; the HFT test covers 4 days.
-- **Unit assumptions.** Initiatives are treated as crore and liquidity as lakh.
+- **Units.** Initiatives and liquidity in ₹ lakh (README); loans and customers in rupees.
 
 **Model risk.**
 - **Weak or absent signals:** initiatives, churn, equity.
@@ -625,14 +626,14 @@ report_html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><me
 SLIDES = [
  dict(title="NovaFin: deploying ₹1,000 crore with ML", kicker="Board presentation · draft for review",
       body="""<p class="big">Recommendation: grow where evidence is strongest, earn steadily, protect the group.</p>
-<div class="kpis"><div><b>16.5%</b><span>expected return a year (₹165 cr)</span></div><div><b>₹116 cr</b><span>stress loss (limit ₹150 cr)</span></div>
-<div><b>+₹49 cr</b><span>earned even if every stress hits at once</span></div><div><b>₹175 cr</b><span>liquidity reserve</span></div></div>""",
+<div class="kpis"><div><b>8.6%</b><span>expected return a year (₹86 cr)</span></div><div><b>₹92.5 cr</b><span>stress loss (limit ₹150 cr)</span></div>
+<div><b>−₹6 cr</b><span>if every stress hits at once (capital ≈ ₹994 cr)</span></div><div><b>₹628 cr</b><span>liquidity reserve (₹175 cr floor)</span></div></div>""",
       notes="Open with the answer. The Board asked one question: where to put ₹1,000 crore and how to control the risks. "
-            "Our answer earns about 16.5% a year, keeps the worst-case loss inside the 15% appetite, and keeps enough cash to survive a funding freeze. "
+            "Our answer earns about 8.6% a year, keeps the worst-case loss inside the 15% appetite, and keeps enough cash to survive a funding freeze. "
             "Everything that follows explains where these numbers come from."),
  dict(title="The answer: where the ₹1,000 crore goes", kicker="Recommended allocation",
       body=img("Module_09_Integrated_Allocation/allocation.png", width="92%"),
-      notes="Left chart: the split by Board category. Equity ₹250 cr, wealth ₹221 cr, liquidity reserve ₹175 cr, digital ₹163 cr, corporate ₹120 cr, retail ₹41 cr, hedging ₹20 cr, HFT ₹10 cr. "
+      notes="Left chart: the split by Board category. Liquidity reserve ₹628 cr, equity ₹250 cr, retail ₹48 cr, hedging ₹26 cr, corporate ₹20 cr, HFT ₹10 cr, wealth ₹10 cr, digital ₹9 cr. The initiatives are small because the file is in ₹ lakh. "
             "Right chart: every candidate's return against what it could lose in a stress. Green bubbles are funded. "
             "We funded the candidates that earn the most per rupee at risk, within the limits."),
  dict(title="How we built it: one chain for every module", kicker="Method",
@@ -714,13 +715,13 @@ SLIDES = [
             "We hold ₹175 crore extra in cash and government securities, following the logic of the regulatory LCR."),
  dict(title="Why this allocation beats the alternatives", kicker="Decision framework",
       body="""<table><tr><th>Allocation</th><th>Expected return</th><th>Stress loss</th><th>Meets all limits?</th></tr>
-<tr><td>Return-chasing</td><td>22.0%</td><td>8.5%</td><td>No: no reserve, ₹971 cr in initiatives</td></tr>
-<tr><td><b>Recommended</b></td><td><b>16.5%</b></td><td><b>11.6%</b></td><td><b>Yes</b></td></tr>
-<tr><td>Equal split</td><td>12.3%</td><td>8.2%</td><td>Yes</td></tr><tr><td>All liquid</td><td>6.5%</td><td>0%</td><td>Yes</td></tr></table>
+<tr><td>Return-chasing</td><td>8.9%</td><td>7.8%</td><td>Yes, but no hedging buffer or HFT pilot</td></tr>
+<tr><td><b>Recommended</b></td><td><b>8.6%</b></td><td><b>9.3%</b></td><td><b>Yes</b></td></tr>
+<tr><td>Equal split</td><td>7.8%</td><td>6.1%</td><td>Yes</td></tr><tr><td>All liquid</td><td>6.5%</td><td>0%</td><td>Yes</td></tr></table>
 <p><b>Rule:</b> mandatory lines first, then fund by (return − 7%) ÷ stress loss within the limits (reserve ≥ ₹175 cr, each category ≤ 30%, initiatives ≤ 50%, equity ≤ 25%, stress loss ≤ 15%).</p>
-<p><b>Robust:</b> unchanged if initiatives earn 10 pts less, equity 5 pts less or lending 4 pts less. In a combined crisis year: +₹49 cr.</p>""",
-      notes="Return-chasing earns more only by betting almost everything on initiatives ranked by our weakest model, with no cash reserve. That fails the risk appetite. "
-            "Our allocation earns far more than an equal split or parking the money, and it survives every sensitivity and a combined crisis."),
+<p><b>Robust:</b> unchanged if initiatives earn 10 pts less, equity 5 pts less or lending 4 pts less. In a combined crisis year: about −₹6 cr, capital preserved.</p>""",
+      notes="Return-chasing earns only ₹3 cr more, by dropping the hedging buffer and the HFT pilot; we keep them as policy. "
+            "Our allocation earns ₹21 cr a year more than parking the money and ₹9 cr more than an equal split, and it survives every sensitivity and a combined crisis."),
  dict(title="Risks and how we control them", kicker="Controls and governance",
       body="""<table><tr><th>Risk</th><th>Control</th><th>Trigger</th></tr>
 <tr><td>Credit</td><td>Approve PD &lt; 0.11 only; reprice review queue</td><td>Approved ECL &gt; 3%</td></tr>
