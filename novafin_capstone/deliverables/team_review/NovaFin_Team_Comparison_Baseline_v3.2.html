@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NovaFin Capstone: Team Comparison, Baseline v3.2 (Group 07)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --ink:#1d2330; --muted:#5b6475; --line:#d9dee7; --bg:#f6f7f9; --card:#ffffff;
+    --accent:#1f5fa8; --accent-soft:#e8f0fa;
+    --good:#1e7b4f; --good-soft:#e5f4ec; --warn:#9a6200; --warn-soft:#fdf3e0; --bad:#a83232; --bad-soft:#fbe9e9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#18233a;color:#fff;padding:18px 28px 14px}
+  header h1{margin:0;font-size:21px;font-weight:600}
+  header p{margin:4px 0 0;color:#c4cede;font-size:13px}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px;padding:6px 18px}
+  nav button{border:0;background:none;padding:8px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;border-radius:6px;border-bottom:2px solid transparent}
+  nav button:hover{background:var(--bg);color:var(--ink)}
+  nav button.active{color:var(--accent);font-weight:600;background:var(--accent-soft)}
+  nav button.final{margin-left:auto;color:#fff;background:var(--accent)}
+  nav button.final.active{background:#123f73;color:#fff}
+  main{max-width:1400px;margin:0 auto;padding:20px 28px 40px}
+  section.tab{display:none}
+  section.tab.active{display:block}
+  h2{font-size:19px;margin:0 0 4px}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--accent)}
+  .sub{color:var(--muted);margin:0 0 14px}
+  .brief{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:10px 0 16px;font-size:13px}
+  .brief b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:12.5px}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#eef1f6;font-weight:600;font-size:12px;color:#33405a;white-space:nowrap}
+  td.who{font-weight:600;white-space:nowrap}
+  td ul{margin:0;padding-left:16px}
+  td li{margin:0 0 2px}
+  tr.na td{color:var(--muted);background:#fafbfc;font-style:italic}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+  .ok{background:var(--good-soft);color:var(--good)}
+  .warn{background:var(--warn-soft);color:var(--warn)}
+  .bad{background:var(--bad-soft);color:var(--bad)}
+  .grey{background:#eceff3;color:var(--muted)}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-top:16px}
+  .rec h3{margin-top:0}
+  .rec .verdict{font-size:14.5px;font-weight:600;margin:0 0 8px}
+  .rec ul{margin:6px 0 0;padding-left:18px}
+  .rec li{margin-bottom:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 4px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+  .kpi .v{font-size:20px;font-weight:700;color:var(--accent)}
+  .kpi .l{font-size:12px;color:var(--muted)}
+  .num{text-align:right;white-space:nowrap}
+  @media (max-width:900px){.grid2,.kpis{grid-template-columns:1fr}}
+  @media print{
+    @page{size:A4 landscape;margin:11mm}
+    body{background:#fff;font-size:11px}
+    nav{display:none}
+    header{padding:10px 0;background:#fff;color:var(--ink);border-bottom:2px solid var(--ink)}
+    header p{color:var(--muted)}
+    main{padding:0;max-width:none}
+    section.tab{display:block !important;break-before:page}
+    section.tab:first-of-type{break-before:auto}
+    table{font-size:9.5px}
+    th,td{padding:4px 6px}
+    tr,.rec,.brief{break-inside:avoid}
+    .rec{border:1px solid #bbb}
+    .kpis{grid-template-columns:repeat(4,1fr) !important}
+    .grid2{grid-template-columns:1fr 1fr !important}
+    .kpi .v{font-size:16px}
+  }
+</style>
+
+</head>
+<body>
+<header>
+  <h1>NovaFin Capstone: Team Comparison and Recommendation, Baseline v3.2</h1>
+  <p>Group 07 · Arg, Pratik, Vineet (main @ baedf80) · Pravin after his units fix (main @ bee0eb6) · Kshitij: pending · Checked against <i>NovaFin_Group_Capstone_Project_CORRECTED.docx</i> and two blind reviews of Vineet's folder (Claude Opus 5.5, Claude Sonnet 5.5) · <b>Baseline v3.2, 3 Dec 2026</b>; supersedes v3.1 · Submission due 7 Dec 2026</p>
+</header>
+
+<nav id="tabs">
+  <button data-t="summary" class="active">Summary &amp; recommendation</button>
+  <button data-t="score">Scorecard</button>
+  <button data-t="fix">Must-fix before 7 Dec</button>
+  <button data-t="modules">Modules M1–M8</button>
+  <button data-t="m9" class="final">M9: optimum vs team overlay</button>
+  <button data-t="corr">Corrections to v3.1</button>
+</nav>
+
+<main>
+
+<!-- ============================== SUMMARY ============================== -->
+<section class="tab active" id="summary">
+  <h2>Summary &amp; recommendation</h2>
+  <p class="sub">Two blind reviews audited Vineet's folder from the evidence before reading v3.1. Both reach the same verdict as v3.1, use Vineet's folder as the base, but score every folder lower and find packaging and M9 problems that v3.1 missed.</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">Vineet</div><div class="l">submission base: both blind reviews agree; Arg is a close fallback (1–2 points behind)</div></div>
+    <div class="kpi"><div class="v">Reproduces</div><div class="l">29 / 29 tests pass; notebooks re-run in a copy give byte-identical M9 outputs</div></div>
+    <div class="kpi"><div class="v">₹93.1 cr / ₹86.4 cr</div><div class="l">Vineet's computed optimum / team overlay (Vineet's assumptions); overlay costs ≈ ₹6.7 cr a year</div></div>
+    <div class="kpi"><div class="v">5 must-fix</div><div class="l">liquidity-file crash, packaging, lending capital charge, equity sensitivity, overstated claims</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="rec">
+      <h3>Recommendation</h3>
+      <p class="verdict">Submit Vineet's folder after the five fixes on the next tab. Show his computed allocation and the team overlay side by side, with the cost and the reason for each override.</p>
+      <ul>
+        <li><b>Why Vineet:</b> the deepest validation in the group (fixed rules before each run, held-out tests, Holm / flip / permutation tests, look-ahead and leakage tests), an M9 that really is computed from the module hand-off files, and complete deliverables: a 40-page report with a Code Guide (Annex A) and a 17-slide deck.</li>
+        <li><b>Why not yet:</b> notebooks 00, 09 and 10 crash on the official data package (they load <code>nova_liquidity.csv</code>), and the notebooks need restructuring into one folder per module.</li>
+        <li><b>Fallback:</b> Arg's folder (24–25 / 30). Note that Arg's code alone zips to about 11.8 MB, so it would also need trimming.</li>
+      </ul>
+    </div>
+    <div class="rec">
+      <h3>What changed from v3.1</h3>
+      <ul>
+        <li><b>Scores:</b> all lower. Vineet 25–27 (was 29), Arg 24–25 (28), Pravin 18–22 (22), Pratik 14–17 (20). The ranking is unchanged.</li>
+        <li><b>Money:</b> the v2 team split is now labelled a <b>management overlay</b> on top of Vineet's computed optimum, not something his code "reproduces". It costs ≈ ₹6.7 cr a year and cuts the bad year by ≈ ₹11 cr. Two of its lines (HFT ₹5 cr, hedge ₹8 cr) have no support in any notebook.</li>
+        <li><b>Facts corrected:</b> Vineet <i>does</i> have a Code Guide (Annex A); his SHAP covers M1–M2 only; the M1 p-value is 0.035.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SCORECARD ============================== -->
+<section class="tab" id="score">
+  <h2>Scorecard</h2>
+  <p class="sub">Out of 30, on the brief's "highest marks" criteria plus compliance and deliverables. The blind reviewers checked Vineet in depth and the other three more lightly.</p>
+  <table>
+    <tr><th>Folder</th><th class="num">v3.1 (Pravin's side)</th><th class="num">Blind: Opus 5.5</th><th class="num">Blind: Sonnet 5.5</th><th>Main reasons</th></tr>
+    <tr><td class="who">Vineet</td><td class="num">29</td><td class="num"><b>25</b></td><td class="num"><b>27</b></td><td>Strongest validation and a truly computed M9; minus for the liquidity-file crash, packaging, the lending capital-charge switch in M9, in-sample equity return, overstated claims</td></tr>
+    <tr><td class="who">Arg</td><td class="num">28</td><td class="num">24</td><td class="num">25</td><td>Rigorous tests, complete Report + Code Guide + deck; optimistic headline (15.6% equity, 6.8% reserve); code ≈ 11.8 MB zipped</td></tr>
+    <tr><td class="who">Pravin</td><td class="num">22</td><td class="num">18</td><td class="num">22</td><td>Units now fixed; still: options book ×100, 4-cycle lending capital, deck labelled DRAFT, crisis figure counts income twice</td></tr>
+    <tr><td class="who">Pratik</td><td class="num">20</td><td class="num">14</td><td class="num">17</td><td>Sound analysis but no Detailed Report or deck (cannot score 5 on compliance); ₹307 cr lending infeasible</td></tr>
+    <tr class="na"><td class="who">Kshitij</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>Pending</td></tr>
+  </table>
+  <p class="note">The two blind reviewers agree on the order and differ by 1–4 points per folder. v3.1's scores were 2–6 points higher than either.</p>
+</section>
+
+<!-- ============================== MUST-FIX ============================== -->
+<section class="tab" id="fix">
+  <h2>Must-fix before 7 Dec (Vineet's folder)</h2>
+  <p class="sub">Merged from both blind reviews. "Both" means both reviewers found it independently.</p>
+  <table>
+    <tr><th>#</th><th>Problem</th><th>Found by</th><th>Fix</th><th>Owner (suggested)</th></tr>
+    <tr><td>1</td><td class="who">Liquidity file crashes the code</td><td>Both</td><td>Notebooks 00, 09 and 10 load <code>nova_liquidity.csv</code>, which is not in the official package. Make 00 and 10 run without it: a policy reserve (≥ 10% of capital, ₹100–105 cr) as the fallback. Label 09 "supplementary: original data package", and skip it when the file is missing</td><td>Vineet</td></tr>
+    <tr><td>2</td><td class="who">Packaging</td><td>Both</td><td>One folder per module (<code>Module_1_…</code> to <code>Module_9_…</code>) plus <code>novakit/</code>; relative <code>data/</code> path instead of <code>../novafin_capstone/data</code>; read the HFT <code>.zip</code> directly; drop <code>figures/</code> (≈ 6.6 MB zipped); update Annex A for the new layout; re-run 00 → 10</td><td>Vineet + submitter</td></tr>
+    <tr><td>3</td><td class="who">Lending capital charge in M9</td><td>Opus</td><td>M2 prices loans to earn 15% on Basel capital (≈ 6.5% of the book), but M9 charges 75–100% of the book, which alone pushes lending out (score 6.33–6.40 vs 6.43 for T-bills). The report also labels these charges "Brief", but the brief gives none. Use M2's own capital basis, re-run 10 and report whether lending enters. This answers "grow the business"</td><td>Vineet</td></tr>
+    <tr><td>4</td><td class="who">Equity return is in-sample</td><td>Both</td><td>13.7% is a whole-file mean, while his own M5 finds no skill; equity is ≈ half the expected return. The sleeve drops out at ≈ 1.4 standard errors lower (only 1 s.e. was tested). Add that sensitivity, and the team overlay's ₹250 cr cap as the answer to it</td><td>Vineet</td></tr>
+    <tr><td>5</td><td class="who">Overstated or mislabelled claims</td><td>Both</td><td>
+      <ul>
+        <li>RAROC 23.9% (slide 2, report §1.2) counts T-bill income: 13.7% on charged capital.</li>
+        <li>"₹50 cr at 99%" is a sum of line stresses, not a portfolio VaR.</li>
+        <li>Stress totals differ (−0.33 vs −0.58).</li>
+        <li>"Book loses ₹36.9 cr" holds only on the 12-month default reading.</li>
+        <li>"Stable in all ten cases" includes cases that cannot move the answer.</li>
+        <li>Remove internal wording ("blueprint", "Professor's anchor", "working unattended") and the unsourced "4–5 alerts a day".</li>
+      </ul>
+    </td><td>Vineet</td></tr>
+    <tr><td>6</td><td class="who">Contributions from the others</td><td>v3.1</td><td>Arg: hedge-comparison evidence (M8) and DeLong / luck tests (M2, M7). Pratik: M6 VaR exception backtest, M2 KS / break-even table. Pravin: M3 cost-stress, M7 latency-stress, 3 / 5 / 7-yr M1 sensitivity</td><td>Arg, Pratik, Pravin</td></tr>
+  </table>
+</section>
+
+<!-- ============================== MODULES ============================== -->
+<section class="tab" id="modules">
+  <h2>Modules M1–M8: Vineet against the others</h2>
+  <p class="sub">Vineet's result, how it compares with Arg / Pratik / Pravin, and the final pick. All four agree on every ML verdict.</p>
+  <table>
+    <tr><th>Module</th><th>Vineet: model and metric</th><th>Vineet: decision rule / result</th><th>Others (v2)</th><th>Final pick</th></tr>
+    <tr><td class="who">M1 Initiatives</td><td>Logistic, core 6: CV AUC 0.590 vs base rate (p 0.035); trees worse (0.52)</td><td>Fund if eNPV &gt; 0 with half the investment lost on failure, P(NPV &lt; 0) &lt; 20% over 10,000 draws, NPV positive by year 4. Fund 30 (₹44.8 cr) / Review 7 / Reject 143; Fund group 80% realised success</td><td>Arg AUC 0.578; Pratik 0.545; Pravin 0.625. 5-yr base, 3-yr stress (v2)</td><td><b>Vineet</b>: Monte Carlo and horizon tests; matches the 5-yr base with a re-test on actual year-3 cash</td></tr>
+    <tr><td class="who">M2 Credit</td><td>Lasso, 16 inputs: CV AUC 0.727, hold-out 0.743, KS 0.35, calibration slope 1.10, HL p 0.20</td><td>Brief bands validated. Approve where the price covers ECL + 6.5% funding + 15% on Basel capital: Approve 1,600 (₹118 cr) / Review 2,403 / Reject 997. LGD 60% and lifetime-default sensitivities</td><td>Arg lasso 0.741 test, six-factor rule; Pratik KS 0.38</td><td><b>Vineet's pricing rule</b> + Arg's six-factor table for loan size and collateral</td></tr>
+    <tr><td class="who">M3 Fraud</td><td>Calibrated splines: AUC 0.805, PR-AUC 0.128 (amount alone 0.113); Isolation Forest PR-AUC 0.06</td><td>Cost-optimal on validation (₹10,000 / ₹500): flag ≥ ₹24,700. Test saving ₹14.3 lakh a year (36%); model at 4.76% saves 33%</td><td>Arg calibrated LightGBM at 4.76%, −38%</td><td><b>Vineet</b>: report the rule as the winner on test and the calibrated model at 4.76% as the ML challenger</td></tr>
+    <tr><td class="who">M4 Churn / CLV</td><td>Best AUC 0.537, permutation p 0.22: no signal</td><td>Top 1,000 by CLV (≥ ₹93,019; ₹13.79 cr); break-even save rate 20.4%; randomised hold-out of 100 per wave</td><td>All the same</td><td>Tie; Vineet's pilot design</td></tr>
+    <tr><td class="who">M5 Equity</td><td>Rank IC −0.011…+0.035; Holm p 1.00</td><td>No top-5 portfolio beats equal weight net of 10 bp (42 flip settings)</td><td>All the same</td><td>Tie</td></tr>
+    <tr><td class="who">M6 Portfolio</td><td>EW 14.9% net, Sharpe 1.07; no challenger beats it (Holm p 1.00)</td><td>Hold equal weight; at correlation 0.4 the 99% loss is 37%; capacity ₹346 cr</td><td>Pratik 3-way VaR + backtest</td><td><b>Vineet</b> + Pratik's VaR backtest</td></tr>
+    <tr><td class="who">M7 HFT</td><td>Logistic, 26 features: test accuracy 60.6% vs OBI 60.1%; log loss −11.6% vs priors; leakage columns excluded</td><td>+0.59 bp a trade after 3.5 bp fees (break-even 4.1 bp): trading not funded. Execution aid saves 1.31 bp per order</td><td>Arg cost-aware rule, ₹5 cr pilot</td><td>Tie on the model. Use the execution aid now; the HFT pilot stays capped at ₹5 cr (v2 decision)</td></tr>
+    <tr><td class="who">M8 Derivatives</td><td>BS RMSE 9.54 test; XGBoost direct 12.72; hybrids tie</td><td>Written book: delta-vega cuts a 2020-style loss from 128% to 17% of premium. 90% put floor cuts the equity 99% loss from 37% to 12% for 0.89% a year</td><td>Arg hedge C (delta + ½ vega)</td><td><b>Vineet</b>: put pricing feeds M9; Arg's hedge C comparison as support</td></tr>
+  </table>
+  <p class="note">Option-book direction: Vineet and Pravin value a written (short) book; Arg and Pratik a long one. With Vineet as the base, use his written book at one unit each. Pravin's ×100 scale is still unsupported. SHAP: Vineet computes it in M1–M2 only; elsewhere coefficients, or the module has no model worth explaining.</p>
+</section>
+
+<!-- ============================== M9 ============================== -->
+<section class="tab" id="m9">
+  <h2>M9: Vineet's optimum vs the team overlay</h2>
+  <p class="sub">The submission shows both. The optimum is notebook 10's own output; the overlay is a management judgement, with its cost and reason stated for each line. Figures on Vineet's assumptions (reserve and T-bills 6.5%, equity 12.82% after the 90% put floor, initiatives 20.6%), from <code>board_allocation.csv</code>; the overlay is this review's arithmetic.</p>
+
+  <h3>1. Side by side (₹ crore)</h3>
+  <table>
+    <tr><th>Line</th><th class="num">Optimum (notebook 10)</th><th class="num">Team overlay</th><th class="num">Profit effect ₹ cr / yr</th><th>Reason for the override</th><th>Support in the evidence</th></tr>
+    <tr><td class="who">Equity, 15 stocks equal weight + 90% put floor</td><td class="num">346</td><td class="num">250 (→ 300 on a trigger)</td><td class="num">−6.1</td><td>The equity return is in-sample; the sleeve drops out at ≈ 1.4 s.e. lower; 2 of 4 members capped equity at 25%</td><td><span class="tag ok">Supported</span> by both blind reviews</td></tr>
+    <tr><td class="who">Strategic initiatives (Vineet's 30)</td><td class="num">44.8</td><td class="num">44.8</td><td class="num">0</td><td>—</td><td><span class="tag ok">Same</span></td></tr>
+    <tr><td class="who">Selective lending</td><td class="num">0</td><td class="num">17 (+60 on Q2 test)</td><td class="num">+0.1</td><td>"Grow the business"; test re-pricing with real loans</td><td><span class="tag warn">Pending fix 3</span>: lending may enter on its own once the capital charge is fixed</td></tr>
+    <tr><td class="who">HFT pilot</td><td class="num">0</td><td class="num">5</td><td class="num">−0.3</td><td>Pilot the trading signal</td><td><span class="tag bad">Unsupported</span>: his evidence says not funded (+0.59 bp after fees); at most ≈ ₹1 cr</td></tr>
+    <tr><td class="who">Hedge and monitoring</td><td class="num">0.03</td><td class="num">8</td><td class="num">−0.5</td><td>Option hedge and model monitoring</td><td><span class="tag bad">Undefined</span>: the put is already in the equity line, so funding it here would count it twice</td></tr>
+    <tr><td class="who">Liquidity reserve + T-bills</td><td class="num">610 (105 + 505)</td><td class="num">675</td><td class="num">(absorbs)</td><td>Reserve floor ₹105 cr (policy, after fix 1); the rest waits for triggers</td><td><span class="tag ok">Supported</span></td></tr>
+    <tr><td class="who">Total</td><td class="num"><b>₹93.1 cr (9.3%)</b></td><td class="num"><b>₹86.4 cr (8.6%)</b></td><td class="num"><b>≈ −6.7</b></td><td colspan="2">Overlay's bad year ≈ ₹11 cr smaller (less equity at the floor's 12% loss). On the common basis of the earlier blind reviews: optimum ≈ ₹83.5 cr, overlay ≈ ₹78.6 cr</td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="rec" style="margin-top:12px">
+      <h3>How to present it</h3>
+      <ul>
+        <li><b>Model answer:</b> notebook 10's optimum, re-run after fixes 1 and 3 (the reserve fallback and the lending capital basis). Its numbers will move; quote the re-run, not the figures above.</li>
+        <li><b>Board recommendation:</b> the overlay, with the cost table above. The equity cap and staged release are the defensible overrides.</li>
+        <li><b>Team decision needed:</b> keep or drop the HFT ₹5 cr and the hedge ₹8 cr lines. Both reviewers found no support; dropping them returns ≈ ₹0.8 cr a year and removes the double-count risk.</li>
+      </ul>
+    </div>
+    <div class="rec" style="margin-top:12px">
+      <h3>Wording to fix in the M9 section</h3>
+      <ul>
+        <li>"₹50 cr at 99%" → "₹50 cr if every line hits its own 99% loss at once (a sum, not a portfolio VaR)".</li>
+        <li>RAROC: quote 13.7% on charged capital, not 23.9%.</li>
+        <li>Use one stress-year total (−₹0.58 cr) throughout.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CORRECTIONS ============================== -->
+<section class="tab" id="corr">
+  <h2>Corrections to v3.1</h2>
+  <p class="sub">What the blind reviews found wrong or missing in v3.1, which was written by Pravin's side.</p>
+  <table>
+    <tr><th>#</th><th>v3.1 said</th><th>Finding</th><th>Found by</th></tr>
+    <tr><td>1</td><td>Vineet has "no separate Code Guide"</td><td>Wrong: Annex A (and B–C) of his report is a code guide; confirmed in the PDF</td><td>Both</td></tr>
+    <tr><td>2</td><td>The team split is "reproduced" by adding constraints to notebook 10</td><td>Wrong: equity ≤ 250, lending 17 and HFT 5 contradict his hand-offs, and the ₹8 cr hedge line has no source. It is a management overlay (≈ ₹6.7 cr a year)</td><td>Both</td></tr>
+    <tr><td>3</td><td>"Label notebook 09 supplementary" solves the liquidity issue</td><td>Insufficient: notebooks 00 and 10 also load the file and crash without it</td><td>Both</td></tr>
+    <tr><td>4</td><td>Vineet needs the "fewest corrections"; the zip "maps directly" onto the form</td><td>Understated: the M9 lending charge, equity sensitivity, overstated claims and a full restructure are needed</td><td>Both</td></tr>
+    <tr><td>5</td><td>Scores 29 / 28 / 20 / 22</td><td>Too high: 25–27 / 24–25 / 14–17 / 18–22; Pratik can't score 5 on compliance with no report or deck</td><td>Both</td></tr>
+    <tr><td>6</td><td>M9 risks: no mention of the lending capital switch</td><td>Missed: M9 charges 75–100% of the loan book against M2's ≈ 6.5% Basel basis</td><td>Opus</td></tr>
+    <tr><td>7</td><td>₹17 cr lending "clears the hurdle"</td><td>Not in Vineet's allocation as it stands; it may after fix 3</td><td>Opus</td></tr>
+    <tr><td>8</td><td>SHAP in M1–M3</td><td>M1–M2 only</td><td>Opus</td></tr>
+    <tr><td>9</td><td>M1 p = 0.055 for the core-6 logistic</td><td>0.055 belongs to the lasso; core-6 is 0.035</td><td>Sonnet</td></tr>
+    <tr><td>10</td><td>(not mentioned)</td><td>Arg's code alone zips to ≈ 11.8 MB, over the limit, which matters for the fallback</td><td>Opus</td></tr>
+    <tr><td>11</td><td>Split arithmetic (₹78.6 / ₹86.4 cr, +₹6 cr bad year)</td><td>Correct</td><td>Opus</td></tr>
+  </table>
+  <p class="note">Blind-review files: <code>vineet_review_opus_phase1/2.md</code> and <code>vineet_review_sonnet_phase1/2.md</code> (session scratchpad; copied into this folder under <code>blind_reviews/</code>).</p>
+</section>
+
+</main>
+
+<script>
+  const buttons = document.querySelectorAll('#tabs button');
+  function show(id){
+    document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('active', s.id === id));
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.t === id));
+    history.replaceState(null, '', '#' + id);
+    window.scrollTo({top: 0});
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+  const start = location.hash.slice(1);
+  if (start && document.getElementById(start)) show(start);
+</script>
+</body>
+</html>
