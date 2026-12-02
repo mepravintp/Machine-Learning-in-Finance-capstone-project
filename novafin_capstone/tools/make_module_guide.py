@@ -185,7 +185,7 @@ def module1():
               "Low-risk initiatives succeeded 89% of the time vs ~70% for the rest. Investment size, GDP and rates showed no link."),
         panel("model", "Simple beats complex, but prediction is weak", c2,
               "With just 42 failures, flexible models memorise noise. A 3-variable logistic model is best, but AUC 0.63 is modest, so ML is a risk check, not a picker."),
-        panel("money", "Finance does the filtering: 180 → 5", c3,
+        panel("money", "Finance does the filtering: 180 → 21", c3,
               f"NPV over 5 years at 12%, minus the loss if a project fails, ranked by value per rupee. The Fund list's realised success is 86% vs 76% for rejects."),
         panel("risk", "It all depends on how long projects earn", c4,
               "Over 3 years nothing pays back; over 7 years the list doubles. Cutting every success odds by 10 points still leaves 12 good projects."),
@@ -193,13 +193,13 @@ def module1():
     return page(
         code="MODULE 1 · CORPORATE FINANCE", title="Which strategic initiatives should get capital?",
         question="For each of the <b>180 proposed projects</b>: should NovaFin <b>Fund</b>, <b>Review</b> or <b>Reject</b> it, and why?",
-        answer=f"<b>Fund 21</b>, Review 18, Reject 141. Of the 21, the <b>best 5 get ₹{funded_cr:.0f} cr</b> in the final ₹1,000 cr plan (all low-risk, at least 90% chance of success).",
+        answer=f"<b>Fund 21</b>, Review 18, Reject 141. All 21 fit in the final ₹1,000 cr plan: <b>₹{funded_cr:.0f} cr</b> (the file is in ₹ lakh, so the whole pipeline is only ₹283 cr).",
         verdict="ML weak · NPV decides", verdict_cls="amber",
         steps=[("Started with", "180 past projects", "77% of them succeeded"),
                ("ML predicted", "Chance of success", "a modest predictor (score 0.63 out of 1)"),
                ("Money test", f"{n_fund} pass", "worth more than they cost, even allowing for failure"),
                ("Stress test", "12 still pass", "if every chance of success is 10 points lower"),
-               ("Decision", f"5 funded · ₹{funded_cr:.0f} cr", "best value per rupee in the ₹1,000 cr plan")],
+               ("Decision", f"21 funded · ₹{funded_cr:.0f} cr", "all Fund-list projects fit in the ₹1,000 cr plan")],
         panels=panels,
         so_what=["<b>Fund on value, not on model scores.</b> NPV does the filtering; the model only adjusts for failure risk.",
                  "<b>Ask for a Low risk rating and a growing segment.</b> They are the only traits that reliably raise success odds.",
@@ -218,7 +218,7 @@ OVERVIEW = """
   <b>question → answer → how we got there (Data → ML → Metric → Risk → Decision) → four charts that build the story → so what</b>.
   Technical detail lives in the linked notebook.</p>
   <table class="score"><tr><th>Module</th><th>Board question</th><th>ML verdict</th><th>Decision</th></tr>
-  <tr><td>M1 Initiatives</td><td>Which projects to fund?</td><td><span class="verdict amber">ML weak · NPV decides</span></td><td>5 funded · ₹487 cr</td></tr>
+  <tr><td>M1 Initiatives</td><td>Which projects to fund?</td><td><span class="verdict amber">ML weak · NPV decides</span></td><td>21 funded · ₹30 cr</td></tr>
   <tr><td>M2 Credit</td><td>Which loans to approve?</td><td><span class="verdict green">ML useful</span></td><td>Approve 836 · ECL 2.8%</td></tr>
   <tr><td>M3 Fraud</td><td>Which transactions to check?</td><td><span class="verdict green">ML useful</span></td><td>38% lower cost</td></tr>
   <tr><td>M4 Churn &amp; CLV</td><td>Whom should RMs call?</td><td><span class="verdict red">No churn signal</span></td><td>value-led list · net ₹23 lakh</td></tr>
@@ -226,7 +226,7 @@ OVERVIEW = """
   <tr><td>M7 HFT</td><td>Can the order book be traded?</td><td><span class="verdict amber">Signal real · profit fragile</span></td><td>₹10 cr pilot</td></tr>
   <tr><td>M8 Derivatives</td><td>Can ML price options?</td><td><span class="verdict red">Black-Scholes wins</span></td><td>hedge · ₹20 cr buffer</td></tr>
   <tr><td>Liquidity</td><td>How much cash to keep?</td><td><span class="verdict grey">Stress test</span></td><td>₹175 cr reserve</td></tr>
-  <tr><td>M9 Allocation</td><td>Where does ₹1,000 cr go?</td><td><span class="verdict green">Integrated</span></td><td>16.5% return · stress ₹116 cr</td></tr></table>
+  <tr><td>M9 Allocation</td><td>Where does ₹1,000 cr go?</td><td><span class="verdict green">Integrated</span></td><td>8.6% return · stress ₹92.5 cr</td></tr></table>
 </div>"""
 
 SECTIONS = [("overview", "Overview", OVERVIEW), ("m1", "M1 Initiatives", module1()),

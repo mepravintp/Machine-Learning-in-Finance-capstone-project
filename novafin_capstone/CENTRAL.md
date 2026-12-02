@@ -47,7 +47,7 @@ result file, so no number in the allocation is typed in by hand.
 - **Conclusion.**
   - No missing values or duplicates anywhere.
   - Fraud (2.3%) and churn (1.8%) are rare, so accuracy is useless there.
-  - Loans and customers are in rupees; initiatives are assumed ₹ crore; liquidity is ₹ lakh, as the README says.
+  - Loans and customers are in rupees; initiatives and liquidity are ₹ lakh, as the README says (initiatives converted to crore on load).
   - Splits: market, transactions and liquidity are split by time; HFT by trading day; the rest are stratified.
 
 ---
@@ -91,7 +91,7 @@ On 42 failures, flexible models memorise noise; three features generalise best.
   - Success is only weakly predictable. The strongest driver is a **Low risk rating** (89% success vs ~70%), then
     segment growth, then expected ROI.
   - NPV is positive for only 3% of projects over 3 years and 33% over 5 years, so project life is the key assumption.
-  - Decision: **Fund 21 (₹3,004 cr), Review 18, Reject 141**. Realised success: Fund 86%, others 72–76%.
+  - Decision: **Fund 21 (₹30.0 cr), Review 18, Reject 141**. Realised success: Fund 86%, others 72–76%.
 
 ---
 
@@ -417,9 +417,9 @@ passes, so equal-weight is kept; the ML tilt is monitored as a paper portfolio.
 
 | Allocation | Expected return | Stress loss | Meets every limit? | Chosen |
 |---|---|---|---|---|
-| Return-chasing (no limits) | 22.0% | 8.5% | **No**: no reserve, ₹971 cr in initiatives | |
-| **Recommended** | **16.5% (₹165 cr/yr)** | 11.6% (₹116 cr) | Yes | ✔ |
-| Equal split (₹125 cr per category) | 12.3% | 8.2% | Yes | |
+| Return-chasing (no limits) | 8.9% | 7.8% | Yes, but no hedging buffer or HFT pilot | |
+| **Recommended** | **8.6% (₹86 cr/yr)** | 9.3% (₹92.5 cr) | Yes | ✔ |
+| Equal split (₹125 cr per category) | 7.8% | 6.1% | Yes | |
 | All in liquid assets | 6.5% | 0% | Yes | |
 
 - **Outputs.** `allocation.json`, `final_allocation_board.csv`, `final_allocation_lines.csv` and
@@ -433,19 +433,19 @@ passes, so equal-weight is kept; the ML tilt is monitored as a paper portfolio.
 
 | Board category | ₹ cr | Share | What it funds |
 |---|---|---|---|
+| Liquidity reserves | 628 | 63% | cash and government securities (₹175 cr stress floor + undeployed capital) |
 | Equity investments | 250 | 25% | equal-weight 15-stock sleeve |
-| Wealth management | 221 | 22% | initiative 1075 (Low risk, P(success) 0.92, PI 0.71) |
-| Liquidity reserves | 175 | 18% | cash and government securities (survive a funding freeze + 10% deposit run) |
-| Digital banking | 163 | 16% | initiatives 1041, 1149, 1038 (Low risk, P ≈ 0.91) |
-| Corporate lending | 120 | 12% | initiative 1062 (₹103 cr) + ₹16 cr capital for approved corporate loans |
-| Retail lending | 41 | 4% | capital for ≈ ₹330 cr of approved retail loans (PD < 0.11) |
-| Risk management / hedging | 20 | 2% | derivatives hedging buffer |
+| Retail lending | 48 | 5% | capital for approved retail loans (PD < 0.11) + 1 SME initiative |
+| Risk management / hedging | 26 | 3% | derivatives hedging buffer (₹20 cr) + 4 Risk Analytics initiatives |
+| Corporate lending | 20 | 2% | capital for approved corporate loans + 2 initiatives incl. 1062 |
 | High-frequency trading | 10 | 1% | pilot with kill switch, mainly execution |
+| Wealth management | 10 | 1% | 5 initiatives incl. 1075 (Low risk, P(success) 0.92, PI 0.71) |
+| Digital banking | 9 | 1% | 9 Digital Banking and Payments initiatives |
 
-**Expected return ≈ 16.5% a year (₹165 cr)**. Stress loss is ₹116 cr, inside the ₹150 cr appetite. Even if every
-stress hits in the same year, the group still earns about ₹49 cr. The allocation is unchanged under every sensitivity
-except a severe liquidity requirement or a tighter appetite, which mainly move money from equity and retail lending
-into the reserve.
+**Expected return ≈ 8.6% a year (₹86 cr)**. Stress loss is ₹92.5 cr, inside the ₹150 cr appetite. If every stress
+hits in the same year, the losses roughly equal one year of earnings: the group ends about ₹6 cr down and capital
+stays above ₹990 cr. The initiatives are small (₹30 cr) because the file is in ₹ lakh, so most of the money stays in
+the liquidity reserve. The allocation barely moves under any sensitivity (expected return 7.4–8.6%).
 
 **Where ML paid off, and where it did not**
 - **Useful:**

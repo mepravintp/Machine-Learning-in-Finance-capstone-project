@@ -50,19 +50,21 @@ All 11 notebooks run top to bottom with no errors. Results are in `results/<fold
 ## Final answer (Module 9)
 | Board category | ₹ cr | Share | Expected return |
 |---|---|---|---|
+| Liquidity reserves | 628 | 63% | 6.5% |
 | Equity investments | 250 | 25% | 13.3% |
-| Wealth management (initiative 1075) | 221 | 22% | 26.2% |
-| Liquidity reserves | 175 | 18% | 6.5% |
-| Digital banking (initiatives 1041, 1149, 1038) | 163 | 16% | 19.6% |
-| Corporate lending (initiative 1062 + approved loans) | 120 | 12% | 21.9% |
-| Retail lending (approved loans, capital at 12.5%) | 41 | 4% | 11.3% |
-| Risk management / hedging buffer | 20 | 2% | −3.8% (cost of insurance) |
+| Retail lending (approved loans, capital at 12.5% + 1 SME initiative) | 48 | 5% | 11.6% |
+| Risk management / hedging (buffer + 4 Risk Analytics initiatives) | 26 | 3% | 0.8% |
+| Corporate lending (approved loans + 2 initiatives) | 20 | 2% | 13.3% |
 | HFT pilot | 10 | 1% | 0% (planning) |
-| **Total** | **1,000** | 100% | **16.5% (₹165 cr/yr)** |
+| Wealth management (5 initiatives incl. 1075) | 10 | 1% | 20.1% |
+| Digital banking (9 initiatives) | 9 | 1% | 17.1% |
+| **Total** | **1,000** | 100% | **8.6% (₹86 cr/yr)** |
 
-- **Stress loss** ₹116 cr (limit ₹150 cr). In a combined crisis year the group still earns +₹49 cr.
-- **Alternatives:** equal split earns 12.3% and all-liquid 6.5%. Return-chasing earns 22.0% but fails the risk
-  appetite (no reserve, ₹971 cr in initiatives).
+- **Stress loss** ₹92.5 cr (limit ₹150 cr). In a combined crisis year the group ends about ₹6 cr down (capital ≈ ₹994 cr).
+- **Alternatives:** equal split earns 7.8% and all-liquid 6.5%. Return-chasing earns 8.9% and meets the limits, but
+  only by dropping the hedging buffer and the HFT pilot.
+- **Units fix (3 Dec 2026):** initiatives are now read in ₹ lakh as the README states (they were assumed ₹ crore,
+  which made M1 and M9 100× too large; the old plan showed 16.5% with ₹487 cr in five initiatives).
 
 ![Allocation](figures/Module_09_Integrated_Allocation/allocation.png)
 
@@ -76,7 +78,7 @@ All 11 notebooks run top to bottom with no errors. Results are in `results/<fold
 | Model (CV AUC, 5-fold × 10) | **3-driver logistic 0.625** · full logistic 0.559 · gradient boosting 0.503 · random forest 0.446 |
 | Drivers | Low risk rating (89% success vs ~70%) > business growth > expected ROI |
 | NPV > 0 | 3% (3-year) · **33% (5-year base)** · 60% (7-year) |
-| Decision | Fund 21 (₹3,004 cr) · Review 18 · Reject 141; realised success 86% / 72% / 76% |
+| Decision | Fund 21 (₹30.0 cr) · Review 18 · Reject 141; realised success 86% / 72% / 76% |
 
 ![Initiatives EDA](figures/Module_01_Strategic_Initiatives/init_eda.png)
 ![Decision map](figures/Module_01_Strategic_Initiatives/init_decision.png)
